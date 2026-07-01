@@ -571,8 +571,7 @@
         document.getElementById('riskForm').addEventListener('submit', function(e) {
             e.preventDefault();
 
-            const streitwertInput = document.getElementById('streitwert').value.replace(/[^\d]/g, '');
-            const streitwert = parseInt(streitwertInput) || 0;
+            const streitwert = parseSwissAmount(document.getElementById('streitwert').value);
             const canton = document.getElementById('canton').value;
             const verfahren = document.getElementById('verfahren').value;
             const probability = parseInt(document.getElementById('probability').value) / 100;
@@ -700,11 +699,16 @@
             document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
         });
 
-        // Format input as you type
-        document.getElementById('streitwert').addEventListener('input', function(e) {
-            let value = this.value.replace(/[^\d]/g, '');
-            if (value) {
-                this.value = parseInt(value).toLocaleString('de-CH');
+        function parseSwissAmount(str) {
+            if (!str) return 0;
+            return parseFloat(str.replace(/[''\u2019\u2018\u02BC\s]/g, '').replace(',', '.')) || 0;
+        }
+
+        // Format input after editing
+        document.getElementById('streitwert').addEventListener('blur', function(e) {
+            const value = parseSwissAmount(this.value);
+            if (value > 0) {
+                this.value = value.toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             }
         });
 

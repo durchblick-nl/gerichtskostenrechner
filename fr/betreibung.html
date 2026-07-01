@@ -199,7 +199,7 @@
                 </div>
                 <div class="step-content">
                     <h3>Entrer le montant de la créance</h3>
-                    <p>Le montant que vous souhaitez recouvrer (y compris intérêts et frais accessoires).</p>
+                    <p>Le montant de la créance sans intérêts ni frais, car l'émolument est calculé sur cette base.</p>
                 </div>
             </div>
 
@@ -232,7 +232,7 @@
                     <label for="forderung" class="required">Montant de la créance (CHF)
                         <span class="info-tooltip">
                             <span class="info-icon">?</span>
-                            <span class="tooltip-content">Le montant à recouvrer y compris les intérêts. Les frais de poursuite s'ajoutent.</span>
+                            <span class="tooltip-content">Le montant de la créance sans intérêts ni frais. Les frais de poursuite s'ajoutent.</span>
                         </span>
                     </label>
                     <div class="currency-input-wrapper">
@@ -503,7 +503,7 @@
 
         function parseAmount(str) {
             // Remove all types of apostrophes, quotes, and spaces used as thousands separators
-            return parseFloat(str.replace(/[''\u2019\u2018\u02BC,\s]/g, '')) || 0;
+            return parseFloat(str.replace(/[''\u2019\u2018\u02BC\s]/g, '').replace(',', '.')) || 0;
         }
 
         // Format input as Swiss currency

@@ -199,7 +199,7 @@
                 </div>
                 <div class="step-content">
                     <h3>Forderungsbetrag eingeben</h3>
-                    <p>Der Betrag, den Sie eintreiben möchten (inkl. Zinsen und allfällige Nebenkosten).</p>
+                    <p>Der Forderungsbetrag ohne Zinsen und Kosten, weil die Gebühr nach diesem Betrag bemessen wird.</p>
                 </div>
             </div>
 
@@ -232,7 +232,7 @@
                     <label for="forderung" class="required">Forderungsbetrag (CHF)
                         <span class="info-tooltip">
                             <span class="info-icon">?</span>
-                            <span class="tooltip-content">Der einzutreibende Betrag inkl. Zinsen. Betreibungskosten werden zusätzlich geschuldet.</span>
+                            <span class="tooltip-content">Der Forderungsbetrag ohne Zinsen und Kosten. Betreibungskosten werden zusätzlich geschuldet.</span>
                         </span>
                     </label>
                     <div class="currency-input-wrapper">
@@ -505,7 +505,7 @@
 
         function parseAmount(str) {
             // Remove all types of apostrophes, quotes, and spaces used as thousands separators
-            return parseFloat(str.replace(/[''\u2019\u2018\u02BC,\s]/g, '')) || 0;
+            return parseFloat(str.replace(/[''\u2019\u2018\u02BC\s]/g, '').replace(',', '.')) || 0;
         }
 
         // Format input as Swiss currency

@@ -127,27 +127,46 @@ const FEE_TABLES = BASE_FEE_TABLES;
  * Cases that are free of court fees (Art. 113 f. ZPO)
  */
 const FREE_PROCEEDINGS = {
-    arbeitsrecht_30k: {
+    arbeitsrecht: {
         de: 'Arbeitsrecht bis CHF 30\'000',
         fr: 'Droit du travail jusqu\'à CHF 30\'000',
-        maxStreitwert: 30000
+        maxStreitwert: 30000,
+        proceedings: ['schlichtung', 'vereinfacht', 'ordentlich']
     },
     miete: {
         de: 'Miete und Pacht von Wohn- und Geschäftsräumen',
         fr: 'Bail à loyer et à ferme d\'habitations et de locaux commerciaux',
-        maxStreitwert: Infinity
+        maxStreitwert: Infinity,
+        proceedings: ['schlichtung']
     },
     gleichstellung: {
         de: 'Gleichstellungsgesetz',
         fr: 'Loi sur l\'égalité',
-        maxStreitwert: Infinity
+        maxStreitwert: Infinity,
+        proceedings: ['schlichtung', 'vereinfacht', 'ordentlich']
     },
     mitwirkung: {
         de: 'Mitwirkungsgesetz',
         fr: 'Loi sur la participation',
-        maxStreitwert: Infinity
+        maxStreitwert: Infinity,
+        proceedings: ['schlichtung', 'vereinfacht', 'ordentlich']
     }
 };
+
+/**
+ * Check whether a proceeding is exempt from court fees under ZPO Art. 113/114.
+ */
+function getFreeProceeding(streitwert, verfahrensart, sachgebiet) {
+    if (!sachgebiet) return null;
+
+    const freeCase = FREE_PROCEEDINGS[sachgebiet];
+    if (!freeCase) return null;
+
+    const proceedingAllowed = freeCase.proceedings.includes(verfahrensart);
+    const valueAllowed = streitwert <= freeCase.maxStreitwert;
+
+    return proceedingAllowed && valueAllowed ? freeCase : null;
+}
 
 /**
  * Get canton-adjusted fee table
@@ -214,15 +233,25 @@ function calculateCourtFees(streitwert, verfahrensart, options = {}) {
     const estimatedFee = feeRange.mid;
 
     // Check for free proceedings
-    let isFree = false;
-    let freeReason = null;
+    const freeReason = getFreeProceeding(streitwert, verfahrensart, options.sachgebiet);
+    const isFree = Boolean(freeReason);
 
-    if (options.sachgebiet) {
-        const freeCase = FREE_PROCEEDINGS[options.sachgebiet];
-        if (freeCase && streitwert <= freeCase.maxStreitwert) {
-            isFree = true;
-            freeReason = freeCase;
-        }
+    if (isFree) {
+        return {
+            streitwert,
+            verfahrensart,
+            canton,
+            cantonName: CANTONS[canton],
+            fees: {
+                min: 0,
+                estimated: 0,
+                max: 0
+            },
+            isFree,
+            freeReason,
+            kostenvorschuss: 0,
+            note: 'Kostenfreies Verfahren gemäss ZPO Art. 113/114'
+        };
     }
 
     return {
@@ -405,6 +434,7 @@ if (typeof module !== 'undefined' && module.exports) {
         getSachgebietLabels,
         getCantonOptions,
         getCantonFeeTable,
+        getFreeProceeding,
         CANTONS,
         CANTON_FEE_MULTIPLIERS,
         FEE_TABLES,

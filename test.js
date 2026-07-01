@@ -204,8 +204,27 @@ console.log('\n--- Gebührentabellen ---');
 // Test 22: Free proceedings defined
 {
     test('Kostenlose Verfahren definiert',
-        FREE_PROCEEDINGS.arbeitsrecht_30k &&
+        FREE_PROCEEDINGS.arbeitsrecht &&
         FREE_PROCEEDINGS.miete);
+}
+
+// Test: Free proceedings are procedure-specific
+{
+    const result = calculateCourtFees(50000, 'ordentlich', { sachgebiet: 'miete', canton: 'ZH' });
+    test('Mietrecht im ordentlichen Verfahren → nicht kostenlos',
+        result.isFree === false && result.fees.estimated > 0);
+}
+
+{
+    const result = calculateCourtFees(50000, 'schlichtung', { sachgebiet: 'miete', canton: 'ZH' });
+    test('Mietrecht im Schlichtungsverfahren → kostenlos',
+        result.isFree === true && result.fees.estimated === 0);
+}
+
+{
+    const result = calculateCourtFees(20000, 'vereinfacht', { sachgebiet: 'arbeitsrecht', canton: 'ZH' });
+    test('Arbeitsrecht bis CHF 30\'000 → kostenlos',
+        result.isFree === true && result.kostenvorschuss === 0);
 }
 
 // --- Canton Selection ---

@@ -120,8 +120,8 @@ function calculateAndDisplay() {
     }
 
     // Check for free proceedings
-    if (checkFreeProceedings(streitwert, sachgebiet)) {
-        displayFreeResult(streitwert, sachgebiet, canton);
+    if (checkFreeProceedings(streitwert, verfahrensart, sachgebiet)) {
+        displayFreeResult(streitwert, verfahrensart, sachgebiet, canton);
         return;
     }
 
@@ -145,32 +145,35 @@ function calculateAndDisplay() {
 /**
  * Check if proceedings are free
  */
-function checkFreeProceedings(streitwert, sachgebiet) {
-    if (sachgebiet === 'arbeitsrecht' && streitwert <= 30000) {
-        return true;
+function checkFreeProceedings(streitwert, verfahrensart, sachgebiet) {
+    if (typeof getFreeProceeding === 'function') {
+        return Boolean(getFreeProceeding(streitwert, verfahrensart, sachgebiet));
     }
-    if (sachgebiet === 'miete') {
-        return true;
-    }
-    return false;
+
+    return (sachgebiet === 'arbeitsrecht' && streitwert <= 30000) ||
+        (sachgebiet === 'miete' && verfahrensart === 'schlichtung');
 }
 
 /**
  * Display free proceedings result
  */
-function displayFreeResult(streitwert, sachgebiet, canton) {
+function displayFreeResult(streitwert, verfahrensart, sachgebiet, canton) {
     const resultDiv = document.getElementById('result');
     const lang = getLang();
 
     let reason = '';
     if (sachgebiet === 'arbeitsrecht') {
         reason = lang === 'fr' ?
-            'Droit du travail jusqu\'à CHF 30\'000 (art. 114 let. c CPC)' :
-            'Arbeitsrecht bis CHF 30\'000 (Art. 114 lit. c ZPO)';
+            (verfahrensart === 'schlichtung' ?
+                'Droit du travail jusqu\'à CHF 30\'000 (art. 113 al. 2 let. d CPC)' :
+                'Droit du travail jusqu\'à CHF 30\'000 (art. 114 let. c CPC)') :
+            (verfahrensart === 'schlichtung' ?
+                'Arbeitsrecht bis CHF 30\'000 (Art. 113 Abs. 2 lit. d ZPO)' :
+                'Arbeitsrecht bis CHF 30\'000 (Art. 114 lit. c ZPO)');
     } else if (sachgebiet === 'miete') {
         reason = lang === 'fr' ?
-            'Bail d\'habitations et de locaux commerciaux (art. 114 let. d CPC)' :
-            'Miete und Pacht von Wohn- und Geschäftsräumen (Art. 114 lit. d ZPO)';
+            'Bail d\'habitations et de locaux commerciaux en conciliation (art. 113 al. 2 let. c CPC)' :
+            'Miete und Pacht von Wohn- und Geschäftsräumen im Schlichtungsverfahren (Art. 113 Abs. 2 lit. c ZPO)';
     }
 
     const cantonName = typeof CANTONS !== 'undefined' && CANTONS[canton] ?
