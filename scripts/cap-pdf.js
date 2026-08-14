@@ -1,8 +1,10 @@
 /**
- * CAP Prozesskostenrechner - PDF export in Allianz One Compact-inspired styling.
+ * CAP Prozesskostenrechner - PDF export in Allianz One Compact styling.
  */
 
 const CAPPdfExport = {
+    _fontFamily: 'helvetica',
+
     colors: {
         blue: [0, 55, 129],
         blueDark: [0, 39, 94],
@@ -26,6 +28,7 @@ const CAPPdfExport = {
             : (typeof jspdf !== 'undefined' ? jspdf : { jsPDF });
         const texts = this.getTexts(lang);
         const doc = new jsPdfNamespace.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+        this._fontFamily = this.registerFonts(doc) ? 'AllianzNeo' : 'helvetica';
         doc.setProperties({
             title: texts.documentTitle,
             subject: texts.subtitle,
@@ -42,16 +45,18 @@ const CAPPdfExport = {
         let y = 38;
 
         doc.setTextColor(...this.colors.ink);
-        doc.setFont('helvetica', 'bold');
+        doc.setFont(this._fontFamily, 'bold');
         doc.setFontSize(18);
         doc.text(texts.title, 16, y);
-        doc.setFont('helvetica', 'normal');
+        doc.setFont(this._fontFamily, 'normal');
         doc.setFontSize(9.5);
         doc.setTextColor(...this.colors.muted);
         doc.text(texts.subtitle, 16, y + 6);
         y += 13;
 
         y = this.addSummary(doc, result, y, fmt, texts);
+        y += 5;
+        y = this.addScenarioSummary(doc, result, y, fmt, texts);
         y += 8;
 
         y = this.addSectionHeader(doc, texts.baseData, y);
@@ -100,8 +105,10 @@ const CAPPdfExport = {
             [texts.tariffSource, sourceTitle],
             [texts.reviewedAt, texts.dataDate]
         ], 16, y);
-        y += 4;
+        y += 6;
 
+        y = this.ensureSpace(doc, y, 88);
+        y = this.addSectionHeader(doc, texts.methodSources, y);
         const method = result.methodik && (result.methodik[lang] || result.methodik.de);
         if (method) y = this.addNote(doc, texts.methodLabel, method, y);
         if (result.quelle && result.quelle.url) y = this.addSourceLink(doc, result.quelle.url, y);
@@ -121,25 +128,43 @@ const CAPPdfExport = {
         return doc;
     },
 
+    registerFonts(doc) {
+        let fontData = typeof CAPFontData !== 'undefined' ? CAPFontData : null;
+        if (!fontData && typeof require === 'function') {
+            try {
+                fontData = require('./cap-fonts.js');
+            } catch (error) {
+                fontData = null;
+            }
+        }
+        if (!fontData || !fontData.regular || !fontData.bold) return false;
+
+        doc.addFileToVFS('AllianzNeo-Regular.ttf', fontData.regular);
+        doc.addFont('AllianzNeo-Regular.ttf', 'AllianzNeo', 'normal');
+        doc.addFileToVFS('AllianzNeo-Bold.ttf', fontData.bold);
+        doc.addFont('AllianzNeo-Bold.ttf', 'AllianzNeo', 'bold');
+        return true;
+    },
+
     drawHeader(doc, continuation) {
         const texts = this._texts;
         doc.setFillColor(...this.colors.blue);
         doc.rect(0, 0, 210, 4, 'F');
 
-        doc.setFont('helvetica', 'bold');
+        doc.setFont(this._fontFamily, 'bold');
         doc.setFontSize(18);
         doc.setTextColor(...this.colors.blue);
         doc.text('CAP', 16, 17);
-        doc.setFont('helvetica', 'normal');
+        doc.setFont(this._fontFamily, 'normal');
         doc.setFontSize(7.5);
         doc.setTextColor(...this.colors.muted);
         doc.text(texts.legalProtection, 16, 22);
 
-        doc.setFont('helvetica', 'bold');
+        doc.setFont(this._fontFamily, 'bold');
         doc.setFontSize(9);
         doc.setTextColor(...this.colors.ink);
         doc.text(continuation ? texts.documentTitleShort : texts.documentTitle, 194, 15, { align: 'right' });
-        doc.setFont('helvetica', 'normal');
+        doc.setFont(this._fontFamily, 'normal');
         doc.setFontSize(7.5);
         doc.setTextColor(...this.colors.muted);
         if (this._params.fallnummer) {
@@ -157,7 +182,7 @@ const CAPPdfExport = {
     addSummary(doc, result, y, fmt, texts) {
         doc.setFillColor(...this.colors.blueLight);
         doc.roundedRect(16, y, 178, 25, 2, 2, 'F');
-        doc.setFont('helvetica', 'bold');
+        doc.setFont(this._fontFamily, 'bold');
         doc.setFontSize(8);
         doc.setTextColor(...this.colors.blue);
         doc.text(texts.estimatedTotal.toUpperCase(), 22, y + 8);
@@ -168,11 +193,43 @@ const CAPPdfExport = {
         const quality = this.getDataQualityText(result.datenqualitaet, this._lang);
         doc.setFillColor(...this.colors.white);
         doc.roundedRect(132, y + 7, 56, 11, 1.5, 1.5, 'F');
-        doc.setFont('helvetica', 'bold');
+        doc.setFont(this._fontFamily, 'bold');
         doc.setFontSize(7.5);
         doc.setTextColor(...this.colors.blue);
         doc.text(doc.splitTextToSize(quality, 48).slice(0, 2), 160, y + 11.5, { align: 'center' });
         return y + 25;
+    },
+
+    addScenarioSummary(doc, result, y, fmt, texts) {
+        const items = [
+            [texts.scenarioWin, result.szenarien.obsiegen],
+            [texts.scenarioSettlement, result.szenarien.vergleich],
+            [texts.scenarioRisk, result.szenarien.unterliegen]
+        ];
+        const width = 178 / items.length;
+
+        doc.setFillColor(...this.colors.surface);
+        doc.roundedRect(16, y, 178, 22, 2, 2, 'F');
+        items.forEach(([label, amount], index) => {
+            const x = 16 + index * width;
+            if (index > 0) {
+                doc.setDrawColor(...this.colors.line);
+                doc.setLineWidth(0.25);
+                doc.line(x, y + 4, x, y + 18);
+            }
+            doc.setFont(this._fontFamily, 'bold');
+            doc.setFontSize(7.2);
+            doc.setTextColor(...this.colors.blue);
+            doc.text(label, x + width / 2, y + 7, { align: 'center', maxWidth: width - 8 });
+            doc.setFontSize(11);
+            doc.setTextColor(...this.colors.blueDark);
+            doc.text(fmt(amount), x + width / 2, y + 15, { align: 'center', maxWidth: width - 8 });
+        });
+        doc.setFont(this._fontFamily, 'normal');
+        doc.setFontSize(6.7);
+        doc.setTextColor(...this.colors.muted);
+        doc.text(texts.scenarioNote, 16, y + 27, { maxWidth: 178 });
+        return y + 29;
     },
 
     addInstance(doc, instance, title, y, fmt, texts, allowAdditionalFee) {
@@ -196,7 +253,7 @@ const CAPPdfExport = {
     },
 
     addSectionHeader(doc, title, y) {
-        doc.setFont('helvetica', 'bold');
+        doc.setFont(this._fontFamily, 'bold');
         doc.setFontSize(9);
         doc.setTextColor(...this.colors.blue);
         doc.text(title.toUpperCase(), 16, y + 4);
@@ -213,11 +270,11 @@ const CAPPdfExport = {
                 doc.setFillColor(...this.colors.surface);
                 doc.rect(x, y - 4.8, 178, rowHeight, 'F');
             }
-            doc.setFont('helvetica', 'normal');
+            doc.setFont(this._fontFamily, 'normal');
             doc.setFontSize(8.7);
             doc.setTextColor(...this.colors.ink);
             doc.text(String(row[0]), x + 3, y);
-            doc.setFont('helvetica', 'bold');
+            doc.setFont(this._fontFamily, 'bold');
             doc.text(String(row[1]), x + 172, y, { align: 'right', maxWidth: 88 });
             y += rowHeight;
         });
@@ -227,7 +284,7 @@ const CAPPdfExport = {
     addTotalLine(doc, label, amount, y) {
         doc.setFillColor(...this.colors.blueLight);
         doc.rect(16, y - 4.8, 178, 9, 'F');
-        doc.setFont('helvetica', 'bold');
+        doc.setFont(this._fontFamily, 'bold');
         doc.setFontSize(9);
         doc.setTextColor(...this.colors.blueDark);
         doc.text(label, 19, y + 0.7);
@@ -238,7 +295,7 @@ const CAPPdfExport = {
     addGrandTotal(doc, label, amount, y) {
         doc.setFillColor(...this.colors.blue);
         doc.roundedRect(16, y, 178, 22, 2, 2, 'F');
-        doc.setFont('helvetica', 'bold');
+        doc.setFont(this._fontFamily, 'bold');
         doc.setTextColor(...this.colors.white);
         doc.setFontSize(9);
         doc.text(label.toUpperCase(), 22, y + 9);
@@ -283,11 +340,11 @@ const CAPPdfExport = {
         y = this.ensureSpace(doc, y, height + 2);
         doc.setFillColor(...(highlighted ? this.colors.blueLight : this.colors.surface));
         doc.roundedRect(16, y, 178, height, 1.5, 1.5, 'F');
-        doc.setFont('helvetica', 'bold');
+        doc.setFont(this._fontFamily, 'bold');
         doc.setFontSize(8);
         doc.setTextColor(...this.colors.blue);
         doc.text(label, 21, y + 5.5);
-        doc.setFont('helvetica', 'normal');
+        doc.setFont(this._fontFamily, 'normal');
         doc.setFontSize(7.5);
         doc.setTextColor(...this.colors.ink);
         doc.text(lines, 21, y + 10);
@@ -296,7 +353,7 @@ const CAPPdfExport = {
 
     addSourceLink(doc, url, y, label = this._texts.source) {
         y = this.ensureSpace(doc, y, 12);
-        doc.setFont('helvetica', 'normal');
+        doc.setFont(this._fontFamily, 'normal');
         doc.setFontSize(7.2);
         doc.setTextColor(...this.colors.blue);
         const displayUrl = url.replace(/^https?:\/\//, '');
@@ -320,7 +377,7 @@ const CAPPdfExport = {
             doc.setDrawColor(...this.colors.line);
             doc.setLineWidth(0.25);
             doc.line(16, 283, 194, 283);
-            doc.setFont('helvetica', 'normal');
+            doc.setFont(this._fontFamily, 'normal');
             doc.setFontSize(7);
             doc.setTextColor(...this.colors.muted);
             doc.text(`${texts.footerLabel} | ${texts.dataStatus}`, 16, 289);
@@ -392,7 +449,9 @@ const CAPPdfExport = {
                 instance3: '3e instance | Tribunal fédéral', courtCosts: 'Frais judiciaires', courtCostsRange: 'Fourchette des frais judiciaires',
                 attorneyRange: 'Fourchette des honoraires', partyCompensation: 'Dépens en cas de perte', reducedCourtCosts: '50 % selon scénario',
                 subtotal: 'Sous-total', grandTotal: 'Total estimé', calculationBasis: 'Base de calcul et limites', tariffSource: 'Source tarifaire',
-                reviewedAt: 'Données vérifiées le', methodLabel: 'Méthode', source: 'Source officielle', important: 'Important', notAvailable: 'Non disponible',
+                reviewedAt: 'Données vérifiées le', methodSources: 'Méthode, cadre juridique et sources', methodLabel: 'Méthode', source: 'Source officielle', important: 'Important', notAvailable: 'Non disponible',
+                scenarioWin: 'GAIN (AVANT DÉPENS)', scenarioSettlement: 'TRANSACTION', scenarioRisk: 'RISQUE COMPLET',
+                scenarioNote: 'Comparaison de modèles, sans pronostic de probabilité. Le gain indique les frais propres avant les dépens éventuellement accordés.',
                 proofTitle: 'Justificatif du calcul', proofCriteria: 'Utilisation du tarif',
                 proofRounding: 'Le calcul interne conserve la précision complète; l’affichage est arrondi à deux centimes.',
                 proofLevels: 'Paliers de valeur litigieuse', proofScenarioFactor: 'facteur de scénario',
@@ -423,7 +482,9 @@ const CAPPdfExport = {
             courtCostsRange: 'Gerichtskosten | Tarifrahmen', attorneyRange: 'Anwaltshonorar | Tarifrahmen',
             partyCompensation: 'Parteikostenentschädigung bei Verlust', reducedCourtCosts: '50 % gemäss Szenario', subtotal: 'Zwischentotal',
             grandTotal: 'Voraussichtlicher Gesamtaufwand', calculationBasis: 'Berechnungsgrundlage und Grenzen', tariffSource: 'Tarifquelle',
-            reviewedAt: 'Daten geprüft am', methodLabel: 'Methodik', source: 'Offizielle Quelle', important: 'Wichtiger Hinweis', notAvailable: 'Nicht verfügbar',
+            reviewedAt: 'Daten geprüft am', methodSources: 'Methodik, Rechtsrahmen und Quellen', methodLabel: 'Methodik', source: 'Offizielle Quelle', important: 'Wichtiger Hinweis', notAvailable: 'Nicht verfügbar',
+            scenarioWin: 'OBSIEGEN (VOR PKE)', scenarioSettlement: 'VERGLEICH', scenarioRisk: 'VOLLES KOSTENRISIKO',
+            scenarioNote: 'Modellvergleich ohne Wahrscheinlichkeitsprognose. Obsiegen zeigt die eigenen Kosten vor einer zugesprochenen Parteientschädigung.',
             proofTitle: 'Rechennachweis', proofCriteria: 'Tarifausschöpfung',
             proofRounding: 'Intern wird mit voller Genauigkeit gerechnet; die Anzeige wird auf zwei Rappen gerundet.',
             proofLevels: 'Streitwertstufen', proofScenarioFactor: 'Szenariofaktor',

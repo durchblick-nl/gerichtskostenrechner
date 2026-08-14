@@ -40,7 +40,7 @@ const TOOLS = [
         name: { de: 'CAP-Tool', fr: 'Outil CAP' },
         htmlFile: { de: 'de/cap-tool.html', fr: 'fr/cap-tool.html' },
         styles: ['css/cap-tool.css'],
-        scripts: ['scripts/utils.js', 'scripts/cap-data.js', 'scripts/cap-ui.js', 'scripts/cap-calculator.js', 'scripts/cap-pdf.js'],
+        scripts: ['scripts/utils.js', 'scripts/cap-data.js', 'scripts/cap-ui.js', 'scripts/cap-calculator.js', 'scripts/cap-fonts.js', 'scripts/cap-pdf.js'],
         title: { de: 'CAP Schadentool (Offline-Version)', fr: 'Outil CAP dommages (Version hors ligne)' }
     }
 ];
@@ -73,6 +73,15 @@ function readBundleFile(filename) {
         return '';
     }
     return fs.readFileSync(filePath, 'utf8');
+}
+
+function inlineLocalFontUrls(css) {
+    return css.replace(/url\(["']?\.\.\/fonts\/allianz-neo\/([^"')]+)["']?\)/g, (match, filename) => {
+        const fontPath = path.join(PROJECT_DIR, 'fonts', 'allianz-neo', filename);
+        if (!fs.existsSync(fontPath)) return match;
+        const mime = filename.endsWith('.woff2') ? 'font/woff2' : 'font/ttf';
+        return `url("data:${mime};base64,${fs.readFileSync(fontPath).toString('base64')}")`;
+    });
 }
 
 function generateFontCSS() {
@@ -145,7 +154,7 @@ function buildOfflineHTML(tool, lang) {
     }
 
     const stylesCSS = readFile('css/styles.css');
-    const toolStylesCSS = (tool.styles || []).map(readFile).join('\n');
+    const toolStylesCSS = inlineLocalFontUrls((tool.styles || []).map(readFile).join('\n'));
     const flatpickrCSS = readBundleFile('flatpickr.min.css');
     const flatpickrJS = readBundleFile('flatpickr.min.js');
     const jspdfJS = readBundleFile('jspdf.min.js');

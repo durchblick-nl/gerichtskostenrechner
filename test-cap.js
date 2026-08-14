@@ -188,6 +188,8 @@ console.log('\n--- PDF-Export ---');
     const document = CAPPdfExport.generatePDF(result, params, 'de', { save: false });
     test('CAP-PDF wird ohne Browser-Download erzeugt', document && document.getNumberOfPages() >= 2);
     test('CAP-PDF enthält ein substanzielles Dokument', document.output('arraybuffer').byteLength > 15000);
+    test('CAP-PDF registriert Allianz Neo Regular und Bold',
+        document.getFontList().AllianzNeo?.includes('normal') && document.getFontList().AllianzNeo?.includes('bold'));
     test('PDF-Dateinamen werden sicher normalisiert', CAPPdfExport.cleanFilename('Fall / 42') === 'Fall_42');
 }
 
