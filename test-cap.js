@@ -156,6 +156,25 @@ console.log('\n--- Erweiterte Kantonsabdeckung ---');
     test('Optimistisch enthält keine PKE, pessimistisch enthält PKE',
         optimistic.instanz1.total < pessimistic.instanz1.total &&
         pessimistic.instanz1.total - optimistic.instanz1.total > pessimistic.instanz1.pke);
+    test('Vergleichsszenario entspricht dem optimistischen Gesamttotal',
+        approx(optimistic.szenarien.vergleich, optimistic.gesamtTotal));
+    test('Volles Kostenrisiko entspricht dem pessimistischen Gesamttotal',
+        approx(pessimistic.szenarien.unterliegen, pessimistic.gesamtTotal));
+    test('Szenarien sind als echte Komponentenrechnung geordnet',
+        pessimistic.szenarien.obsiegen < pessimistic.szenarien.vergleich &&
+        pessimistic.szenarien.vergleich < pessimistic.szenarien.unterliegen);
+}
+
+{
+    const result = CAPCalculator.berechneAlles({ ...baseParams, streitwert1: 20500 });
+    const tariff = result.instanz1.gerichtskosten;
+    const reconstructed = tariff.min + tariff.nachweis.ausschoepfung * (tariff.max - tariff.min);
+    test('Rechennachweis nennt die verwendeten Tarifstufen',
+        tariff.nachweis.untereStufe <= 20500 && tariff.nachweis.obereStufe >= 20500);
+    test('Rechennachweis rekonstruiert den ungerundeten Tarifbetrag',
+        approx(reconstructed, tariff.berechnet));
+    test('Summennachweis entspricht dem ausgewählten Gesamttotal',
+        approx(result.nachweis.summen.ausgewaehltesTotal, result.gesamtTotal));
 }
 
 console.log('\n--- PDF-Export ---');

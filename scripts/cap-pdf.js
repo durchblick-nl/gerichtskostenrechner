@@ -90,6 +90,8 @@ const CAPPdfExport = {
         y = this.addGrandTotal(doc, texts.grandTotal, fmt(result.gesamtTotal), y);
         y += 10;
 
+        y = this.addCalculationProof(doc, result, y, fmt, texts);
+
         y = this.ensureSpace(doc, y, 75);
         y = this.addSectionHeader(doc, texts.calculationBasis, y);
         const sourceTitle = result.quelle && result.quelle.title ? result.quelle.title : texts.notAvailable;
@@ -245,6 +247,36 @@ const CAPPdfExport = {
         return y + 22;
     },
 
+    addCalculationProof(doc, result, y, fmt, texts) {
+        y = this.ensureSpace(doc, y, 65);
+        y = this.addSectionHeader(doc, texts.proofTitle, y);
+        const basis = result.nachweis.bemessung;
+        y = this.addNote(doc, texts.proofCriteria,
+            `${basis.zeitaufwand} + ${basis.bedeutung} + ${basis.schwierigkeit} = ${basis.punkte} / ${basis.maximum} = ${(basis.ausschoepfung * 100).toFixed(1)}%. ${texts.proofRounding}`, y);
+
+        [
+            [texts.instance1, result.instanz1],
+            [texts.instance2, result.instanz2],
+            [texts.instance3, result.instanz3]
+        ].forEach(([title, instance]) => {
+            if (!instance.aktiv || !instance.gerichtskosten.nachweis) return;
+            const trace = instance.gerichtskosten.nachweis;
+            const line = `${texts.proofLevels}: ${fmt(trace.untereStufe)} - ${fmt(trace.obereStufe)} ` +
+                `(${(trace.interpolationsfaktor * 100).toFixed(1)}%). ` +
+                `${texts.courtCosts}: ${fmt(instance.gerichtskosten.min)} + ${(trace.ausschoepfung * 100).toFixed(1)}% × ` +
+                `(${fmt(instance.gerichtskosten.max)} - ${fmt(instance.gerichtskosten.min)}) = ${fmt(instance.gerichtskosten.berechnet)}; ` +
+                `${texts.proofScenarioFactor} ${(instance.gerichtskostenFaktor * 100).toFixed(0)}% = ${fmt(instance.gerichtskostenEffektiv)}. ` +
+                `${texts.attorneyFees}: ${fmt(instance.anwaltshonorar.berechnet)}; ${texts.expensesVat}: ${fmt(instance.spesen + instance.mwst)}; ` +
+                `${texts.partyCompensation}: ${fmt(instance.pke)} (${instance.gerichtskostenFaktor < 1 ? texts.proofExcluded : texts.proofIncluded}).`;
+            y = this.addNote(doc, title, line, y);
+        });
+
+        const sums = result.nachweis.summen;
+        const totalLine = `${texts.proofOwnCosts}: ${fmt(sums.eigeneKosten)}; ${texts.proofFullCourt}: ${fmt(sums.volleGerichtskosten)}; ` +
+            `${texts.partyCompensation}: ${fmt(sums.vollePke)}. ${texts.proofSelectedTotal}: ${fmt(sums.ausgewaehltesTotal)}.`;
+        return this.addNote(doc, texts.proofTotal, totalLine, y, true);
+    },
+
     addNote(doc, label, text, y, highlighted = false) {
         const lines = doc.splitTextToSize(text, 166);
         const height = Math.max(13, 8 + lines.length * 4);
@@ -361,6 +393,11 @@ const CAPPdfExport = {
                 attorneyRange: 'Fourchette des honoraires', partyCompensation: 'Dépens en cas de perte', reducedCourtCosts: '50 % selon scénario',
                 subtotal: 'Sous-total', grandTotal: 'Total estimé', calculationBasis: 'Base de calcul et limites', tariffSource: 'Source tarifaire',
                 reviewedAt: 'Données vérifiées le', methodLabel: 'Méthode', source: 'Source officielle', important: 'Important', notAvailable: 'Non disponible',
+                proofTitle: 'Justificatif du calcul', proofCriteria: 'Utilisation du tarif',
+                proofRounding: 'Le calcul interne conserve la précision complète; l’affichage est arrondi à deux centimes.',
+                proofLevels: 'Paliers de valeur litigieuse', proofScenarioFactor: 'facteur de scénario',
+                proofIncluded: 'compris', proofExcluded: 'non compris', proofOwnCosts: 'frais propres',
+                proofFullCourt: 'frais judiciaires avant facteur', proofSelectedTotal: 'total sélectionné', proofTotal: 'Contrôle du total',
                 legalBasisLabel: 'Cadre juridique',
                 legalBasis: 'Les art. 95 à 106 CPC règlent les frais et leur répartition; les art. 113 et 114 CPC prévoient des cas sans frais de conciliation. Depuis le 1er janvier 2025, l’avance selon l’art. 98 CPC est en principe limitée à la moitié des frais judiciaires présumés. Les prestations d’avocat sont modélisées avec une TVA de 8,1%.',
                 federalSources: [
@@ -387,6 +424,11 @@ const CAPPdfExport = {
             partyCompensation: 'Parteikostenentschädigung bei Verlust', reducedCourtCosts: '50 % gemäss Szenario', subtotal: 'Zwischentotal',
             grandTotal: 'Voraussichtlicher Gesamtaufwand', calculationBasis: 'Berechnungsgrundlage und Grenzen', tariffSource: 'Tarifquelle',
             reviewedAt: 'Daten geprüft am', methodLabel: 'Methodik', source: 'Offizielle Quelle', important: 'Wichtiger Hinweis', notAvailable: 'Nicht verfügbar',
+            proofTitle: 'Rechennachweis', proofCriteria: 'Tarifausschöpfung',
+            proofRounding: 'Intern wird mit voller Genauigkeit gerechnet; die Anzeige wird auf zwei Rappen gerundet.',
+            proofLevels: 'Streitwertstufen', proofScenarioFactor: 'Szenariofaktor',
+            proofIncluded: 'enthalten', proofExcluded: 'nicht enthalten', proofOwnCosts: 'eigene Kosten',
+            proofFullCourt: 'Gerichtskosten vor Faktor', proofSelectedTotal: 'ausgewähltes Total', proofTotal: 'Summenprüfung',
             legalBasisLabel: 'Rechtlicher Rahmen',
             legalBasis: 'Art. 95 bis 106 ZPO regeln Prozesskosten und Kostenverteilung; Art. 113 und 114 ZPO sehen Fälle ohne Schlichtungsgebühren vor. Seit 1. Januar 2025 ist der Vorschuss nach Art. 98 ZPO grundsätzlich auf die Hälfte der mutmasslichen Gerichtskosten begrenzt. Anwaltsleistungen werden mit 8,1% MWST modelliert.',
             federalSources: [

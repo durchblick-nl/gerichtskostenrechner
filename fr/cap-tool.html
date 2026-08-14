@@ -545,7 +545,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="../css/cap-tool.css?v=20260814-2">
+    <link rel="stylesheet" href="../css/cap-tool.css?v=20260814-3">
 </head>
 <body>
     <div class="cap-container">
@@ -970,17 +970,17 @@
             <h4 style="margin: 25px 0 10px; color: var(--primary);">Comparaison de scénarios</h4>
             <div class="scenario-grid">
                 <div class="scenario-card best">
-                    <h5>Meilleur cas (gain)</h5>
+                    <h5>Gain du procès (modèle)</h5>
                     <div class="scenario-amount" id="scenario-best">CHF 0</div>
-                    <div class="fee-range">Propres frais uniquement</div>
+                    <div class="fee-range">Frais propres avant dépens accordés</div>
                 </div>
                 <div class="scenario-card likely">
-                    <h5>Probable (transaction)</h5>
+                    <h5>Modèle de transaction</h5>
                     <div class="scenario-amount" id="scenario-likely">CHF 0</div>
                     <div class="fee-range">50% frais partagés</div>
                 </div>
                 <div class="scenario-card worst">
-                    <h5>Pire cas (perte)</h5>
+                    <h5>Risque de frais complet</h5>
                     <div class="scenario-amount" id="scenario-worst">CHF 0</div>
                     <div class="fee-range">Incl. partie adverse</div>
                 </div>
@@ -1021,6 +1021,8 @@
             <div class="summary-box" id="summary-box">
                 <strong>Résumé:</strong> <span id="summary-text">Votre calcul sera résumé ici.</span>
             </div>
+
+            <div class="calculation-proof" id="calculation-proof"></div>
 
             <div class="action-buttons no-print">
                 <button class="btn btn-accent" onclick="exportPDF()">
@@ -1082,10 +1084,10 @@
     <!-- jsPDF pour export PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
     <script src="../scripts/utils.js"></script>
-    <script src="../scripts/cap-data.js?v=20260814-2"></script>
-    <script src="../scripts/cap-ui.js?v=20260814-2"></script>
-    <script src="../scripts/cap-calculator.js?v=20260814-2"></script>
-    <script src="../scripts/cap-pdf.js?v=20260814-2"></script>
+    <script src="../scripts/cap-data.js?v=20260814-3"></script>
+    <script src="../scripts/cap-ui.js?v=20260814-3"></script>
+    <script src="../scripts/cap-calculator.js?v=20260814-3"></script>
+    <script src="../scripts/cap-pdf.js?v=20260814-3"></script>
     <script>
         // Initialisation
         document.addEventListener('DOMContentLoaded', function() {
@@ -1323,9 +1325,9 @@
                               r.instanz2.anwaltshonorar.berechnet + r.instanz2.spesen + r.instanz2.mwst +
                               r.instanz3.anwaltshonorar.berechnet + r.instanz3.spesen + r.instanz3.mwst;
 
-            const bestCase = totalAnwalt + r.aussergerichtlich.schlichtung + r.aussergerichtlich.expertisen;
-            const worstCase = r.gesamtTotal;
-            const likelyCase = Math.round((bestCase + worstCase) / 2);
+            const bestCase = r.szenarien.obsiegen;
+            const likelyCase = r.szenarien.vergleich;
+            const worstCase = r.szenarien.unterliegen;
 
             document.getElementById('scenario-best').textContent = fmtShort(bestCase);
             document.getElementById('scenario-likely').textContent = fmtShort(likelyCase);
@@ -1349,8 +1351,9 @@
 
             const summary = `Pour une procédure ${verfahren} dans le canton de ${kantonName} avec une valeur litigieuse de ${fmtShort(streitwert)}, ` +
                           `les frais prévisibles pour ${instances} s'élèvent à <strong>${fmt(r.gesamtTotal)}</strong>. ` +
-                          `En cas de transaction (50/50): env. ${fmtShort(likelyCase)}, en cas de gain complet: seulement ${fmtShort(bestCase)}.`;
+                          `Le modèle de transaction donne ${fmtShort(likelyCase)}. Le modèle de gain affiche ${fmtShort(bestCase)} de frais propres avant les dépens éventuellement accordés.`;
             document.getElementById('summary-text').innerHTML = summary;
+            if (window.CAPTransparency) window.CAPTransparency.render(r, 'fr');
 
             // Sauvegarder dans LocalStorage
             saveToStorage();

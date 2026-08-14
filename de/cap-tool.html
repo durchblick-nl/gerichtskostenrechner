@@ -674,7 +674,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="../css/cap-tool.css?v=20260814-2">
+    <link rel="stylesheet" href="../css/cap-tool.css?v=20260814-3">
 </head>
 <body>
     <div class="cap-container">
@@ -1099,17 +1099,17 @@
             <h4 style="margin: 25px 0 10px; color: var(--primary);">Szenario-Vergleich</h4>
             <div class="scenario-grid">
                 <div class="scenario-card best">
-                    <h5>Best Case (Gewinn)</h5>
+                    <h5>Obsiegen (Modell)</h5>
                     <div class="scenario-amount" id="scenario-best">CHF 0</div>
-                    <div class="fee-range">Nur eigene Kosten</div>
+                    <div class="fee-range">Eigene Kosten vor zugesprochener PKE</div>
                 </div>
                 <div class="scenario-card likely">
-                    <h5>Wahrscheinlich (Vergleich)</h5>
+                    <h5>Vergleichsmodell</h5>
                     <div class="scenario-amount" id="scenario-likely">CHF 0</div>
                     <div class="fee-range">50% Kosten geteilt</div>
                 </div>
                 <div class="scenario-card worst">
-                    <h5>Worst Case (Verlust)</h5>
+                    <h5>Volles Kostenrisiko</h5>
                     <div class="scenario-amount" id="scenario-worst">CHF 0</div>
                     <div class="fee-range">Inkl. Gegenpartei</div>
                 </div>
@@ -1150,6 +1150,8 @@
             <div class="summary-box" id="summary-box">
                 <strong>Zusammenfassung:</strong> <span id="summary-text">Ihre Berechnung wird hier zusammengefasst.</span>
             </div>
+
+            <div class="calculation-proof" id="calculation-proof"></div>
 
             <div class="action-buttons no-print">
                 <button class="btn btn-accent" onclick="exportPDF()">
@@ -1211,10 +1213,10 @@
     <!-- jsPDF für PDF-Export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
     <script src="../scripts/utils.js"></script>
-    <script src="../scripts/cap-data.js?v=20260814-2"></script>
-    <script src="../scripts/cap-ui.js?v=20260814-2"></script>
-    <script src="../scripts/cap-calculator.js?v=20260814-2"></script>
-    <script src="../scripts/cap-pdf.js?v=20260814-2"></script>
+    <script src="../scripts/cap-data.js?v=20260814-3"></script>
+    <script src="../scripts/cap-ui.js?v=20260814-3"></script>
+    <script src="../scripts/cap-calculator.js?v=20260814-3"></script>
+    <script src="../scripts/cap-pdf.js?v=20260814-3"></script>
     <script>
         // Initialisierung
         document.addEventListener('DOMContentLoaded', function() {
@@ -1452,9 +1454,9 @@
                               r.instanz2.anwaltshonorar.berechnet + r.instanz2.spesen + r.instanz2.mwst +
                               r.instanz3.anwaltshonorar.berechnet + r.instanz3.spesen + r.instanz3.mwst;
 
-            const bestCase = totalAnwalt + r.aussergerichtlich.schlichtung + r.aussergerichtlich.expertisen;
-            const worstCase = r.gesamtTotal;
-            const likelyCase = Math.round((bestCase + worstCase) / 2);
+            const bestCase = r.szenarien.obsiegen;
+            const likelyCase = r.szenarien.vergleich;
+            const worstCase = r.szenarien.unterliegen;
 
             document.getElementById('scenario-best').textContent = fmtShort(bestCase);
             document.getElementById('scenario-likely').textContent = fmtShort(likelyCase);
@@ -1478,8 +1480,9 @@
 
             const summary = `Für ein ${verfahren} Verfahren im Kanton ${kantonName} mit einem Streitwert von ${fmtShort(streitwert)} ` +
                           `betragen die voraussichtlichen Kosten für ${instanzen} insgesamt <strong>${fmt(r.gesamtTotal)}</strong>. ` +
-                          `Bei einem Vergleich (50/50) wären es ca. ${fmtShort(likelyCase)}, bei vollständigem Obsiegen nur ${fmtShort(bestCase)}.`;
+                          `Das Vergleichsmodell ergibt ${fmtShort(likelyCase)}. Das Obsiegensmodell zeigt vor einer zugesprochenen Parteientschädigung eigene Kosten von ${fmtShort(bestCase)}.`;
             document.getElementById('summary-text').innerHTML = summary;
+            if (window.CAPTransparency) window.CAPTransparency.render(r, 'de');
 
             // In LocalStorage speichern
             saveToStorage();

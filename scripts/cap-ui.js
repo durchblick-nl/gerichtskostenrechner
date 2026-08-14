@@ -18,6 +18,38 @@
             },
             officialSource: 'Offizielle Rechtsgrundlage',
             reviewed: 'Quellenprüfung und Parameterstand: 14.08.2026',
+            proof: {
+                title: 'Rechennachweis',
+                intro: 'Alle Beträge werden intern mit voller Genauigkeit berechnet und erst für die Anzeige auf zwei Rappen gerundet.',
+                assumptions: 'Eingaben und Annahmen',
+                criteria: 'Tarifausschöpfung',
+                rates: 'Pauschalen',
+                scenario: 'Gewähltes Szenario',
+                interpolation: 'Tarifinterpolation',
+                lower: 'untere Stufe',
+                upper: 'obere Stufe',
+                share: 'Anteil zwischen den Stufen',
+                range: 'Interpolierter Tarifrahmen',
+                applied: 'Ansatz innerhalb des Rahmens',
+                court: 'Gerichtskosten',
+                attorney: 'Anwaltshonorar',
+                ancillary: 'Spesen und MWST',
+                pke: 'Parteikostenentschädigung',
+                included: 'im Total enthalten',
+                excluded: 'nicht im Total enthalten',
+                total: 'Summenprüfung',
+                ownCosts: 'Eigene Kosten',
+                fullCourt: 'Gerichtskosten vor Szenariofaktor',
+                comparison: 'Vergleichsmodell',
+                loss: 'Volles Kostenrisiko',
+                win: 'Obsiegen (Modell)',
+                outside: 'Aussergerichtlich',
+                instance1: '1. Instanz',
+                instance2: '2. Instanz',
+                instance3: 'Bundesgericht',
+                noTariff: 'Keine aktive Tarifberechnung',
+                quality: 'Datenqualität'
+            },
             federalDetail: 'Bundesrecht und gemeinsame Tarife',
             cantonDetail: 'Kantonale Rechtsgrundlagen',
             sourceHint: 'Die Links führen zu den offiziellen Erlassen oder Gesetzessammlungen. Gerichte legen Gebühren innerhalb gesetzlicher Rahmen nach Aufwand, Schwierigkeit und Bedeutung des Falls fest.',
@@ -66,6 +98,38 @@
             },
             officialSource: 'Base légale officielle',
             reviewed: 'Vérification des sources et état des paramètres: 14.08.2026',
+            proof: {
+                title: 'Justificatif du calcul',
+                intro: 'Tous les montants sont calculés avec leur précision complète et ne sont arrondis à deux centimes que pour l’affichage.',
+                assumptions: 'Saisies et hypothèses',
+                criteria: 'Utilisation du tarif',
+                rates: 'Forfaits',
+                scenario: 'Scénario sélectionné',
+                interpolation: 'Interpolation du tarif',
+                lower: 'palier inférieur',
+                upper: 'palier supérieur',
+                share: 'part entre les paliers',
+                range: 'Fourchette tarifaire interpolée',
+                applied: 'Montant dans la fourchette',
+                court: 'Frais judiciaires',
+                attorney: 'Honoraires d’avocat',
+                ancillary: 'Débours et TVA',
+                pke: 'Dépens adverses',
+                included: 'compris dans le total',
+                excluded: 'non compris dans le total',
+                total: 'Contrôle du total',
+                ownCosts: 'Frais propres',
+                fullCourt: 'Frais judiciaires avant facteur de scénario',
+                comparison: 'Modèle de transaction',
+                loss: 'Risque de frais complet',
+                win: 'Gain du procès (modèle)',
+                outside: 'Phase extrajudiciaire',
+                instance1: '1re instance',
+                instance2: '2e instance',
+                instance3: 'Tribunal fédéral',
+                noTariff: 'Aucun calcul tarifaire actif',
+                quality: 'Qualité des données'
+            },
             federalDetail: 'Droit fédéral et tarifs communs',
             cantonDetail: 'Bases légales cantonales',
             sourceHint: 'Les liens renvoient aux actes officiels ou aux recueils législatifs. Les tribunaux fixent les frais dans les fourchettes légales selon la charge, la difficulté et l’importance de l’affaire.',
@@ -194,6 +258,80 @@
             return `<li><a class="source-link" href="${source.url}" target="_blank" rel="noopener">${code} – ${name}<small>${source.title}</small></a></li>`;
         }).join('');
     }
+
+    function formatMoney(value, language) {
+        return 'CHF ' + Number(value || 0).toLocaleString(language === 'fr' ? 'fr-CH' : 'de-CH', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function formatPercent(value, digits = 1, language = document.documentElement.lang === 'fr' ? 'fr' : 'de') {
+        return `${(Number(value || 0) * 100).toLocaleString(language === 'fr' ? 'fr-CH' : 'de-CH', {
+            minimumFractionDigits: digits,
+            maximumFractionDigits: digits
+        })}%`;
+    }
+
+    function renderTariffProof(label, tariff, language, effectiveFactor = 1) {
+        const p = TEXTS[language].proof;
+        if (!tariff || !tariff.nachweis) return '';
+        const trace = tariff.nachweis;
+        const effective = tariff.berechnet * effectiveFactor;
+        return `<div class="proof-formula">` +
+            `<strong>${label}</strong>` +
+            `<span>${p.interpolation}: ${p.lower} ${formatMoney(trace.untereStufe, language)}, ${p.upper} ${formatMoney(trace.obereStufe, language)}, ${p.share} ${formatPercent(trace.interpolationsfaktor)}</span>` +
+            `<span>${p.range}: ${formatMoney(tariff.min, language)} - ${formatMoney(tariff.max, language)}</span>` +
+            `<code>${formatMoney(tariff.min, language)} + ${formatPercent(trace.ausschoepfung)} × (${formatMoney(tariff.max, language)} - ${formatMoney(tariff.min, language)}) = ${formatMoney(tariff.berechnet, language)}</code>` +
+            (effectiveFactor < 1 ? `<code>${formatMoney(tariff.berechnet, language)} × ${formatPercent(effectiveFactor, 0)} = ${formatMoney(effective, language)}</code>` : '') +
+            `</div>`;
+    }
+
+    function renderInstanceProof(instance, title, language) {
+        if (!instance || !instance.aktiv) return '';
+        const p = TEXTS[language].proof;
+        const ownFee = instance.anwaltshonorar.berechnet + (instance.honorarVereinbarung || 0);
+        return `<details class="proof-instance" open>` +
+            `<summary>${title}<span>${formatMoney(instance.total, language)}</span></summary>` +
+            `<div class="proof-instance-body">` +
+            renderTariffProof(p.court, instance.gerichtskosten, language, instance.gerichtskostenFaktor) +
+            renderTariffProof(p.attorney, instance.anwaltshonorar, language) +
+            `<div class="proof-formula"><strong>${p.ancillary}</strong>` +
+            `<code>${formatMoney(ownFee, language)} × 3% = ${formatMoney(instance.spesen, language)}</code>` +
+            `<code>(${formatMoney(ownFee, language)} + ${formatMoney(instance.spesen, language)}) × 8.1% = ${formatMoney(instance.mwst, language)}</code>` +
+            `<span>${p.pke}: ${formatMoney(instance.pke, language)} (${instance.gerichtskostenFaktor < 1 ? p.excluded : p.included})</span></div>` +
+            `</div></details>`;
+    }
+
+    function renderCalculationProof(result, language) {
+        const target = document.getElementById('calculation-proof');
+        if (!target || !result || !result.nachweis) return;
+        const p = TEXTS[language].proof;
+        const b = result.nachweis.bemessung;
+        const s = result.nachweis.summen;
+        const scenarioText = result.nachweis.szenario.auswahl === 'optimistisch'
+            ? (language === 'fr' ? 'Transaction: 50% des frais judiciaires, sans dépens adverses.' : 'Vergleich: 50% der Gerichtskosten, keine PKE.')
+            : (language === 'fr' ? 'Neutre et pessimiste: frais judiciaires complets et dépens adverses.' : 'Neutral und pessimistisch: volle Gerichtskosten und PKE.');
+        const quality = TEXTS[language].quality[result.datenqualitaet] || result.datenqualitaet;
+
+        target.innerHTML = `<div class="proof-heading"><div><h3>${p.title}</h3><p>${p.intro}</p></div><span class="quality-badge${result.datenqualitaet === 'orientierungsmodell' ? ' model' : ''}">${p.quality}: ${quality}</span></div>` +
+            `<div class="proof-assumptions">` +
+            `<div><strong>${p.criteria}</strong><code>${b.zeitaufwand} + ${b.bedeutung} + ${b.schwierigkeit} = ${b.punkte} / ${b.maximum} = ${formatPercent(b.ausschoepfung)}</code></div>` +
+            `<div><strong>${p.rates}</strong><span>${language === 'fr' ? 'Débours' : 'Spesen'} 3% | ${language === 'fr' ? 'TVA' : 'MWST'} 8.1%</span></div>` +
+            `<div><strong>${p.scenario}</strong><span>${scenarioText}</span></div>` +
+            `</div>` +
+            renderInstanceProof(result.instanz1, p.instance1, language) +
+            renderInstanceProof(result.instanz2, p.instance2, language) +
+            renderInstanceProof(result.instanz3, p.instance3, language) +
+            `<div class="proof-total"><strong>${p.total}</strong>` +
+            `<span>${p.outside}: ${formatMoney(s.aussergerichtlich, language)}</span>` +
+            `<span>${p.ownCosts}: ${formatMoney(s.eigeneKosten, language)}</span>` +
+            `<span>${p.fullCourt}: ${formatMoney(s.volleGerichtskosten, language)}</span>` +
+            `<span>${p.pke}: ${formatMoney(s.vollePke, language)}</span>` +
+            `<code>${s.formel} = ${formatMoney(s.ausgewaehltesTotal, language)}</code></div>`;
+    }
+
+    window.CAPTransparency = { render: renderCalculationProof };
 
     document.addEventListener('DOMContentLoaded', function () {
         const language = document.documentElement.lang === 'fr' ? 'fr' : 'de';

@@ -42,6 +42,42 @@ const CAPCalculator = {
     },
 
     /**
+     * Liefert die verwendeten Tabellenstufen für einen prüfbaren Rechennachweis.
+     */
+    getInterpolationContext(streitwert, table) {
+        if (!table || table.length === 0) return null;
+
+        let lower = table[0];
+        let upper = table[table.length - 1];
+        for (let i = 0; i < table.length; i++) {
+            if (table[i].streitwert <= streitwert) lower = table[i];
+            if (table[i].streitwert >= streitwert) {
+                upper = table[i];
+                break;
+            }
+        }
+
+        let ratio = 0;
+        let methode = 'untere_grenze';
+        if (lower.streitwert === upper.streitwert) {
+            methode = streitwert === lower.streitwert ? 'exakter_tabellenwert' : 'begrenzter_tabellenwert';
+        } else if (streitwert >= upper.streitwert) {
+            ratio = 1;
+            methode = 'obere_grenze';
+        } else if (streitwert > lower.streitwert) {
+            ratio = (streitwert - lower.streitwert) / (upper.streitwert - lower.streitwert);
+            methode = 'lineare_interpolation';
+        }
+
+        return {
+            methode,
+            untereStufe: lower.streitwert,
+            obereStufe: upper.streitwert,
+            interpolationsfaktor: ratio
+        };
+    },
+
+    /**
      * Berechnet die Schlichtungsgebühr
      */
     getSchlichtungsgebuehr(streitwert, kanton) {
@@ -80,7 +116,15 @@ const CAPCalculator = {
         const faktor = ausschoepfung / 100;
         const berechnet = min + faktor * (max - min);
 
-        return { min, mittel, max, berechnet };
+        return {
+            min, mittel, max, berechnet,
+            nachweis: {
+                ...this.getInterpolationContext(streitwert, table),
+                streitwert,
+                ausschoepfung: ausschoepfung / 100,
+                formel: 'min + ausschoepfung * (max - min)'
+            }
+        };
     },
 
     /**
@@ -102,7 +146,15 @@ const CAPCalculator = {
         const faktor = ausschoepfung / 100;
         const berechnet = min + faktor * (max - min);
 
-        return { min, mittel, max, berechnet };
+        return {
+            min, mittel, max, berechnet,
+            nachweis: {
+                ...this.getInterpolationContext(streitwert, table),
+                streitwert,
+                ausschoepfung: ausschoepfung / 100,
+                formel: 'min + ausschoepfung * (max - min)'
+            }
+        };
     },
 
     /**
@@ -222,7 +274,27 @@ const CAPCalculator = {
             gesamtInstanz1: 0,
             gesamtInstanz2: 0,
             gesamtInstanz3: 0,
-            gesamtTotal: 0
+            gesamtTotal: 0,
+            szenarien: { obsiegen: 0, vergleich: 0, unterliegen: 0 },
+            nachweis: {
+                bemessung: {
+                    zeitaufwand: zeitaufwand || 0,
+                    bedeutung: bedeutung || 0,
+                    schwierigkeit: schwierigkeit || 0,
+                    punkte: (zeitaufwand || 0) + (bedeutung || 0) + (schwierigkeit || 0),
+                    maximum: 24,
+                    ausschoepfung: ausschoepfung / 100
+                },
+                saetze: { spesen: meta.spesen_prozent, mwst: meta.mwst },
+                szenario: {
+                    auswahl: erfolgsaussichten,
+                    gerichtskostenFaktor: istOptimistisch ? 0.5 : 1,
+                    pkeEnthalten: !istOptimistisch,
+                    hinweis: istOptimistisch
+                        ? 'Vergleich: 50% Gerichtskosten, keine Parteikostenentschädigung.'
+                        : 'Neutral und pessimistisch: volle Gerichtskosten und Parteikostenentschädigung.'
+                }
+            }
         };
 
         // === AUSSERGERICHTLICH ===
@@ -342,6 +414,31 @@ const CAPCalculator = {
         } else {
             result.gesamtTotal = result.gesamtAussergerichtlich;
         }
+
+        const eigeneKostenInstanzen = [result.instanz1, result.instanz2, result.instanz3]
+            .filter(instanz => instanz.aktiv)
+            .reduce((summe, instanz) => summe + instanz.anwaltshonorar.berechnet +
+                (instanz.honorarVereinbarung || 0) + instanz.spesen + instanz.mwst, 0);
+        const volleGerichtskosten = [result.instanz1, result.instanz2, result.instanz3]
+            .filter(instanz => instanz.aktiv)
+            .reduce((summe, instanz) => summe + instanz.gerichtskosten.berechnet, 0);
+        const vollePke = [result.instanz1, result.instanz2, result.instanz3]
+            .filter(instanz => instanz.aktiv)
+            .reduce((summe, instanz) => summe + instanz.pke, 0);
+        const eigeneKosten = result.aussergerichtlich.total + eigeneKostenInstanzen;
+
+        result.szenarien.obsiegen = eigeneKosten;
+        result.szenarien.vergleich = eigeneKosten + volleGerichtskosten * 0.5;
+        result.szenarien.unterliegen = eigeneKosten + volleGerichtskosten + vollePke;
+        result.nachweis.summen = {
+            aussergerichtlich: result.aussergerichtlich.total,
+            eigeneKostenInstanzen,
+            eigeneKosten,
+            volleGerichtskosten,
+            vollePke,
+            ausgewaehltesTotal: result.gesamtTotal,
+            formel: 'eigene Kosten + effektive Gerichtskosten + gegebenenfalls PKE'
+        };
 
         return result;
     },
