@@ -201,7 +201,7 @@ Vollständige Liste in KOSTEN.md
 
 ## Deployment
 
-Statische Seite, gehostet auf GitHub Pages oder ähnlich.
+Statische Seite, gehostet via Coolify.
 
 Kein Build-Prozess nötig - direkt HTML/CSS/JS.
 
