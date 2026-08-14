@@ -1032,7 +1032,7 @@
                     </svg>
                     Enregistrer en PDF
                 </button>
-                <button class="btn btn-outline" onclick="window.print()">
+                <button class="btn btn-outline" onclick="printPDF()" title="Crée le PDF Allianz et ouvre la boîte de dialogue d’impression">
                     <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
                         <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/>
                         <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/>
@@ -1088,7 +1088,7 @@
     <script src="../scripts/cap-ui.js?v=20260814-4"></script>
     <script src="../scripts/cap-calculator.js?v=20260814-4"></script>
     <script src="../scripts/cap-fonts.js?v=20260814-4"></script>
-    <script src="../scripts/cap-pdf.js?v=20260814-4"></script>
+    <script src="../scripts/cap-pdf.js?v=20260814-5"></script>
     <script>
         // Initialisation
         document.addEventListener('DOMContentLoaded', function() {
@@ -1360,8 +1360,7 @@
             saveToStorage();
         }
 
-        function exportPDF() {
-            // Calcul actuel
+        function getPDFCalculation() {
             const rechtsgebiet = document.getElementById('rechtsgebiet').value;
             const streitwert1 = parseFloat(document.getElementById('streitwert1').value) || 0;
             const schlichtungKostenfrei = isSchlichtungKostenfrei(rechtsgebiet, streitwert1);
@@ -1394,7 +1393,17 @@
             };
 
             const result = CAPCalculator.berechneAlles(params);
+            return { result, params };
+        }
+
+        function exportPDF() {
+            const { result, params } = getPDFCalculation();
             CAPPdfExport.generatePDF(result, params, 'fr');
+        }
+
+        function printPDF() {
+            const { result, params } = getPDFCalculation();
+            CAPPdfExport.printPDF(result, params, 'fr');
         }
 
         function resetForm() {

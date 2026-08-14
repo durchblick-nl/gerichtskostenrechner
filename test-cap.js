@@ -190,7 +190,22 @@ console.log('\n--- PDF-Export ---');
     test('CAP-PDF enthält ein substanzielles Dokument', document.output('arraybuffer').byteLength > 15000);
     test('CAP-PDF registriert Allianz Neo Regular und Bold',
         document.getFontList().AllianzNeo?.includes('normal') && document.getFontList().AllianzNeo?.includes('bold'));
+    test('CAP-PDF verwendet einen sicheren Dateinamen',
+        CAPPdfExport.getFilename(params) === 'CAP_Kostenberechnung_CAP-Test.pdf');
     test('PDF-Dateinamen werden sicher normalisiert', CAPPdfExport.cleanFilename('Fall / 42') === 'Fall_42');
+
+    let openedPrintPdf = null;
+    global.window = {
+        open(url, target) {
+            openedPrintPdf = { url, target };
+            return {};
+        }
+    };
+    const printDocument = CAPPdfExport.printPDF(result, params, 'de');
+    delete global.window;
+    test('Drucken öffnet das generierte PDF in einem neuen Tab',
+        openedPrintPdf?.url.startsWith('blob:') && openedPrintPdf.target === '_blank');
+    test('Druck-PDF enthält den automatischen Druckbefehl', printDocument.output().includes('/OpenAction'));
 }
 
 console.log('\n=== ERGEBNIS ===');

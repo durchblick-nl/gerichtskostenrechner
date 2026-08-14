@@ -120,12 +120,29 @@ const CAPPdfExport = {
 
         this.addFooters(doc, texts);
 
-        const filename = params.fallnummer
-            ? `CAP_Kostenberechnung_${this.cleanFilename(params.fallnummer)}.pdf`
-            : `CAP_Kostenberechnung_${this.formatDateFile(params.datum)}.pdf`;
+        const filename = this.getFilename(params);
 
         if (options.save !== false) doc.save(filename);
         return doc;
+    },
+
+    printPDF(result, params, lang = 'de') {
+        const doc = this.generatePDF(result, params, lang, { save: false });
+        if (!doc) return null;
+        if (typeof doc.autoPrint === 'function') doc.autoPrint();
+
+        if (typeof window !== 'undefined') {
+            const pdfUrl = doc.output('bloburl');
+            const printWindow = window.open(pdfUrl, '_blank');
+            if (!printWindow) doc.save(this.getFilename(params));
+        }
+        return doc;
+    },
+
+    getFilename(params) {
+        return params.fallnummer
+            ? `CAP_Kostenberechnung_${this.cleanFilename(params.fallnummer)}.pdf`
+            : `CAP_Kostenberechnung_${this.formatDateFile(params.datum)}.pdf`;
     },
 
     registerFonts(doc) {
