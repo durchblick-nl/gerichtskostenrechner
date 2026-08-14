@@ -1,0 +1,200 @@
+/** CAP tool UI enhancements shared by the German and French pages. */
+(function () {
+    'use strict';
+
+    const CANTON_ORDER = [
+        'AG', 'AI', 'AR', 'BE', 'BL', 'BS', 'FR', 'GE', 'GL', 'GR', 'JU', 'LU', 'NE',
+        'NW', 'OW', 'SG', 'SH', 'SO', 'SZ', 'TG', 'TI', 'UR', 'VD', 'VS', 'ZG', 'ZH'
+    ];
+
+    const TEXTS = {
+        de: {
+            help: 'Erklärung anzeigen',
+            dataTitle: 'Datenbasis',
+            quality: {
+                excel: 'CAP-Excel-Tabelle',
+                excel_ergaenzt: 'CAP-Excel + Ergänzung',
+                orientierungsmodell: 'Orientierungsmodell'
+            },
+            officialSource: 'Offizielle Rechtsgrundlage',
+            reviewed: 'Quellenprüfung und Parameterstand: 14.08.2026',
+            federalDetail: 'Bundesrecht und gemeinsame Tarife',
+            cantonDetail: 'Kantonale Rechtsgrundlagen',
+            sourceHint: 'Die Links führen zu den offiziellen Erlassen oder Gesetzessammlungen. Gerichte legen Gebühren innerhalb gesetzlicher Rahmen nach Aufwand, Schwierigkeit und Bedeutung des Falls fest.',
+            methodNote: '<strong>Methodik:</strong> Die zehn ursprünglichen CAP-Kantone verwenden aus dem Excel-Modell extrahierte Tarifkurven. TI, VD und VS enthalten eine gekennzeichnete Ergänzung für summarische Anwaltshonorare. Die übrigen 16 Kantone sind transparente Orientierungsmodelle auf Basis der Zürcher CAP-Kurve und des dokumentierten Kantonsfaktors. Es handelt sich nicht um verbindliche Kostenvoranschläge eines Gerichts.',
+            resultTooltips: {
+                'Anwaltshonorar': 'Kosten des eigenen Anwalts. Vertragliches Honorar und gerichtlich zugesprochene Parteientschädigung können voneinander abweichen.',
+                'Spesen': 'Pauschal modellierte Auslagen von 3% des Honorars, etwa für Porto, Kopien und Kommunikation.',
+                'MwSt': 'Mehrwertsteuer auf steuerbare Anwaltsleistungen und Spesen; aktueller Normalsatz 8,1%.',
+                'Schlichtung': 'Gerichtsgebühr der Schlichtungsbehörde. In den Fällen von Art. 113/114 ZPO kann sie CHF 0 betragen.',
+                'Gerichtskosten': 'Entscheidgebühr des Gerichts. Zusätzliche Beweis-, Übersetzungs- und Gutachterkosten sind nicht automatisch enthalten.',
+                'PKE': 'Parteikostenentschädigung an die Gegenpartei bei Unterliegen. Sie wird nach kantonalem Tarif festgesetzt.',
+                'Anwaltskosten': 'Summe der modellierten eigenen Anwaltskosten einschliesslich Spesen und MWST.'
+            },
+            tooltips: {
+                fallnummer: 'Optionale interne Referenz. Sie beeinflusst die Berechnung nicht und wird nur lokal im Browser gespeichert.',
+                datum: 'Berechnungsdatum für Dokumentation und PDF. Die hinterlegten Tarife werden nicht historisch nach Datum umgeschaltet.',
+                kanton: 'Massgebend ist der Gerichtsstand. Die kantonalen Tarife gelten für die erste und zweite Instanz; das Bundesgericht verwendet einen eidgenössischen Tarif.',
+                verfahrensart: 'Ordentlich/vereinfacht: reguläre Zivilprozesse; das vereinfachte Verfahren gilt grundsätzlich bis CHF 30’000. Summarisch: beschleunigte Verfahren, etwa vorsorgliche Massnahmen, Rechtsschutz in klaren Fällen oder gesetzlich bezeichnete Angelegenheiten.',
+                rechtsgebiet: 'Das Rechtsgebiet bestimmt insbesondere, ob das Schlichtungsverfahren nach Art. 113/114 ZPO gerichtskostenfrei ist. Andere Kosten können trotzdem anfallen.',
+                streitwert1: 'Geldwert des eingeklagten Anspruchs oder Streitgegenstands. Er steuert die meisten Gerichts- und Parteikostentarife.',
+                streitwert2: 'Wert der vor der kantonalen Rechtsmittelinstanz noch streitigen Begehren. Er kann tiefer sein, wenn nur ein Teil des Urteils angefochten wird.',
+                streitwert3: 'Wert der vor Bundesgericht noch streitigen Begehren. Zusätzlich gelten die Eintretensvoraussetzungen des BGG, darunter Streitwertgrenzen und zulässige Rügen.',
+                zeitaufwand: 'Schätzt den objektiv gebotenen Aufwand. Ein höherer Wert verschiebt die Berechnung innerhalb des gesetzlichen Tarifrahmens nach oben.',
+                bedeutung: 'Berücksichtigt wirtschaftliche und persönliche Bedeutung sowie Verantwortung. Dies ist ein Ermessenskriterium, kein eigener Zuschlag.',
+                schwierigkeit: 'Berücksichtigt rechtliche und tatsächliche Komplexität, Umfang der Akten und Beweisfragen.',
+                erfolgsaussichten: 'Optimistisch modelliert einen Vergleich mit 50% Gerichtskosten und ohne gegnerische Parteientschädigung. Neutral und pessimistisch zeigen eine stärkere Kostenbelastung; dies ist keine Erfolgsprognose.',
+                'aussergerichtlich-aktiv': 'Schaltet Beratung, Korrespondenz, Verhandlungen und weitere Kosten vor Klageeinreichung ein oder aus.',
+                'stunden-anwalt': 'Geschätzter Zeitaufwand des eigenen Anwalts in der aussergerichtlichen Phase.',
+                stundenansatz: 'Vertraglicher Stundenansatz des eigenen Anwalts. Er ist vom kantonalen Parteientschädigungstarif zu unterscheiden.',
+                expertisen: 'Externe Gutachten oder Abklärungen. Tatsächliche Kosten werden direkt eingegeben und nicht aus dem Streitwert berechnet.',
+                betreibung: 'Bereits angefallene Betreibungs- oder Rechtsöffnungskosten. Die Gebühren richten sich gegebenenfalls nach der GebV SchKG.',
+                'schlichtung-aktiv': 'Vor der Klage ist grundsätzlich ein Schlichtungsversuch erforderlich. Ausnahmen und ein Verzicht bei hohem Streitwert richten sich nach Art. 198/199 ZPO.',
+                'instanz1-aktiv': 'Erstinstanzliches Verfahren vor dem sachlich und örtlich zuständigen kantonalen Gericht.',
+                'honorar-vereinbarung': 'Zusätzlich vereinbartes Honorar des eigenen Anwalts. Es wird neben dem tarifbasierten Modellbetrag berücksichtigt.',
+                'instanz2-aktiv': 'Kantonales Rechtsmittelverfahren. Berufung und Beschwerde haben unterschiedliche Voraussetzungen und Prüfungsbefugnisse.',
+                'instanz3-aktiv': 'Beschwerde an das Bundesgericht. Gerichtskosten und Parteientschädigung beruhen auf eidgenössischen, nicht kantonalen Tarifen.'
+            }
+        },
+        fr: {
+            help: 'Afficher l’explication',
+            dataTitle: 'Base de données',
+            quality: {
+                excel: 'Barème Excel CAP',
+                excel_ergaenzt: 'Excel CAP + complément',
+                orientierungsmodell: 'Modèle indicatif'
+            },
+            officialSource: 'Base légale officielle',
+            reviewed: 'Vérification des sources et état des paramètres: 14.08.2026',
+            federalDetail: 'Droit fédéral et tarifs communs',
+            cantonDetail: 'Bases légales cantonales',
+            sourceHint: 'Les liens renvoient aux actes officiels ou aux recueils législatifs. Les tribunaux fixent les frais dans les fourchettes légales selon la charge, la difficulté et l’importance de l’affaire.',
+            methodNote: '<strong>Méthode:</strong> Les dix cantons CAP d’origine utilisent les courbes tarifaires extraites du fichier Excel. TI, VD et VS comprennent un complément signalé pour les honoraires en procédure sommaire. Les seize autres cantons sont des modèles indicatifs transparents fondés sur la courbe CAP zurichoise et le facteur cantonal documenté. Il ne s’agit pas d’un devis contraignant d’un tribunal.',
+            resultTooltips: {
+                'Honoraires': 'Coût de votre propre avocat. Les honoraires contractuels peuvent différer des dépens fixés par le tribunal.',
+                'Débours': 'Débours modélisés forfaitairement à 3% des honoraires, par exemple port, copies et communications.',
+                'TVA': 'TVA sur les prestations d’avocat et les débours imposables; taux normal actuel de 8,1%.',
+                'Conciliation': 'Émolument de l’autorité de conciliation. Il peut être nul dans les cas des art. 113/114 CPC.',
+                'Frais judiciaires': 'Émolument de décision. Les frais de preuve, traduction et expertise ne sont pas automatiquement compris.',
+                'Dépens': 'Indemnité due à la partie adverse en cas de perte, fixée selon le tarif cantonal.',
+                'Frais d’avocat': 'Total modélisé de vos propres frais d’avocat, débours et TVA compris.'
+            },
+            tooltips: {
+                fallnummer: 'Référence interne facultative. Elle n’influence pas le calcul et reste enregistrée localement dans le navigateur.',
+                datum: 'Date du calcul pour la documentation et le PDF. Les tarifs historiques ne sont pas sélectionnés automatiquement selon cette date.',
+                kanton: 'Le for est déterminant. Les tarifs cantonaux s’appliquent aux deux premières instances; le Tribunal fédéral applique un tarif fédéral.',
+                verfahrensart: 'Ordinaire/simplifiée: procès civils réguliers; la procédure simplifiée s’applique en principe jusqu’à CHF 30’000. Sommaire: procédure accélérée, notamment pour mesures provisionnelles ou cas clairs.',
+                rechtsgebiet: 'Le domaine détermine notamment la gratuité de la conciliation selon les art. 113/114 CPC. D’autres frais peuvent néanmoins subsister.',
+                streitwert1: 'Valeur pécuniaire de la prétention ou de l’objet litigieux. Elle détermine la plupart des tarifs judiciaires et dépens.',
+                streitwert2: 'Valeur des conclusions encore litigieuses devant l’instance cantonale de recours. Elle peut baisser si seule une partie du jugement est contestée.',
+                streitwert3: 'Valeur encore litigieuse devant le Tribunal fédéral. Les conditions de recevabilité de la LTF s’appliquent en plus.',
+                zeitaufwand: 'Estime le temps objectivement nécessaire. Une valeur élevée déplace le calcul vers le haut de la fourchette tarifaire.',
+                bedeutung: 'Tient compte de l’importance économique ou personnelle et de la responsabilité. Il s’agit d’un critère d’appréciation.',
+                schwierigkeit: 'Tient compte de la complexité juridique et factuelle, du volume du dossier et des questions de preuve.',
+                erfolgsaussichten: 'Optimiste modélise une transaction avec 50% des frais judiciaires et sans dépens adverses. Neutre et pessimiste montrent une charge plus élevée; ce n’est pas un pronostic.',
+                'aussergerichtlich-aktiv': 'Active ou désactive les conseils, échanges et négociations avant l’introduction de l’action.',
+                'stunden-anwalt': 'Temps estimé de votre avocat pendant la phase extrajudiciaire.',
+                stundenansatz: 'Taux horaire contractuel de votre avocat, distinct du tarif cantonal des dépens.',
+                expertisen: 'Expertises ou analyses externes. Le montant réel est saisi directement.',
+                betreibung: 'Frais de poursuite ou de mainlevée déjà encourus; le cas échéant, l’OELP s’applique.',
+                'schlichtung-aktiv': 'Une tentative de conciliation précède en principe l’action. Les exceptions et la renonciation sont régies par les art. 198/199 CPC.',
+                'instanz1-aktiv': 'Procédure de première instance devant le tribunal cantonal compétent.',
+                'honorar-vereinbarung': 'Honoraires supplémentaires convenus avec votre avocat, ajoutés au montant indicatif fondé sur le tarif.',
+                'instanz2-aktiv': 'Voie de recours cantonale. L’appel et le recours ont des conditions et pouvoirs d’examen différents.',
+                'instanz3-aktiv': 'Recours au Tribunal fédéral. Les frais et dépens reposent sur des tarifs fédéraux.'
+            }
+        }
+    };
+
+    function addTooltip(target, text, language) {
+        if (!target || !text || target.querySelector('.tooltip-trigger')) return;
+        const existing = target.querySelector('[data-tooltip]');
+        if (existing) existing.removeAttribute('data-tooltip');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'tooltip-trigger no-print';
+        button.textContent = 'i';
+        button.dataset.tooltip = text;
+        button.setAttribute('aria-label', TEXTS[language].help);
+        button.setAttribute('aria-expanded', 'false');
+        button.addEventListener('click', function () {
+            const open = this.getAttribute('aria-expanded') === 'true';
+            document.querySelectorAll('.tooltip-trigger[aria-expanded="true"]').forEach(item => item.setAttribute('aria-expanded', 'false'));
+            this.setAttribute('aria-expanded', String(!open));
+        });
+        button.addEventListener('blur', function () { this.setAttribute('aria-expanded', 'false'); });
+        target.appendChild(button);
+    }
+
+    function enhanceTooltips(language) {
+        Object.entries(TEXTS[language].tooltips).forEach(([id, text]) => {
+            const input = document.getElementById(id);
+            if (!input) return;
+            let label = document.querySelector(`label[for="${id}"]`);
+            if (!label) label = input.closest('.slider-group')?.querySelector('label');
+            if (!label && input.closest('.section')) label = input.closest('.section').querySelector('.section-title');
+            addTooltip(label, text, language);
+        });
+        const resultLabels = document.querySelectorAll('.result-row > span:first-child, .cost-bar-label');
+        resultLabels.forEach(label => {
+            const key = Object.keys(TEXTS[language].resultTooltips).find(prefix => label.textContent.trim().startsWith(prefix));
+            if (key) addTooltip(label, TEXTS[language].resultTooltips[key], language);
+        });
+    }
+
+    function populateCantons(language) {
+        const select = document.getElementById('kanton');
+        if (!select || typeof CAP_DATA === 'undefined') return;
+        const selected = select.value || (language === 'fr' ? 'GE' : 'ZH');
+        select.replaceChildren(...CANTON_ORDER.map(code => {
+            const option = document.createElement('option');
+            option.value = code;
+            option.textContent = `${code} – ${CAP_DATA.kantone[code].name[language] || CAP_DATA.kantone[code].name.de}`;
+            option.selected = code === selected;
+            return option;
+        }));
+    }
+
+    function updateDataBasis(language) {
+        const box = document.getElementById('canton-data-basis');
+        const code = document.getElementById('kanton')?.value;
+        const canton = CAP_DATA.kantone[code];
+        if (!box || !canton) return;
+        const t = TEXTS[language];
+        const quality = t.quality[canton.datenqualitaet] || canton.datenqualitaet;
+        const modelClass = canton.datenqualitaet === 'orientierungsmodell' ? ' model' : '';
+        box.innerHTML = `<strong>${t.dataTitle}: ${code} – ${canton.name[language] || canton.name.de}</strong>` +
+            `<span class="quality-badge${modelClass}">${quality}</span>` +
+            `<p>${canton.methodik[language] || canton.methodik.de}</p>` +
+            `<a href="${canton.quelle.url}" target="_blank" rel="noopener">${t.officialSource}: ${canton.quelle.title}</a>` +
+            `<small>${t.reviewed}</small>`;
+    }
+
+    function renderSources(language) {
+        const federal = document.getElementById('federal-sources');
+        const cantons = document.getElementById('canton-sources');
+        if (!federal || !cantons || typeof CAP_DATA === 'undefined') return;
+        const t = TEXTS[language];
+        document.getElementById('source-hint').textContent = t.sourceHint;
+        document.getElementById('source-method').innerHTML = t.methodNote;
+        federal.innerHTML = CAP_DATA.quellen.bund.map(source =>
+            `<li><a class="source-link" href="${source.url}" target="_blank" rel="noopener">${source.title}<small>${t.federalDetail}</small></a></li>`
+        ).join('');
+        cantons.innerHTML = CANTON_ORDER.map(code => {
+            const source = CAP_DATA.quellen.kantone[code];
+            const name = CAP_DATA.kantone[code].name[language] || CAP_DATA.kantone[code].name.de;
+            return `<li><a class="source-link" href="${source.url}" target="_blank" rel="noopener">${code} – ${name}<small>${source.title}</small></a></li>`;
+        }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const language = document.documentElement.lang === 'fr' ? 'fr' : 'de';
+        if (typeof DarkMode !== 'undefined') DarkMode.init();
+        populateCantons(language);
+        enhanceTooltips(language);
+        renderSources(language);
+        updateDataBasis(language);
+        document.getElementById('kanton')?.addEventListener('change', () => updateDataBasis(language));
+        setTimeout(() => updateDataBasis(language), 0);
+    });
+})();

@@ -674,16 +674,20 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../css/cap-tool.css">
 </head>
 <body>
     <div class="cap-container">
         <header class="cap-header no-print">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div class="header-row">
                 <div>
                     <h1>Schadentool - Prozesskostenrechner</h1>
                     <p>Berechnung voraussichtlicher Kosten für Zivilverfahren</p>
                 </div>
-                <a href="../fr/cap-tool.html" class="lang-switch" style="background: rgba(255,255,255,0.2); color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 500;">FR</a>
+                <div class="header-actions">
+                    <button type="button" class="dark-mode-toggle" aria-label="Dunkelmodus umschalten" onclick="DarkMode.toggle()"><i aria-hidden="true"></i></button>
+                    <a href="../fr/cap-tool.html" class="lang-switch" aria-label="Französische Version">FR</a>
+                </div>
             </div>
         </header>
 
@@ -738,6 +742,8 @@
                     </select>
                 </div>
             </div>
+
+            <div class="data-basis" id="canton-data-basis" aria-live="polite"></div>
 
             <div class="info-box info-box-art114" id="art114-info" style="display: none;">
                 <strong>Art. 114 ZPO - Kostenfreies Schlichtungsverfahren:</strong> Bei diesem Rechtsgebiet fallen im Schlichtungsverfahren keine Gerichtskosten an. Die Schlichtungskosten werden auf CHF 0 gesetzt.
@@ -1164,6 +1170,22 @@
             </div>
         </section>
 
+        <section class="section source-section no-print" id="sources">
+            <div class="section-header">
+                <span class="section-number">i</span>
+                <h2 class="section-title">Methodik, Rechtstexte und Quellen</h2>
+            </div>
+            <p class="source-intro" id="source-hint"></p>
+            <h3 class="source-subtitle">Bundesrecht</h3>
+            <ul class="federal-sources" id="federal-sources"></ul>
+            <h3 class="source-subtitle">Alle 26 Kantone</h3>
+            <ul class="canton-sources" id="canton-sources"></ul>
+            <div class="method-note" id="source-method"></div>
+            <div class="method-note">
+                <strong>Wichtige Grenzen:</strong> Nicht enthalten sind insbesondere Beweisführung, Übersetzungen, Gutachten des Gerichts, Reisekosten, besondere Zuschläge, unentgeltliche Rechtspflege sowie abweichende richterliche Ermessensentscheide. Seit 1. Januar 2025 darf der Kostenvorschuss nach Art. 98 ZPO grundsätzlich höchstens die Hälfte der mutmasslichen Gerichtskosten betragen; das ändert nicht die endgültige Kostenhöhe. Anwaltsleistungen werden mit dem aktuellen MWST-Normalsatz von 8,1% modelliert.
+            </div>
+        </section>
+
         <div class="offline-download" style="max-width: 800px; margin: 2rem auto;">
             <h3>Offline-Version herunterladen</h3>
             <p class="ironic">Wir versprechen, dass wir keine Daten speichern und alles im Browser läuft. Aber falls Sie uns trotzdem nicht vertrauen...</p>
@@ -1182,7 +1204,9 @@
 
     <!-- jsPDF für PDF-Export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
+    <script src="../scripts/utils.js"></script>
     <script src="../scripts/cap-data.js"></script>
+    <script src="../scripts/cap-ui.js"></script>
     <script src="../scripts/cap-calculator.js"></script>
     <script src="../scripts/cap-pdf.js"></script>
     <script>

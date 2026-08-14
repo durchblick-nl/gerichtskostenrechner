@@ -61,6 +61,7 @@ const CAPPdfExport = {
 
         const baseDataLines = [
             [texts.canton, kantonName],
+            [texts.dataBasis, this.getDataQualityText(result.datenqualitaet, lang)],
             [texts.procedure, params.verfahrensart === 'summarisch' ? texts.summary : texts.ordinary],
             [texts.legalArea, rechtsgebietText],
             [texts.disputeValue + ' 1', fmt(params.streitwert1)],
@@ -319,6 +320,14 @@ const CAPPdfExport = {
         return texts[lang]?.[wert] || texts.de[wert] || wert;
     },
 
+    getDataQualityText(quality, lang) {
+        const texts = {
+            de: { excel: 'CAP-Excel-Tabelle', excel_ergaenzt: 'CAP-Excel + Ergänzung', orientierungsmodell: 'Orientierungsmodell' },
+            fr: { excel: 'Barème Excel CAP', excel_ergaenzt: 'Excel CAP + complément', orientierungsmodell: 'Modèle indicatif' }
+        };
+        return texts[lang]?.[quality] || texts.de[quality] || quality || '-';
+    },
+
     /**
      * Rechtsgebiet Text (Art. 114 ZPO)
      */
@@ -360,6 +369,7 @@ const CAPPdfExport = {
                 date: 'Date',
                 baseData: 'Données de base',
                 canton: 'Canton',
+                dataBasis: 'Base de données',
                 procedure: 'Type de procédure',
                 ordinary: 'Procédure ordinaire/simplifiée',
                 summary: 'Procédure sommaire',
@@ -389,7 +399,7 @@ const CAPPdfExport = {
                 subtotal: 'Sous-total',
                 grandTotal: 'FRAIS TOTAUX (estimation)',
                 disclaimer: 'Cet outil sert uniquement d\'orientation. Les frais réels peuvent varier.',
-                dataStatus: 'État des données: 2024 | Basé sur les règlements cantonaux'
+                dataStatus: 'État: 14.08.2026 | Excel CAP et modèles cantonaux signalés'
             };
         }
 
@@ -400,6 +410,7 @@ const CAPPdfExport = {
             date: 'Datum',
             baseData: 'Basisdaten',
             canton: 'Kanton',
+            dataBasis: 'Datenbasis',
             procedure: 'Verfahrensart',
             ordinary: 'Ordentliches/Vereinfachtes Verfahren',
             summary: 'Summarisches Verfahren',
@@ -429,7 +440,7 @@ const CAPPdfExport = {
             subtotal: 'Zwischentotal',
             grandTotal: 'GESAMTTOTAL (voraussichtlich)',
             disclaimer: 'Dieses Tool dient nur zur Orientierung. Die tatsächlichen Kosten können abweichen.',
-            dataStatus: 'Datenstand: 2024 | Basierend auf kantonalen Gebührenverordnungen'
+            dataStatus: 'Stand: 14.08.2026 | CAP-Excel und gekennzeichnete Kantonsmodelle'
         };
     }
 };

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+from copy import deepcopy
 from pathlib import Path
 
 import openpyxl
@@ -37,6 +38,66 @@ CANTON_BLOCKS = {
     "TI": {"row": 283, "name": {"de": "Tessin", "fr": "Tessin"}, "basis": "CAP Excel 2016"},
     "VD": {"row": 309, "name": {"de": "Waadt", "fr": "Vaud"}, "basis": "CAP Excel 2016"},
 }
+
+# Cantons not contained in the 2016 CAP workbook. Their first- and second-
+# instance values are transparent orientation models based on the Zurich CAP
+# tables and the cantonal factors documented by gerichtskostenrechner.ch.
+# They must not be presented as exact tariff decisions by a court.
+SUPPLEMENTAL_CANTONS = {
+    "AI": {"name": {"de": "Appenzell Innerrhoden", "fr": "Appenzell Rhodes-Intérieures"}, "factor": 0.90},
+    "AR": {"name": {"de": "Appenzell Ausserrhoden", "fr": "Appenzell Rhodes-Extérieures"}, "factor": 0.85},
+    "BL": {"name": {"de": "Basel-Landschaft", "fr": "Bâle-Campagne"}, "factor": 0.95},
+    "FR": {"name": {"de": "Freiburg", "fr": "Fribourg"}, "factor": 1.20},
+    "GL": {"name": {"de": "Glarus", "fr": "Glaris"}, "factor": 0.85},
+    "GR": {"name": {"de": "Graubünden", "fr": "Grisons"}, "factor": 2.50},
+    "JU": {"name": {"de": "Jura", "fr": "Jura"}, "factor": 1.20},
+    "NE": {"name": {"de": "Neuenburg", "fr": "Neuchâtel"}, "factor": 1.00},
+    "NW": {"name": {"de": "Nidwalden", "fr": "Nidwald"}, "factor": 0.80},
+    "OW": {"name": {"de": "Obwalden", "fr": "Obwald"}, "factor": 0.80},
+    "SH": {"name": {"de": "Schaffhausen", "fr": "Schaffhouse"}, "factor": 0.90},
+    "SO": {"name": {"de": "Solothurn", "fr": "Soleure"}, "factor": 0.90},
+    "SZ": {"name": {"de": "Schwyz", "fr": "Schwytz"}, "factor": 0.90},
+    "TG": {"name": {"de": "Thurgau", "fr": "Thurgovie"}, "factor": 0.50},
+    "UR": {"name": {"de": "Uri", "fr": "Uri"}, "factor": 1.50},
+    "ZG": {"name": {"de": "Zug", "fr": "Zoug"}, "factor": 1.25},
+}
+
+CANTON_SOURCES = {
+    "AG": ("Gebührendekret SAR 662.110", "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/662.110"),
+    "AI": ("Gerichte und Gesetzessammlung Appenzell I.Rh.", "https://www.ai.ch/gerichte"),
+    "AR": ("Gesetzessammlung Appenzell A.Rh.", "https://ar.clex.ch/"),
+    "BE": ("Verfahrenskosten Zivilgerichtsbarkeit", "https://www.zsg.justice.be.ch/de/start/themen/zivilrecht/kosten/verfahrenskosten.html"),
+    "BL": ("Gebührenverordnung SGS 170.31", "https://bl.clex.ch/app/de/texts_of_law/170.31"),
+    "BS": ("Gerichtsgebührenreglement SG 154.810", "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/154.810"),
+    "FR": ("Règlement sur la justice RSF 130.11", "https://bdlf.fr.ch/app/fr/texts_of_law/130.11"),
+    "GE": ("RTFMC E 1 05.10", "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm"),
+    "GL": ("Gesetzessammlung Glarus", "https://gesetze.gl.ch/"),
+    "GR": ("Gerichtsgebührenverordnung BR 320.210", "https://www.gr-lex.gr.ch/app/de/texts_of_law/320.210"),
+    "JU": ("Décret sur les émoluments judiciaires 176.511", "https://rsju.jura.ch/fr/viewdocument.html?idn=20021&id=34172"),
+    "LU": ("Justiz-Kostenverordnung", "https://gerichte.lu.ch/rechtsgebiete/prozesskosten/zivilprozess/gerichtskosten"),
+    "NE": ("Loi fixant le tarif des frais RSN 164.1", "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf"),
+    "NW": ("Gesetzessammlung Nidwalden", "https://gesetze.nw.ch/"),
+    "OW": ("Gesetzesdatenbank Obwalden", "https://gdb.ow.ch/"),
+    "SG": ("Gerichtskostenverordnung sGS 941.12", "https://www.gesetzessammlung.sg.ch/frontend/versions/1569"),
+    "SH": ("Rechtsbuch Schaffhausen", "https://rechtsbuch.sh.ch/"),
+    "SO": ("Gebührentarif BGS 615.11", "https://bgs.so.ch/app/de/texts_of_law/615.11"),
+    "SZ": ("Gebühren und Entschädigungen Kanton Schwyz", "https://www.sz.ch/behoerden/justiz/verwaltungsgericht/kosten-und-entschaedigungen.html/8756-8758-8801-11738-11855"),
+    "TG": ("Gebührenverordnung RB 638.1", "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/638.1"),
+    "TI": ("Legge sulla tariffa giudiziaria", "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge/num/137"),
+    "UR": ("Rechtsbuch Uri", "https://rechtsbuch.ur.ch/"),
+    "VD": ("Tarif des frais judiciaires civils", "https://prestations.vd.ch/pub/blv-publication/actes/consolide/270.11.5"),
+    "VS": ("Gebührentarif GTar 173.8", "https://lex.vs.ch/app/de/texts_of_law/173.8"),
+    "ZG": ("Kostenverordnung Obergericht BGS 161.7", "https://bgs.zg.ch/app/de/texts_of_law/161.7"),
+    "ZH": ("Gebührenverordnung Obergericht LS 211.11", "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-211_11-2010_09_08-2011_01_01-087.html"),
+}
+
+FEDERAL_SOURCES = [
+    {"title": "Schweizerische Zivilprozessordnung (ZPO)", "url": "https://www.fedlex.admin.ch/eli/cc/2010/262/de"},
+    {"title": "Bundesgerichtsgesetz (BGG)", "url": "https://www.fedlex.admin.ch/eli/cc/2006/218/de"},
+    {"title": "Tarif für die Gerichtsgebühren vor Bundesgericht", "url": "https://www.fedlex.admin.ch/eli/cc/2006/1055/de"},
+    {"title": "Reglement über die Parteientschädigung vor Bundesgericht", "url": "https://www.fedlex.admin.ch/eli/cc/2006/1056/de"},
+    {"title": "Aktuelle MWST-Sätze (ESTV)", "url": "https://www.estv.admin.ch/de/mwst-steuersaetze-schweiz"},
+]
 
 GROUPS = {
     "anwalt_ordentlich": ("anwaltshonorare", "ordentlich_1inst", 0),
@@ -179,6 +240,24 @@ def js_dump(data):
     )
 
 
+def scale_table(table, factor):
+    scaled = deepcopy(table)
+    for row in scaled:
+        for field in ("min", "mittel", "max"):
+            row[field] = round(row.get(field, 0) * factor, 6)
+    return scaled
+
+
+def scale_schlichtung(table, factor):
+    scaled = deepcopy(table)
+    for row in scaled:
+        if "gebuehr" in row:
+            row["gebuehr"] = round(row["gebuehr"] * factor, 6)
+        if "satz" in row:
+            row["satz"] = round(row["satz"] * factor, 6)
+    return scaled
+
+
 def main():
     wb = openpyxl.load_workbook(WORKBOOK, data_only=True, keep_vba=True)
     formula_wb = openpyxl.load_workbook(WORKBOOK, data_only=False, keep_vba=True)
@@ -186,9 +265,10 @@ def main():
 
     data = {
         "meta": {
-            "version": "2.0.0",
+            "version": "3.0.0",
             "source": "CAP Schadentool Excel v032016_2",
             "generated_from": "tool_cap/Schadentool_v032016_2.xlsm",
+            "reviewed_at": "2026-08-14",
             "mwst": MWST_CURRENT,
             "mwst_legacy_excel": MWST_LEGACY_EXCEL,
             "mwst_current_since": "2024-01-01",
@@ -235,6 +315,12 @@ def main():
         canton = {
             "name": info["name"],
             "rechtsgrundlage": info["basis"],
+            "datenqualitaet": "excel",
+            "methodik": {
+                "de": "Gebührentabellen aus dem CAP-Excel 2016; aktuelle Parameter werden separat angewendet.",
+                "fr": "Barèmes extraits du fichier Excel CAP 2016; les paramètres actuels sont appliqués séparément.",
+            },
+            "quelle": {"title": CANTON_SOURCES[code][0], "url": CANTON_SOURCES[code][1]},
             "gerichtskosten": {},
             "anwaltshonorare": {},
             "schlichtung": extract_schlichtung(wb, code),
@@ -245,6 +331,68 @@ def main():
             if table:
                 canton[bucket][key] = table
         data["kantone"][code] = canton
+
+    # The original workbook contains no separate summary-proceedings attorney
+    # table for TI, VD and VS. A 50% orientation value avoids the previous zero
+    # result while keeping the supplement explicitly identifiable in the UI.
+    for code in ("TI", "VD", "VS"):
+        canton = data["kantone"][code]
+        canton["anwaltshonorare"]["summarisch"] = scale_table(
+            canton["anwaltshonorare"]["ordentlich_1inst"], 0.5
+        )
+        canton["datenqualitaet"] = "excel_ergaenzt"
+        canton["methodik"] = {
+            "de": "CAP-Excel-Tabellen; das dort fehlende summarische Anwaltshonorar wird als 50% des ordentlichen Tarifs geschätzt.",
+            "fr": "Barèmes Excel CAP; les honoraires sommaires manquants sont estimés à 50% du tarif ordinaire.",
+        }
+
+    # Federal Supreme Court tariffs are federal and identical for every canton.
+    # Store them once and make the calculator use this common source.
+    federal_reference = data["kantone"]["ZH"]
+    data["bundesgericht"] = {
+        "gerichtskosten": federal_reference["gerichtskosten"].pop("bundesgericht"),
+        "anwaltshonorare": federal_reference["anwaltshonorare"].pop("bundesgericht"),
+        "quellen": FEDERAL_SOURCES[1:4],
+    }
+    for code, canton in data["kantone"].items():
+        if code != "ZH":
+            canton["gerichtskosten"].pop("bundesgericht", None)
+            canton["anwaltshonorare"].pop("bundesgericht", None)
+
+    # Extend the CAP tool to all 26 cantons. These additions intentionally use
+    # an orientation model until independently encoded cantonal tariff tables
+    # replace them. The provenance is exposed in the UI and PDF output.
+    reference = data["kantone"]["ZH"]
+    for code, info in SUPPLEMENTAL_CANTONS.items():
+        factor = info["factor"]
+        data["kantone"][code] = {
+            "name": info["name"],
+            "rechtsgrundlage": CANTON_SOURCES[code][0],
+            "datenqualitaet": "orientierungsmodell",
+            "methodik": {
+                "de": f"Orientierungsmodell: Zürcher CAP-Tarifkurven × kantonaler Faktor {factor:.2f}.",
+                "fr": f"Modèle indicatif: courbes tarifaires CAP de Zurich × facteur cantonal {factor:.2f}.",
+            },
+            "faktor": factor,
+            "quelle": {"title": CANTON_SOURCES[code][0], "url": CANTON_SOURCES[code][1]},
+            "gerichtskosten": {
+                key: scale_table(table, factor)
+                for key, table in reference["gerichtskosten"].items()
+            },
+            "anwaltshonorare": {
+                key: scale_table(table, factor)
+                for key, table in reference["anwaltshonorare"].items()
+            },
+            "schlichtung": scale_schlichtung(reference["schlichtung"], factor),
+        }
+
+    data["quellen"] = {
+        "bund": FEDERAL_SOURCES,
+        "kantone": {
+            code: {"title": source[0], "url": source[1]}
+            for code, source in CANTON_SOURCES.items()
+        },
+    }
 
     OUTPUT.write_text(js_dump(data), encoding="utf-8")
 

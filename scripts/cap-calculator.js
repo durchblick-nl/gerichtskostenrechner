@@ -65,10 +65,12 @@ const CAPCalculator = {
      */
     getGerichtskosten(streitwert, kanton, instanz, ausschoepfung) {
         const kantonData = CAP_DATA.kantone[kanton];
-        if (!kantonData) return { min: 0, mittel: 0, max: 0 };
+        if (!kantonData) return { min: 0, mittel: 0, max: 0, berechnet: 0 };
 
-        const table = kantonData.gerichtskosten[instanz];
-        if (!table) return { min: 0, mittel: 0, max: 0 };
+        const table = instanz === 'bundesgericht'
+            ? CAP_DATA.bundesgericht?.gerichtskosten
+            : kantonData.gerichtskosten[instanz];
+        if (!table) return { min: 0, mittel: 0, max: 0, berechnet: 0 };
 
         const min = this.interpolate(streitwert, table, 'min');
         const mittel = this.interpolate(streitwert, table, 'mittel');
@@ -86,10 +88,12 @@ const CAPCalculator = {
      */
     getAnwaltshonorar(streitwert, kanton, instanz, ausschoepfung) {
         const kantonData = CAP_DATA.kantone[kanton];
-        if (!kantonData) return { min: 0, mittel: 0, max: 0 };
+        if (!kantonData) return { min: 0, mittel: 0, max: 0, berechnet: 0 };
 
-        const table = kantonData.anwaltshonorare[instanz];
-        if (!table) return { min: 0, mittel: 0, max: 0 };
+        const table = instanz === 'bundesgericht'
+            ? CAP_DATA.bundesgericht?.anwaltshonorare
+            : kantonData.anwaltshonorare[instanz];
+        if (!table) return { min: 0, mittel: 0, max: 0, berechnet: 0 };
 
         const min = this.interpolate(streitwert, table, 'min');
         const mittel = this.interpolate(streitwert, table, 'mittel');
@@ -152,6 +156,9 @@ const CAPCalculator = {
         const result = {
             kanton,
             kantonName: CAP_DATA.kantone[kanton]?.name || { de: kanton, fr: kanton },
+            datenqualitaet: CAP_DATA.kantone[kanton]?.datenqualitaet || 'unbekannt',
+            methodik: CAP_DATA.kantone[kanton]?.methodik || { de: '', fr: '' },
+            quelle: CAP_DATA.kantone[kanton]?.quelle || null,
             ausschoepfung,
             erfolgsFaktor,
 

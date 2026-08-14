@@ -53,17 +53,21 @@ console.log('=== CAP SCHADENTOOL TESTS ===\n');
 console.log('--- Datenbasis ---');
 test('Aktuelle MWST ist 8.1%', CAP_DATA.meta.mwst === 0.081);
 test('Legacy-MWST aus Excel bleibt dokumentiert', CAP_DATA.meta.mwst_legacy_excel === 0.077);
+test('Alle 26 Kantone sind im CAP-Datenmodell vorhanden', Object.keys(CAP_DATA.kantone).length === 26);
+test('Bundesgerichtstarife sind zentral hinterlegt',
+    CAP_DATA.bundesgericht.gerichtskosten && CAP_DATA.bundesgericht.anwaltshonorare);
 
 for (const [code, canton] of Object.entries(CAP_DATA.kantone)) {
-    test(`${code}: Gerichtskosten vollständig`,
+    test(`${code}: kantonale Gerichtskosten vollständig`,
         canton.gerichtskosten.ordentlich_1inst &&
         canton.gerichtskosten.summarisch &&
-        canton.gerichtskosten.berufung_2inst &&
-        canton.gerichtskosten.bundesgericht);
-    test(`${code}: Anwaltshonorare für ordentliche Instanzen vorhanden`,
+        canton.gerichtskosten.berufung_2inst);
+    test(`${code}: kantonale Anwaltshonorare vollständig`,
         canton.anwaltshonorare.ordentlich_1inst &&
-        canton.anwaltshonorare.berufung_2inst &&
-        canton.anwaltshonorare.bundesgericht);
+        canton.anwaltshonorare.summarisch &&
+        canton.anwaltshonorare.berufung_2inst);
+    test(`${code}: offizielle Quelle und Methodik dokumentiert`,
+        canton.quelle && canton.quelle.url && canton.methodik.de && canton.methodik.fr);
 }
 
 console.log('\n--- Excel-Logik ---');
@@ -78,6 +82,38 @@ console.log('\n--- Excel-Logik ---');
         approx(result.instanz1.anwaltshonorar.berechnet, 5941.666666666667));
     test('MWST wird mit aktuellem Satz auf Honorar plus Spesen berechnet',
         approx(result.instanz1.mwst, 516.57075));
+}
+
+console.log('\n--- Erweiterte Kantonsabdeckung ---');
+
+{
+    for (const code of ['TI', 'VD', 'VS']) {
+        const result = CAPCalculator.berechneAlles({
+            ...baseParams,
+            kanton: code,
+            verfahrensart: 'summarisch',
+            instanz2Aktiv: false,
+            instanz3Aktiv: false
+        });
+        test(`${code}: summarisches Anwaltshonorar ist nicht mehr CHF 0`,
+            result.instanz1.anwaltshonorar.berechnet > 0);
+    }
+}
+
+{
+    const zh = CAPCalculator.getGerichtskosten(50000, 'ZH', 'ordentlich_1inst', 50).berechnet;
+    const tg = CAPCalculator.getGerichtskosten(50000, 'TG', 'ordentlich_1inst', 50).berechnet;
+    const gr = CAPCalculator.getGerichtskosten(50000, 'GR', 'ordentlich_1inst', 50).berechnet;
+    test('Orientierungsmodelle wenden dokumentierte Kantonsfaktoren an',
+        approx(tg, zh * 0.5) && approx(gr, zh * 2.5));
+}
+
+{
+    const zh = CAPCalculator.getGerichtskosten(100000, 'ZH', 'bundesgericht', 50).berechnet;
+    const ge = CAPCalculator.getGerichtskosten(100000, 'GE', 'bundesgericht', 50).berechnet;
+    const gr = CAPCalculator.getGerichtskosten(100000, 'GR', 'bundesgericht', 50).berechnet;
+    test('Bundesgerichtskosten sind unabhängig vom ausgewählten Kanton',
+        approx(zh, ge) && approx(ge, gr));
 }
 
 {

@@ -545,16 +545,20 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../css/cap-tool.css">
 </head>
 <body>
     <div class="cap-container">
         <header class="cap-header no-print">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div class="header-row">
                 <div>
                     <h1>Calculateur de frais - Frais de procès</h1>
                     <p>Calcul des frais prévisibles pour les procédures civiles</p>
                 </div>
-                <a href="../de/cap-tool.html" class="lang-switch" style="background: rgba(255,255,255,0.2); color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 500;">DE</a>
+                <div class="header-actions">
+                    <button type="button" class="dark-mode-toggle" aria-label="Basculer le mode sombre" onclick="DarkMode.toggle()"><i aria-hidden="true"></i></button>
+                    <a href="../de/cap-tool.html" class="lang-switch" aria-label="Version allemande">DE</a>
+                </div>
             </div>
         </header>
 
@@ -609,6 +613,8 @@
                     </select>
                 </div>
             </div>
+
+            <div class="data-basis" id="canton-data-basis" aria-live="polite"></div>
 
             <div class="info-box info-box-art114" id="art114-info" style="display: none;">
                 <strong>Art. 114 CPC - Procédure de conciliation gratuite:</strong> Pour ce domaine juridique, aucun frais de justice n'est perçu dans la procédure de conciliation. Les frais de conciliation sont fixés à CHF 0.
@@ -1035,6 +1041,22 @@
             </div>
         </section>
 
+        <section class="section source-section no-print" id="sources">
+            <div class="section-header">
+                <span class="section-number">i</span>
+                <h2 class="section-title">Méthode, textes légaux et sources</h2>
+            </div>
+            <p class="source-intro" id="source-hint"></p>
+            <h3 class="source-subtitle">Droit fédéral</h3>
+            <ul class="federal-sources" id="federal-sources"></ul>
+            <h3 class="source-subtitle">Les 26 cantons</h3>
+            <ul class="canton-sources" id="canton-sources"></ul>
+            <div class="method-note" id="source-method"></div>
+            <div class="method-note">
+                <strong>Limites importantes:</strong> Ne sont notamment pas compris l’administration des preuves, les traductions, les expertises judiciaires, les déplacements, les suppléments particuliers, l’assistance judiciaire et les décisions d’appréciation divergentes. Depuis le 1er janvier 2025, l’avance selon l’art. 98 CPC ne peut en principe dépasser la moitié des frais judiciaires présumés; cela ne modifie pas le montant définitif. Les prestations d’avocat sont modélisées avec le taux normal actuel de TVA de 8,1%.
+            </div>
+        </section>
+
         <div class="offline-download" style="max-width: 800px; margin: 2rem auto;">
             <h3>Télécharger la version hors ligne</h3>
             <p class="ironic">Nous promettons de ne stocker aucune donnée et que tout se passe dans votre navigateur. Mais si vous ne nous faites toujours pas confiance...</p>
@@ -1053,7 +1075,9 @@
 
     <!-- jsPDF pour export PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
+    <script src="../scripts/utils.js"></script>
     <script src="../scripts/cap-data.js"></script>
+    <script src="../scripts/cap-ui.js"></script>
     <script src="../scripts/cap-calculator.js"></script>
     <script src="../scripts/cap-pdf.js"></script>
     <script>

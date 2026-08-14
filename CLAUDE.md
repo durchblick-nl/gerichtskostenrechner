@@ -31,12 +31,14 @@ gerichtskostenrechner/
 │   ├── prozesskostenrisiko.html  # Risque de frais (FR)
 │   └── cap-tool.html       # Outil CAP (FR)
 ├── css/
-│   └── styles.css          # Gemeinsame Styles
+│   ├── styles.css          # Gemeinsame Styles
+│   └── cap-tool.css        # Nur CAP: kompakter Light/Dark-Stil
 ├── scripts/
 │   ├── calculations.js     # Berechnungslogik + Kantonsfaktoren
 │   ├── app.js              # UI-Logik
 │   ├── pdf-export.js       # PDF-Export (jsPDF)
 │   ├── cap-data.js         # CAP-Tool Daten
+│   ├── cap-ui.js           # CAP-Kantone, Tooltips und Quellen
 │   ├── cap-calculator.js   # CAP-Tool Berechnungen
 │   └── cap-pdf.js          # PDF-Export für CAP-Tool
 ├── downloads/              # Offline-Bundles (ZIP-Dateien)

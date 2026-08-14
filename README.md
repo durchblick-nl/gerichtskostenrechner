@@ -136,11 +136,13 @@ gerichtskostenrechner/
 │   ├── betreibung.html  # Calculateur de poursuite (FR)
 │   └── cap-tool.html    # Outil CAP (FR)
 ├── css/styles.css       # Gemeinsame Styles / Styles partagés
+├── css/cap-tool.css     # Isoliertes CAP-Design inkl. Light/Dark
 ├── scripts/
 │   ├── calculations.js  # Berechnungslogik / Logique de calcul
 │   ├── app.js           # UI-Logik / Logique UI
 │   ├── pdf-export.js    # PDF-Export (jsPDF)
 │   ├── cap-data.js      # CAP-Gebührendaten aus Excel-Referenz
+│   ├── cap-ui.js        # CAP-Tooltips, Quellen und Kantonsauswahl
 │   └── cap-pdf.js       # PDF-Export für CAP-Tool
 ├── images/              # OG-Bilder / Images OG (1200x630)
 ├── test.js              # Tests (node test.js)
@@ -162,8 +164,17 @@ node test.js
 node test-cap.js
 ```
 
-Das CAP-Tool verwendet aus der ursprünglichen Excel-Datei extrahierte
-Gebührentabellen und rechnet mit dem aktuellen MWST-Normalsatz von 8.1%.
+Das CAP-Tool deckt alle 26 Kantone ab und rechnet mit dem aktuellen
+MWST-Normalsatz von 8,1%. Die Datenbasis wird im Tool je Kanton ausgewiesen:
+
+- 10 Kantone: aus der ursprünglichen CAP-Excel-Datei extrahierte Tabellen
+- TI, VD und VS: Excel-Tabellen plus gekennzeichnete Ergänzung für summarische Anwaltshonorare
+- 16 weitere Kantone: transparent ausgewiesenes Orientierungsmodell auf Basis der Zürcher CAP-Kurve und des Kantonsfaktors
+- Bundesgericht: gemeinsame eidgenössische Tabellen, unabhängig vom gewählten Kanton
+
+Die DE/FR-Oberfläche zeigt die Methodik, offizielle Quellen und fachliche
+Tooltips direkt im Rechner. Nur das CAP-Tool verwendet das kompakte,
+Allianz-One-inspirierte Light-/Dark-Design.
 
 CAP-Daten neu aus der lokalen Excel-Referenz erzeugen:
 

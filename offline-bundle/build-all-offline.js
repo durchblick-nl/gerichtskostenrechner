@@ -39,7 +39,8 @@ const TOOLS = [
         id: 'cap-tool',
         name: { de: 'CAP-Tool', fr: 'Outil CAP' },
         htmlFile: { de: 'de/cap-tool.html', fr: 'fr/cap-tool.html' },
-        scripts: ['scripts/cap-data.js', 'scripts/cap-calculator.js', 'scripts/cap-pdf.js'],
+        styles: ['css/cap-tool.css'],
+        scripts: ['scripts/utils.js', 'scripts/cap-data.js', 'scripts/cap-ui.js', 'scripts/cap-calculator.js', 'scripts/cap-pdf.js'],
         title: { de: 'CAP Schadentool (Offline-Version)', fr: 'Outil CAP dommages (Version hors ligne)' }
     }
 ];
@@ -144,6 +145,7 @@ function buildOfflineHTML(tool, lang) {
     }
 
     const stylesCSS = readFile('css/styles.css');
+    const toolStylesCSS = (tool.styles || []).map(readFile).join('\n');
     const flatpickrCSS = readBundleFile('flatpickr.min.css');
     const flatpickrJS = readBundleFile('flatpickr.min.js');
     const jspdfJS = readBundleFile('jspdf.min.js');
@@ -172,6 +174,7 @@ function buildOfflineHTML(tool, lang) {
         ${flatpickrCSS}
         ${stylesCSS}
         ${inlineStyles}
+        ${toolStylesCSS}
         .offline-banner {
             background: linear-gradient(135deg, #2d5a3d 0%, #4a7c59 100%);
             color: white;
