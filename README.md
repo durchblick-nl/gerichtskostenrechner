@@ -140,9 +140,11 @@ gerichtskostenrechner/
 │   ├── calculations.js  # Berechnungslogik / Logique de calcul
 │   ├── app.js           # UI-Logik / Logique UI
 │   ├── pdf-export.js    # PDF-Export (jsPDF)
+│   ├── cap-data.js      # CAP-Gebührendaten aus Excel-Referenz
 │   └── cap-pdf.js       # PDF-Export für CAP-Tool
 ├── images/              # OG-Bilder / Images OG (1200x630)
 ├── test.js              # Tests (node test.js)
+├── test-cap.js          # CAP-Regressionen (node test-cap.js)
 ├── KOSTEN.md            # Kostenübersicht / Aperçu des frais
 └── README.md            # Dokumentation
 ```
@@ -156,7 +158,17 @@ gerichtskostenrechner/
 ## Tests
 
 ```bash
-node test.js  # 33/33 Tests bestanden / tests réussis
+node test.js
+node test-cap.js
+```
+
+Das CAP-Tool verwendet aus der ursprünglichen Excel-Datei extrahierte
+Gebührentabellen und rechnet mit dem aktuellen MWST-Normalsatz von 8.1%.
+
+CAP-Daten neu aus der lokalen Excel-Referenz erzeugen:
+
+```bash
+python3 tool_cap/extract_cap_data.py
 ```
 
 ## Gesetzliche Grundlagen | Base légale

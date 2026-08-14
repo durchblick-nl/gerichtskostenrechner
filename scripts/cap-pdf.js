@@ -64,7 +64,7 @@ const CAPPdfExport = {
             [texts.procedure, params.verfahrensart === 'summarisch' ? texts.summary : texts.ordinary],
             [texts.legalArea, rechtsgebietText],
             [texts.disputeValue + ' 1', fmt(params.streitwert1)],
-            [texts.utilizationRate, result.ausschoepfung + '%'],
+            [texts.utilizationRate, Math.round(result.ausschoepfung) + '%'],
             [texts.successProspects, this.getErfolgsText(params.erfolgsaussichten, lang)]
         ];
 
@@ -78,7 +78,7 @@ const CAPPdfExport = {
             const agLines = [
                 [texts.attorneyFees, fmt(result.aussergerichtlich.honorarAnwalt)],
                 [texts.expenses + ' (3%)', fmt(result.aussergerichtlich.spesen)],
-                [texts.vat + ' (7.7%)', fmt(result.aussergerichtlich.mwst)],
+                [texts.vat + ' (8.1%)', fmt(result.aussergerichtlich.mwst)],
                 [texts.conciliation, fmt(result.aussergerichtlich.schlichtung)]
             ];
 

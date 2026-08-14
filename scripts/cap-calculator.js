@@ -38,7 +38,7 @@ const CAPCalculator = {
         const lowerVal = lower[field] || 0;
         const upperVal = upper[field] || 0;
 
-        return Math.round(lowerVal + ratio * (upperVal - lowerVal));
+        return lowerVal + ratio * (upperVal - lowerVal);
     },
 
     /**
@@ -50,10 +50,14 @@ const CAPCalculator = {
 
         for (const stufe of kantonData.schlichtung) {
             if (stufe.bis === null || streitwert <= stufe.bis) {
+                if (stufe.satz) {
+                    return streitwert * stufe.satz;
+                }
                 return stufe.gebuehr;
             }
         }
-        return kantonData.schlichtung[kantonData.schlichtung.length - 1].gebuehr;
+        const last = kantonData.schlichtung[kantonData.schlichtung.length - 1];
+        return last.satz ? streitwert * last.satz : last.gebuehr;
     },
 
     /**
@@ -72,7 +76,7 @@ const CAPCalculator = {
 
         // Ausschöpfung anwenden (0-100%)
         const faktor = ausschoepfung / 100;
-        const berechnet = Math.round(min + faktor * (max - min));
+        const berechnet = min + faktor * (max - min);
 
         return { min, mittel, max, berechnet };
     },
@@ -92,7 +96,7 @@ const CAPCalculator = {
         const max = this.interpolate(streitwert, table, 'max');
 
         const faktor = ausschoepfung / 100;
-        const berechnet = Math.round(min + faktor * (max - min));
+        const berechnet = min + faktor * (max - min);
 
         return { min, mittel, max, berechnet };
     },
@@ -103,7 +107,7 @@ const CAPCalculator = {
      */
     berechneAusschoepfung(zeitaufwand, bedeutung, schwierigkeit) {
         const summe = (zeitaufwand || 0) + (bedeutung || 0) + (schwierigkeit || 0);
-        return Math.round((summe / 24) * 100);
+        return (summe / 24) * 100;
     },
 
     /**
@@ -123,6 +127,7 @@ const CAPCalculator = {
             schwierigkeit,
             erfolgsaussichten,
             // Aussergerichtlich
+            aussergerichtlichAktiv,
             stundenAnwalt,
             stundenansatz,
             expertisen,
@@ -141,6 +146,8 @@ const CAPCalculator = {
         const ausschoepfung = this.berechneAusschoepfung(zeitaufwand, bedeutung, schwierigkeit);
         const erfolg = CAP_DATA.erfolgsaussichten.find(e => e.wert === erfolgsaussichten);
         const erfolgsFaktor = erfolg ? erfolg.faktor : 1;
+        const istOptimistisch = erfolgsaussichten === 'optimistisch';
+        const aussergerichtlichIstAktiv = aussergerichtlichAktiv !== false;
 
         const result = {
             kanton,
@@ -212,13 +219,13 @@ const CAPCalculator = {
         };
 
         // === AUSSERGERICHTLICH ===
-        if (stundenAnwalt > 0) {
+        if (aussergerichtlichIstAktiv && stundenAnwalt > 0) {
             result.aussergerichtlich.honorarAnwalt = stundenAnwalt * (stundenansatz || meta.stundensatz_anwalt_default);
-            result.aussergerichtlich.spesen = Math.round(result.aussergerichtlich.honorarAnwalt * meta.spesen_prozent);
-            result.aussergerichtlich.mwst = Math.round((result.aussergerichtlich.honorarAnwalt + result.aussergerichtlich.spesen) * meta.mwst);
+            result.aussergerichtlich.spesen = result.aussergerichtlich.honorarAnwalt * meta.spesen_prozent;
+            result.aussergerichtlich.mwst = (result.aussergerichtlich.honorarAnwalt + result.aussergerichtlich.spesen) * meta.mwst;
         }
 
-        if (inkludiereSchlichtung) {
+        if (aussergerichtlichIstAktiv && inkludiereSchlichtung) {
             // Art. 114 ZPO: Kostenfreies Schlichtungsverfahren bei bestimmten Rechtsgebieten
             if (schlichtungKostenfrei) {
                 result.aussergerichtlich.schlichtung = 0;
@@ -231,33 +238,33 @@ const CAPCalculator = {
             result.aussergerichtlich.honorarAnwalt +
             result.aussergerichtlich.spesen +
             result.aussergerichtlich.mwst +
-            result.aussergerichtlich.expertisen +
+            (aussergerichtlichIstAktiv ? result.aussergerichtlich.expertisen : 0) +
             result.aussergerichtlich.schlichtung +
-            result.aussergerichtlich.betreibung +
-            result.aussergerichtlich.weitereKosten;
+            (aussergerichtlichIstAktiv ? result.aussergerichtlich.betreibung : 0) +
+            (aussergerichtlichIstAktiv ? result.aussergerichtlich.weitereKosten : 0);
 
         // Gerichtskostenfaktor basierend auf Erfolgsaussichten (gem. CAP Excel)
-        // Optimistisch (Vergleich): 50% Gerichtskosten, 0% PKE
-        // Neutral/Pessimistisch: 100% Gerichtskosten
-        // Pessimistisch (Totalverlust): zusätzlich 100% PKE
-        const gerichtskostenFaktor = erfolgsaussichten === 'optimistisch' ? 0.5 : 1.0;
+        // Optimistisch (Vergleich): 50% Gerichtskosten, keine PKE
+        // Alle anderen Szenarien: eigene Parteikosten + PKE + volle Gerichtskosten.
+        const gerichtskostenFaktor = istOptimistisch ? 0.5 : 1.0;
+        const pkeAktiv = !istOptimistisch;
 
         // === 1. INSTANZ ===
         if (instanz1Aktiv && streitwert1 > 0) {
             const instanzTyp = verfahrensart === 'summarisch' ? 'summarisch' : 'ordentlich_1inst';
 
-            result.instanz1.gerichtskosten = this.getGerichtskosten(streitwert1, kanton, 'ordentlich_1inst', ausschoepfung);
+            result.instanz1.gerichtskosten = this.getGerichtskosten(streitwert1, kanton, instanzTyp, ausschoepfung);
             result.instanz1.anwaltshonorar = this.getAnwaltshonorar(streitwert1, kanton, instanzTyp, ausschoepfung);
 
             const honorarTotal = result.instanz1.anwaltshonorar.berechnet + (honorarVereinbarung || 0);
-            result.instanz1.spesen = Math.round(honorarTotal * meta.spesen_prozent);
-            result.instanz1.mwst = Math.round((honorarTotal + result.instanz1.spesen) * meta.mwst);
+            result.instanz1.spesen = honorarTotal * meta.spesen_prozent;
+            result.instanz1.mwst = (honorarTotal + result.instanz1.spesen) * meta.mwst;
 
             // Parteikostenentschädigung (bei Verlust zu zahlen)
             result.instanz1.pke = result.instanz1.anwaltshonorar.berechnet;
 
             // Gerichtskosten mit Faktor (50% bei Optimistisch/Vergleich)
-            result.instanz1.gerichtskostenEffektiv = Math.round(result.instanz1.gerichtskosten.berechnet * gerichtskostenFaktor);
+            result.instanz1.gerichtskostenEffektiv = result.instanz1.gerichtskosten.berechnet * gerichtskostenFaktor;
             result.instanz1.gerichtskostenFaktor = gerichtskostenFaktor;
 
             result.instanz1.total =
@@ -265,7 +272,7 @@ const CAPCalculator = {
                 honorarTotal +
                 result.instanz1.spesen +
                 result.instanz1.mwst +
-                (erfolgsFaktor === 1 ? result.instanz1.pke : 0); // PKE nur bei Totalverlust
+                (pkeAktiv ? result.instanz1.pke : 0);
         }
 
         // === 2. INSTANZ ===
@@ -274,12 +281,12 @@ const CAPCalculator = {
             result.instanz2.anwaltshonorar = this.getAnwaltshonorar(streitwert2, kanton, 'berufung_2inst', ausschoepfung);
 
             const honorarTotal = result.instanz2.anwaltshonorar.berechnet;
-            result.instanz2.spesen = Math.round(honorarTotal * meta.spesen_prozent);
-            result.instanz2.mwst = Math.round((honorarTotal + result.instanz2.spesen) * meta.mwst);
+            result.instanz2.spesen = honorarTotal * meta.spesen_prozent;
+            result.instanz2.mwst = (honorarTotal + result.instanz2.spesen) * meta.mwst;
             result.instanz2.pke = result.instanz2.anwaltshonorar.berechnet;
 
             // Gerichtskosten mit Faktor (50% bei Optimistisch/Vergleich)
-            result.instanz2.gerichtskostenEffektiv = Math.round(result.instanz2.gerichtskosten.berechnet * gerichtskostenFaktor);
+            result.instanz2.gerichtskostenEffektiv = result.instanz2.gerichtskosten.berechnet * gerichtskostenFaktor;
             result.instanz2.gerichtskostenFaktor = gerichtskostenFaktor;
 
             result.instanz2.total =
@@ -287,7 +294,7 @@ const CAPCalculator = {
                 honorarTotal +
                 result.instanz2.spesen +
                 result.instanz2.mwst +
-                (erfolgsFaktor === 1 ? result.instanz2.pke : 0);
+                (pkeAktiv ? result.instanz2.pke : 0);
         }
 
         // === 3. INSTANZ (Bundesgericht) ===
@@ -296,12 +303,12 @@ const CAPCalculator = {
             result.instanz3.anwaltshonorar = this.getAnwaltshonorar(streitwert3, kanton, 'bundesgericht', ausschoepfung);
 
             const honorarTotal = result.instanz3.anwaltshonorar.berechnet;
-            result.instanz3.spesen = Math.round(honorarTotal * meta.spesen_prozent);
-            result.instanz3.mwst = Math.round((honorarTotal + result.instanz3.spesen) * meta.mwst);
+            result.instanz3.spesen = honorarTotal * meta.spesen_prozent;
+            result.instanz3.mwst = (honorarTotal + result.instanz3.spesen) * meta.mwst;
             result.instanz3.pke = result.instanz3.anwaltshonorar.berechnet;
 
             // Gerichtskosten mit Faktor (50% bei Optimistisch/Vergleich)
-            result.instanz3.gerichtskostenEffektiv = Math.round(result.instanz3.gerichtskosten.berechnet * gerichtskostenFaktor);
+            result.instanz3.gerichtskostenEffektiv = result.instanz3.gerichtskosten.berechnet * gerichtskostenFaktor;
             result.instanz3.gerichtskostenFaktor = gerichtskostenFaktor;
 
             result.instanz3.total =
@@ -309,7 +316,7 @@ const CAPCalculator = {
                 honorarTotal +
                 result.instanz3.spesen +
                 result.instanz3.mwst +
-                (erfolgsFaktor === 1 ? result.instanz3.pke : 0);
+                (pkeAktiv ? result.instanz3.pke : 0);
         }
 
         // === GESAMTTOTALE ===

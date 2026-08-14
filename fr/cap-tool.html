@@ -851,7 +851,7 @@
                         <span class="result-amount" id="r-ag-spesen">CHF 0.00</span>
                     </div>
                     <div class="result-row">
-                        <span>TVA (7.7%)</span>
+                        <span>TVA (8.1%)</span>
                         <span class="result-amount" id="r-ag-mwst">CHF 0.00</span>
                     </div>
                     <div class="result-row">
@@ -1153,6 +1153,7 @@
                 stundenAnwalt: parseFloat(document.getElementById('stunden-anwalt').value) || 0,
                 stundenansatz: parseFloat(document.getElementById('stundenansatz').value) || 250,
                 expertisen: parseFloat(document.getElementById('expertisen').value) || 0,
+                aussergerichtlichAktiv: document.getElementById('aussergerichtlich-aktiv').checked,
                 schlichtung: document.getElementById('schlichtung-aktiv').checked,
                 betreibung: parseFloat(document.getElementById('betreibung').value) || 0,
                 weitereKosten: 0,
@@ -1346,6 +1347,7 @@
                 stundenAnwalt: parseFloat(document.getElementById('stunden-anwalt').value) || 0,
                 stundenansatz: parseFloat(document.getElementById('stundenansatz').value) || 250,
                 expertisen: parseFloat(document.getElementById('expertisen').value) || 0,
+                aussergerichtlichAktiv: document.getElementById('aussergerichtlich-aktiv').checked,
                 schlichtung: document.getElementById('schlichtung-aktiv').checked,
                 betreibung: parseFloat(document.getElementById('betreibung').value) || 0,
                 weitereKosten: 0,

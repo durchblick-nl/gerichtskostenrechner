@@ -47,6 +47,7 @@ gerichtskostenrechner/
 │   ├── og-kosten-de.png    # OG-Bild Deutsch (1200x630)
 │   └── og-kosten-fr.png    # OG-Bild Französisch (1200x630)
 ├── test.js                 # Tests (node test.js)
+├── test-cap.js             # CAP-Regressionen (node test-cap.js)
 ├── KOSTEN.md               # Detaillierte Kostenübersicht (alle 26 Kantone)
 └── README.md               # Dokumentation
 ```
@@ -169,9 +170,10 @@ Detaillierte Dokumentation aller Kantone mit:
 
 ```bash
 node test.js
+node test-cap.js
 ```
 
-Erwartet: 33/33 Tests bestanden
+Erwartet: alle Tests bestanden
 
 Testet:
 - Grundlegende Gebührenberechnung
