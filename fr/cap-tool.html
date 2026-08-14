@@ -545,7 +545,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="../css/cap-tool.css">
+    <link rel="stylesheet" href="../css/cap-tool.css?v=20260814-2">
 </head>
 <body>
     <div class="cap-container">
@@ -1046,12 +1046,18 @@
                 <span class="section-number">i</span>
                 <h2 class="section-title">Méthode, textes légaux et sources</h2>
             </div>
-            <p class="source-intro" id="source-hint"></p>
+            <p class="source-intro" id="source-hint">Le calcul combine les courbes tarifaires du fichier Excel CAP avec les paramètres légaux actuels et des modèles cantonaux indicatifs clairement signalés. Tous les liens renvoient à des sources juridiques officielles.</p>
+            <div class="method-overview">
+                <div><strong>Que calcule l’outil?</strong><span>Frais judiciaires, honoraires propres, débours, TVA et éventuels dépens adverses pour les instances sélectionnées.</span></div>
+                <div><strong>Comment le montant est-il établi?</strong><span>La valeur litigieuse et la procédure déterminent la fourchette. La charge, l’importance et la difficulté déterminent son utilisation.</span></div>
+                <div><strong>Quelle base de données s’applique?</strong><span>Les tarifs Excel, les tarifs Excel complétés et les modèles indicatifs sont distingués pour chaque canton.</span></div>
+                <div><strong>Quel est l’état des données?</strong><span>Les sources et paramètres ont été vérifiés le 14.08.2026. Les prestations d’avocat sont modélisées avec une TVA de 8,1%.</span></div>
+            </div>
             <h3 class="source-subtitle">Droit fédéral</h3>
             <ul class="federal-sources" id="federal-sources"></ul>
             <h3 class="source-subtitle">Les 26 cantons</h3>
             <ul class="canton-sources" id="canton-sources"></ul>
-            <div class="method-note" id="source-method"></div>
+            <div class="method-note" id="source-method"><strong>Méthode:</strong> Les dix cantons CAP d’origine utilisent les courbes tarifaires extraites du fichier Excel. TI, VD et VS comprennent un complément signalé pour les honoraires en procédure sommaire. Les seize autres cantons sont des modèles indicatifs transparents fondés sur la courbe CAP zurichoise et un facteur cantonal documenté. Il ne s’agit pas d’un devis contraignant d’un tribunal.</div>
             <div class="method-note">
                 <strong>Limites importantes:</strong> Ne sont notamment pas compris l’administration des preuves, les traductions, les expertises judiciaires, les déplacements, les suppléments particuliers, l’assistance judiciaire et les décisions d’appréciation divergentes. Depuis le 1er janvier 2025, l’avance selon l’art. 98 CPC ne peut en principe dépasser la moitié des frais judiciaires présumés; cela ne modifie pas le montant définitif. Les prestations d’avocat sont modélisées avec le taux normal actuel de TVA de 8,1%.
             </div>
@@ -1076,10 +1082,10 @@
     <!-- jsPDF pour export PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
     <script src="../scripts/utils.js"></script>
-    <script src="../scripts/cap-data.js"></script>
-    <script src="../scripts/cap-ui.js"></script>
-    <script src="../scripts/cap-calculator.js"></script>
-    <script src="../scripts/cap-pdf.js"></script>
+    <script src="../scripts/cap-data.js?v=20260814-2"></script>
+    <script src="../scripts/cap-ui.js?v=20260814-2"></script>
+    <script src="../scripts/cap-calculator.js?v=20260814-2"></script>
+    <script src="../scripts/cap-pdf.js?v=20260814-2"></script>
     <script>
         // Initialisation
         document.addEventListener('DOMContentLoaded', function() {

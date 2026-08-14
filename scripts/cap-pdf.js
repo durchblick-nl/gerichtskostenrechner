@@ -1,323 +1,323 @@
 /**
- * CAP Schadentool - PDF Export
- * Generiert professionelle PDF-Dokumente mit jsPDF
+ * CAP Prozesskostenrechner - PDF export in Allianz One Compact-inspired styling.
  */
 
 const CAPPdfExport = {
-    /**
-     * Generiert ein PDF mit der Kostenübersicht
-     */
-    generatePDF(result, params, lang = 'de') {
-        // jsPDF dynamisch laden falls nicht vorhanden
+    colors: {
+        blue: [0, 55, 129],
+        blueDark: [0, 39, 94],
+        blueLight: [232, 241, 250],
+        ink: [30, 43, 60],
+        muted: [92, 105, 121],
+        line: [211, 219, 228],
+        surface: [246, 248, 250],
+        white: [255, 255, 255]
+    },
+
+    generatePDF(result, params, lang = 'de', options = {}) {
         if (typeof jspdf === 'undefined' && typeof jsPDF === 'undefined') {
             console.error('jsPDF nicht geladen');
-            window.print();
-            return;
+            if (typeof window !== 'undefined') window.print();
+            return null;
         }
 
-        const { jsPDF } = window.jspdf || window;
-        const doc = new jsPDF();
+        const jsPdfNamespace = typeof window !== 'undefined' && window.jspdf
+            ? window.jspdf
+            : (typeof jspdf !== 'undefined' ? jspdf : { jsPDF });
+        const texts = this.getTexts(lang);
+        const doc = new jsPdfNamespace.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+        doc.setProperties({
+            title: texts.documentTitle,
+            subject: texts.subtitle,
+            author: 'CAP Rechtsschutz',
+            creator: 'gerichtskostenrechner.ch'
+        });
         const fmt = CAPCalculator.formatCHF;
 
-        // Texte je nach Sprache
-        const texts = this.getTexts(lang);
+        this._texts = texts;
+        this._lang = lang;
+        this._params = params;
 
-        // Farben
-        const primaryColor = [63, 96, 111];
-        const accentColor = [204, 92, 83];
+        this.drawHeader(doc, false);
+        let y = 38;
 
-        let y = 20;
-
-        // === HEADER ===
-        doc.setFillColor(...primaryColor);
-        doc.rect(0, 0, 210, 35, 'F');
-
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(20);
+        doc.setTextColor(...this.colors.ink);
         doc.setFont('helvetica', 'bold');
-        doc.text(texts.title, 15, 15);
-
-        doc.setFontSize(10);
+        doc.setFontSize(18);
+        doc.text(texts.title, 16, y);
         doc.setFont('helvetica', 'normal');
-        doc.text(texts.subtitle, 15, 23);
+        doc.setFontSize(9.5);
+        doc.setTextColor(...this.colors.muted);
+        doc.text(texts.subtitle, 16, y + 6);
+        y += 13;
 
-        // Fall-Nummer und Datum rechts
-        if (params.fallnummer) {
-            doc.text(`${texts.caseNo}: ${params.fallnummer}`, 195, 15, { align: 'right' });
-        }
-        doc.text(`${texts.date}: ${this.formatDate(params.datum, lang)}`, 195, 23, { align: 'right' });
+        y = this.addSummary(doc, result, y, fmt, texts);
+        y += 8;
 
-        y = 45;
-
-        // === BASISDATEN ===
-        doc.setTextColor(0, 0, 0);
-        y = this.addSectionHeader(doc, texts.baseData, y, primaryColor);
-
-        doc.setFontSize(10);
-        const kantonName = result.kantonName[lang] || result.kantonName.de;
-
-        // Rechtsgebiet-Text ermitteln
-        const rechtsgebietText = this.getRechtsgebietText(params.rechtsgebiet, lang);
-
-        const baseDataLines = [
-            [texts.canton, kantonName],
-            [texts.dataBasis, this.getDataQualityText(result.datenqualitaet, lang)],
+        y = this.addSectionHeader(doc, texts.baseData, y);
+        const cantonName = result.kantonName[lang] || result.kantonName.de;
+        y = this.addTable(doc, [
+            [texts.canton, cantonName],
             [texts.procedure, params.verfahrensart === 'summarisch' ? texts.summary : texts.ordinary],
-            [texts.legalArea, rechtsgebietText],
-            [texts.disputeValue + ' 1', fmt(params.streitwert1)],
+            [texts.legalArea, this.getRechtsgebietText(params.rechtsgebiet, lang)],
+            [texts.disputeValue, fmt(params.streitwert1)],
             [texts.utilizationRate, Math.round(result.ausschoepfung) + '%'],
             [texts.successProspects, this.getErfolgsText(params.erfolgsaussichten, lang)]
-        ];
+        ], 16, y);
+        y += 8;
 
-        y = this.addTable(doc, baseDataLines, 15, y);
-        y += 10;
-
-        // === AUSSERGERICHTLICH ===
         if (result.aussergerichtlich.total > 0) {
-            y = this.addSectionHeader(doc, texts.extrajudicial, y, primaryColor);
-
-            const agLines = [
+            y = this.ensureSpace(doc, y, 58);
+            y = this.addSectionHeader(doc, texts.extrajudicial, y);
+            const rows = [
                 [texts.attorneyFees, fmt(result.aussergerichtlich.honorarAnwalt)],
                 [texts.expenses + ' (3%)', fmt(result.aussergerichtlich.spesen)],
                 [texts.vat + ' (8.1%)', fmt(result.aussergerichtlich.mwst)],
                 [texts.conciliation, fmt(result.aussergerichtlich.schlichtung)]
             ];
-
-            if (result.aussergerichtlich.expertisen > 0) {
-                agLines.push([texts.expertises, fmt(result.aussergerichtlich.expertisen)]);
-            }
-            if (result.aussergerichtlich.betreibung > 0) {
-                agLines.push([texts.enforcement, fmt(result.aussergerichtlich.betreibung)]);
-            }
-
-            y = this.addTable(doc, agLines, 15, y);
-            y = this.addTotalLine(doc, texts.subtotal, fmt(result.aussergerichtlich.total), y, accentColor);
-            y += 10;
+            if (result.aussergerichtlich.expertisen > 0) rows.push([texts.expertises, fmt(result.aussergerichtlich.expertisen)]);
+            if (result.aussergerichtlich.betreibung > 0) rows.push([texts.enforcement, fmt(result.aussergerichtlich.betreibung)]);
+            y = this.addTable(doc, rows, 16, y);
+            y = this.addTotalLine(doc, texts.subtotal, fmt(result.aussergerichtlich.total), y);
+            y += 8;
         }
 
-        // === 1. INSTANZ ===
-        if (result.instanz1.aktiv && result.instanz1.total > 0) {
-            y = this.checkPageBreak(doc, y, 80);
-            y = this.addSectionHeader(doc, texts.instance1, y, primaryColor);
+        y = this.addInstance(doc, result.instanz1, texts.instance1, y, fmt, texts, true);
+        y = this.addInstance(doc, result.instanz2, texts.instance2, y, fmt, texts, false);
+        y = this.addInstance(doc, result.instanz3, texts.instance3, y, fmt, texts, false);
 
-            // Gerichtskosten mit Faktor-Hinweis (50% bei Optimistisch)
-            const gk1Label = result.instanz1.gerichtskostenFaktor < 1
-                ? fmt(result.instanz1.gerichtskostenEffektiv) + ' (50%)'
-                : fmt(result.instanz1.gerichtskostenEffektiv);
+        y = this.ensureSpace(doc, y + 2, 35);
+        y = this.addGrandTotal(doc, texts.grandTotal, fmt(result.gesamtTotal), y);
+        y += 10;
 
-            // Gebührenrahmen formatieren
-            const gk1Range = fmt(result.instanz1.gerichtskosten.min) + ' - ' + fmt(result.instanz1.gerichtskosten.max);
-            const ah1Range = fmt(result.instanz1.anwaltshonorar.min) + ' - ' + fmt(result.instanz1.anwaltshonorar.max);
+        y = this.ensureSpace(doc, y, 75);
+        y = this.addSectionHeader(doc, texts.calculationBasis, y);
+        const sourceTitle = result.quelle && result.quelle.title ? result.quelle.title : texts.notAvailable;
+        y = this.addTable(doc, [
+            [texts.dataBasis, this.getDataQualityText(result.datenqualitaet, lang)],
+            [texts.tariffSource, sourceTitle],
+            [texts.reviewedAt, texts.dataDate]
+        ], 16, y);
+        y += 4;
 
-            const i1Lines = [
-                [texts.courtCosts, gk1Label],
-                [texts.courtCostsRange, gk1Range],
-                [texts.attorneyFeeTariff, fmt(result.instanz1.anwaltshonorar.berechnet)],
-                [texts.attorneyRange, ah1Range]
-            ];
-
-            if (result.instanz1.honorarVereinbarung > 0) {
-                i1Lines.push([texts.additionalFees, fmt(result.instanz1.honorarVereinbarung)]);
-            }
-
-            i1Lines.push(
-                [texts.expensesVat, fmt(result.instanz1.spesen + result.instanz1.mwst)],
-                [texts.partyCompensation, fmt(result.instanz1.pke)]
-            );
-
-            y = this.addTable(doc, i1Lines, 15, y);
-            y = this.addTotalLine(doc, texts.subtotal, fmt(result.instanz1.total), y, accentColor);
-            y += 10;
-        }
-
-        // === 2. INSTANZ ===
-        if (result.instanz2.aktiv && result.instanz2.total > 0) {
-            y = this.checkPageBreak(doc, y, 70);
-            y = this.addSectionHeader(doc, texts.instance2, y, primaryColor);
-
-            // Gerichtskosten mit Faktor-Hinweis (50% bei Optimistisch)
-            const gk2Label = result.instanz2.gerichtskostenFaktor < 1
-                ? fmt(result.instanz2.gerichtskostenEffektiv) + ' (50%)'
-                : fmt(result.instanz2.gerichtskostenEffektiv);
-
-            // Gebührenrahmen formatieren
-            const gk2Range = fmt(result.instanz2.gerichtskosten.min) + ' - ' + fmt(result.instanz2.gerichtskosten.max);
-            const ah2Range = fmt(result.instanz2.anwaltshonorar.min) + ' - ' + fmt(result.instanz2.anwaltshonorar.max);
-
-            const i2Lines = [
-                [texts.courtCosts, gk2Label],
-                [texts.courtCostsRange, gk2Range],
-                [texts.attorneyFees, fmt(result.instanz2.anwaltshonorar.berechnet)],
-                [texts.attorneyRange, ah2Range],
-                [texts.expensesVat, fmt(result.instanz2.spesen + result.instanz2.mwst)],
-                [texts.partyCompensation, fmt(result.instanz2.pke)]
-            ];
-
-            y = this.addTable(doc, i2Lines, 15, y);
-            y = this.addTotalLine(doc, texts.subtotal, fmt(result.instanz2.total), y, accentColor);
-            y += 10;
-        }
-
-        // === 3. INSTANZ ===
-        if (result.instanz3.aktiv && result.instanz3.total > 0) {
-            y = this.checkPageBreak(doc, y, 70);
-            y = this.addSectionHeader(doc, texts.instance3, y, primaryColor);
-
-            // Gerichtskosten mit Faktor-Hinweis (50% bei Optimistisch)
-            const gk3Label = result.instanz3.gerichtskostenFaktor < 1
-                ? fmt(result.instanz3.gerichtskostenEffektiv) + ' (50%)'
-                : fmt(result.instanz3.gerichtskostenEffektiv);
-
-            // Gebührenrahmen formatieren
-            const gk3Range = fmt(result.instanz3.gerichtskosten.min) + ' - ' + fmt(result.instanz3.gerichtskosten.max);
-            const ah3Range = fmt(result.instanz3.anwaltshonorar.min) + ' - ' + fmt(result.instanz3.anwaltshonorar.max);
-
-            const i3Lines = [
-                [texts.courtCosts, gk3Label],
-                [texts.courtCostsRange, gk3Range],
-                [texts.attorneyFees, fmt(result.instanz3.anwaltshonorar.berechnet)],
-                [texts.attorneyRange, ah3Range],
-                [texts.expensesVat, fmt(result.instanz3.spesen + result.instanz3.mwst)],
-                [texts.partyCompensation, fmt(result.instanz3.pke)]
-            ];
-
-            y = this.addTable(doc, i3Lines, 15, y);
-            y = this.addTotalLine(doc, texts.subtotal, fmt(result.instanz3.total), y, accentColor);
-            y += 10;
-        }
-
-        // === GESAMTTOTAL ===
-        y = this.checkPageBreak(doc, y, 30);
-        y += 5;
-
-        doc.setFillColor(...primaryColor);
-        doc.roundedRect(15, y, 180, 20, 3, 3, 'F');
-
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(12);
-        doc.setFont('helvetica', 'bold');
-        doc.text(texts.grandTotal, 25, y + 13);
-        doc.setFontSize(16);
-        doc.text(fmt(result.gesamtTotal), 185, y + 13, { align: 'right' });
-
-        y += 30;
-
-        // === FOOTER ===
-        y = this.checkPageBreak(doc, y, 25);
-
-        doc.setTextColor(100, 100, 100);
-        doc.setFontSize(8);
-        doc.setFont('helvetica', 'italic');
-        doc.text(texts.disclaimer, 15, y);
-        doc.text(texts.dataStatus, 15, y + 5);
-
-        // Dateiname generieren
-        const filename = params.fallnummer
-            ? `Kostenberechnung_${params.fallnummer}.pdf`
-            : `Kostenberechnung_${this.formatDateFile(params.datum)}.pdf`;
-
-        doc.save(filename);
-    },
-
-    /**
-     * Fügt einen Sektions-Header hinzu
-     */
-    addSectionHeader(doc, title, y, color) {
-        doc.setFillColor(...color);
-        doc.rect(15, y, 3, 8, 'F');
-
-        doc.setTextColor(0, 0, 0);
-        doc.setFontSize(12);
-        doc.setFont('helvetica', 'bold');
-        doc.text(title, 22, y + 6);
-
-        return y + 12;
-    },
-
-    /**
-     * Fügt eine Tabelle hinzu
-     */
-    addTable(doc, rows, x, y) {
-        doc.setFontSize(10);
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(0, 0, 0);
-
-        rows.forEach(row => {
-            doc.text(row[0], x, y);
-            doc.text(row[1], 185, y, { align: 'right' });
-            y += 6;
+        const method = result.methodik && (result.methodik[lang] || result.methodik.de);
+        if (method) y = this.addNote(doc, texts.methodLabel, method, y);
+        if (result.quelle && result.quelle.url) y = this.addSourceLink(doc, result.quelle.url, y);
+        y = this.addNote(doc, texts.legalBasisLabel, texts.legalBasis, y + 2);
+        texts.federalSources.forEach(source => {
+            y = this.addSourceLink(doc, source.url, y, source.label);
         });
+        this.addNote(doc, texts.important, texts.disclaimer, y + 2, true);
 
-        return y;
+        this.addFooters(doc, texts);
+
+        const filename = params.fallnummer
+            ? `CAP_Kostenberechnung_${this.cleanFilename(params.fallnummer)}.pdf`
+            : `CAP_Kostenberechnung_${this.formatDateFile(params.datum)}.pdf`;
+
+        if (options.save !== false) doc.save(filename);
+        return doc;
     },
 
-    /**
-     * Fügt eine Total-Zeile hinzu
-     */
-    addTotalLine(doc, label, amount, y, color) {
-        doc.setFillColor(245, 245, 245);
-        doc.rect(15, y - 4, 180, 8, 'F');
+    drawHeader(doc, continuation) {
+        const texts = this._texts;
+        doc.setFillColor(...this.colors.blue);
+        doc.rect(0, 0, 210, 4, 'F');
 
-        doc.setTextColor(...color);
         doc.setFont('helvetica', 'bold');
-        doc.text(label, 17, y + 2);
-        doc.text(amount, 185, y + 2, { align: 'right' });
+        doc.setFontSize(18);
+        doc.setTextColor(...this.colors.blue);
+        doc.text('CAP', 16, 17);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.5);
+        doc.setTextColor(...this.colors.muted);
+        doc.text(texts.legalProtection, 16, 22);
 
-        return y + 10;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.setTextColor(...this.colors.ink);
+        doc.text(continuation ? texts.documentTitleShort : texts.documentTitle, 194, 15, { align: 'right' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.5);
+        doc.setTextColor(...this.colors.muted);
+        if (this._params.fallnummer) {
+            doc.text(`${texts.caseNo}: ${this._params.fallnummer}`, 194, 20, { align: 'right' });
+            doc.text(`${texts.date}: ${this.formatDate(this._params.datum, this._lang)}`, 194, 24, { align: 'right' });
+        } else {
+            doc.text(`${texts.date}: ${this.formatDate(this._params.datum, this._lang)}`, 194, 21, { align: 'right' });
+        }
+
+        doc.setDrawColor(...this.colors.line);
+        doc.setLineWidth(0.25);
+        doc.line(16, 27, 194, 27);
     },
 
-    /**
-     * Prüft ob Seitenumbruch nötig
-     */
-    checkPageBreak(doc, y, requiredSpace) {
-        if (y + requiredSpace > 280) {
-            doc.addPage();
-            return 20;
-        }
+    addSummary(doc, result, y, fmt, texts) {
+        doc.setFillColor(...this.colors.blueLight);
+        doc.roundedRect(16, y, 178, 25, 2, 2, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8);
+        doc.setTextColor(...this.colors.blue);
+        doc.text(texts.estimatedTotal.toUpperCase(), 22, y + 8);
+        doc.setFontSize(18);
+        doc.setTextColor(...this.colors.blueDark);
+        doc.text(fmt(result.gesamtTotal), 22, y + 18);
+
+        const quality = this.getDataQualityText(result.datenqualitaet, this._lang);
+        doc.setFillColor(...this.colors.white);
+        doc.roundedRect(132, y + 7, 56, 11, 1.5, 1.5, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        doc.setTextColor(...this.colors.blue);
+        doc.text(doc.splitTextToSize(quality, 48).slice(0, 2), 160, y + 11.5, { align: 'center' });
+        return y + 25;
+    },
+
+    addInstance(doc, instance, title, y, fmt, texts, allowAdditionalFee) {
+        if (!instance.aktiv || instance.total <= 0) return y;
+        y = this.ensureSpace(doc, y, 65);
+        y = this.addSectionHeader(doc, title, y);
+        const courtCosts = instance.gerichtskostenFaktor < 1
+            ? `${fmt(instance.gerichtskostenEffektiv)} (${texts.reducedCourtCosts})`
+            : fmt(instance.gerichtskostenEffektiv);
+        const rows = [
+            [texts.courtCosts, courtCosts],
+            [texts.courtCostsRange, `${fmt(instance.gerichtskosten.min)} - ${fmt(instance.gerichtskosten.max)}`],
+            [texts.attorneyFeeTariff, fmt(instance.anwaltshonorar.berechnet)],
+            [texts.attorneyRange, `${fmt(instance.anwaltshonorar.min)} - ${fmt(instance.anwaltshonorar.max)}`]
+        ];
+        if (allowAdditionalFee && instance.honorarVereinbarung > 0) rows.push([texts.additionalFees, fmt(instance.honorarVereinbarung)]);
+        rows.push([texts.expensesVat, fmt(instance.spesen + instance.mwst)], [texts.partyCompensation, fmt(instance.pke)]);
+        y = this.addTable(doc, rows, 16, y);
+        y = this.addTotalLine(doc, texts.subtotal, fmt(instance.total), y);
+        return y + 8;
+    },
+
+    addSectionHeader(doc, title, y) {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.setTextColor(...this.colors.blue);
+        doc.text(title.toUpperCase(), 16, y + 4);
+        doc.setDrawColor(...this.colors.blue);
+        doc.setLineWidth(0.65);
+        doc.line(16, y + 7, 194, y + 7);
+        return y + 13;
+    },
+
+    addTable(doc, rows, x, y) {
+        const rowHeight = 7.5;
+        rows.forEach((row, index) => {
+            if (index % 2 === 0) {
+                doc.setFillColor(...this.colors.surface);
+                doc.rect(x, y - 4.8, 178, rowHeight, 'F');
+            }
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.7);
+            doc.setTextColor(...this.colors.ink);
+            doc.text(String(row[0]), x + 3, y);
+            doc.setFont('helvetica', 'bold');
+            doc.text(String(row[1]), x + 172, y, { align: 'right', maxWidth: 88 });
+            y += rowHeight;
+        });
         return y;
     },
 
-    /**
-     * Formatiert Datum
-     */
+    addTotalLine(doc, label, amount, y) {
+        doc.setFillColor(...this.colors.blueLight);
+        doc.rect(16, y - 4.8, 178, 9, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.setTextColor(...this.colors.blueDark);
+        doc.text(label, 19, y + 0.7);
+        doc.text(amount, 188, y + 0.7, { align: 'right' });
+        return y + 9;
+    },
+
+    addGrandTotal(doc, label, amount, y) {
+        doc.setFillColor(...this.colors.blue);
+        doc.roundedRect(16, y, 178, 22, 2, 2, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(...this.colors.white);
+        doc.setFontSize(9);
+        doc.text(label.toUpperCase(), 22, y + 9);
+        doc.setFontSize(16);
+        doc.text(amount, 188, y + 15, { align: 'right' });
+        return y + 22;
+    },
+
+    addNote(doc, label, text, y, highlighted = false) {
+        const lines = doc.splitTextToSize(text, 166);
+        const height = Math.max(13, 8 + lines.length * 4);
+        y = this.ensureSpace(doc, y, height + 2);
+        doc.setFillColor(...(highlighted ? this.colors.blueLight : this.colors.surface));
+        doc.roundedRect(16, y, 178, height, 1.5, 1.5, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8);
+        doc.setTextColor(...this.colors.blue);
+        doc.text(label, 21, y + 5.5);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.5);
+        doc.setTextColor(...this.colors.ink);
+        doc.text(lines, 21, y + 10);
+        return y + height + 3;
+    },
+
+    addSourceLink(doc, url, y, label = this._texts.source) {
+        y = this.ensureSpace(doc, y, 12);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.2);
+        doc.setTextColor(...this.colors.blue);
+        const displayUrl = url.replace(/^https?:\/\//, '');
+        const lines = doc.splitTextToSize(`${label}: ${displayUrl}`, 172).slice(0, 2);
+        doc.text(lines, 19, y + 4);
+        if (typeof doc.link === 'function') doc.link(19, y, 172, lines.length * 4 + 2, { url });
+        return y + lines.length * 4 + 3;
+    },
+
+    ensureSpace(doc, y, requiredSpace) {
+        if (y + requiredSpace <= 277) return y;
+        doc.addPage();
+        this.drawHeader(doc, true);
+        return 34;
+    },
+
+    addFooters(doc, texts) {
+        const pageCount = doc.getNumberOfPages();
+        for (let page = 1; page <= pageCount; page++) {
+            doc.setPage(page);
+            doc.setDrawColor(...this.colors.line);
+            doc.setLineWidth(0.25);
+            doc.line(16, 283, 194, 283);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7);
+            doc.setTextColor(...this.colors.muted);
+            doc.text(`${texts.footerLabel} | ${texts.dataStatus}`, 16, 289);
+            doc.text(`${texts.page} ${page} / ${pageCount}`, 194, 289, { align: 'right' });
+        }
+    },
+
     formatDate(date, lang) {
         if (!date) date = new Date();
         if (typeof date === 'string') date = new Date(date);
-
-        const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
-        return date.toLocaleDateString(lang === 'fr' ? 'fr-CH' : 'de-CH', options);
+        return date.toLocaleDateString(lang === 'fr' ? 'fr-CH' : 'de-CH', { day: '2-digit', month: '2-digit', year: 'numeric' });
     },
 
-    /**
-     * Formatiert Datum für Dateiname
-     */
     formatDateFile(date) {
         if (!date) date = new Date();
         if (typeof date === 'string') date = new Date(date);
-
-        const y = date.getFullYear();
-        const m = String(date.getMonth() + 1).padStart(2, '0');
-        const d = String(date.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
     },
 
-    /**
-     * Erfolgsaussichten Text
-     */
-    getErfolgsText(wert, lang) {
+    cleanFilename(value) {
+        return String(value).trim().replace(/[^a-zA-Z0-9._-]+/g, '_').slice(0, 80) || 'Berechnung';
+    },
+
+    getErfolgsText(value, lang) {
         const texts = {
-            de: {
-                optimistisch: 'Optimistisch (Vergleich)',
-                neutral: 'Neutral',
-                pessimistisch: 'Pessimistisch (Totalverlust)'
-            },
-            fr: {
-                optimistisch: 'Optimiste (transaction)',
-                neutral: 'Neutre',
-                pessimistisch: 'Pessimiste (perte totale)'
-            }
+            de: { optimistisch: 'Optimistisch (Vergleich)', neutral: 'Neutral', pessimistisch: 'Pessimistisch (Totalverlust)' },
+            fr: { optimistisch: 'Optimiste (transaction)', neutral: 'Neutre', pessimistisch: 'Pessimiste (perte totale)' }
         };
-        return texts[lang]?.[wert] || texts.de[wert] || wert;
+        return texts[lang]?.[value] || texts.de[value] || value;
     },
 
     getDataQualityText(quality, lang) {
@@ -328,124 +328,76 @@ const CAPPdfExport = {
         return texts[lang]?.[quality] || texts.de[quality] || quality || '-';
     },
 
-    /**
-     * Rechtsgebiet Text (Art. 114 ZPO)
-     */
-    getRechtsgebietText(wert, lang) {
+    getRechtsgebietText(value, lang) {
         const texts = {
             de: {
-                standard: 'Standard',
-                arbeitsrecht: 'Arbeitsrecht (Art. 114 ZPO)',
-                mietrecht: 'Mietrecht (Art. 114 ZPO)',
-                gleichstellung: 'Gleichstellungsgesetz (Art. 114 ZPO)',
-                behinderten: 'Behindertengleichstellung (Art. 114 ZPO)',
-                mitwirkung: 'Mitwirkungsgesetz (Art. 114 ZPO)',
-                zusatzversicherung: 'Zusatzversicherung KVG (Art. 114 ZPO)',
+                standard: 'Standard', arbeitsrecht: 'Arbeitsrecht (Art. 114 ZPO)', mietrecht: 'Mietrecht (Art. 114 ZPO)',
+                gleichstellung: 'Gleichstellungsgesetz (Art. 114 ZPO)', behinderten: 'Behindertengleichstellung (Art. 114 ZPO)',
+                mitwirkung: 'Mitwirkungsgesetz (Art. 114 ZPO)', zusatzversicherung: 'Zusatzversicherung KVG (Art. 114 ZPO)',
                 datenschutz: 'Datenschutzgesetz (Art. 114 ZPO)'
             },
             fr: {
-                standard: 'Standard',
-                arbeitsrecht: 'Droit du travail (art. 114 CPC)',
-                mietrecht: 'Droit du bail (art. 114 CPC)',
-                gleichstellung: 'Loi sur l\'égalité (art. 114 CPC)',
-                behinderten: 'Égalité handicapés (art. 114 CPC)',
-                mitwirkung: 'Loi sur la participation (art. 114 CPC)',
-                zusatzversicherung: 'Assurance compl. (art. 114 CPC)',
+                standard: 'Standard', arbeitsrecht: 'Droit du travail (art. 114 CPC)', mietrecht: 'Droit du bail (art. 114 CPC)',
+                gleichstellung: 'Loi sur l\'égalité (art. 114 CPC)', behinderten: 'Égalité handicapés (art. 114 CPC)',
+                mitwirkung: 'Loi sur la participation (art. 114 CPC)', zusatzversicherung: 'Assurance compl. (art. 114 CPC)',
                 datenschutz: 'Protection des données (art. 114 CPC)'
             }
         };
-        return texts[lang]?.[wert] || texts.de[wert] || wert || 'Standard';
+        return texts[lang]?.[value] || texts.de[value] || value || 'Standard';
     },
 
-    /**
-     * Texte für PDF
-     */
     getTexts(lang) {
         if (lang === 'fr') {
             return {
-                title: 'Calculateur de frais',
-                subtitle: 'Estimation des frais de procédure civile',
-                caseNo: 'Dossier',
-                date: 'Date',
-                baseData: 'Données de base',
-                canton: 'Canton',
-                dataBasis: 'Base de données',
-                procedure: 'Type de procédure',
-                ordinary: 'Procédure ordinaire/simplifiée',
-                summary: 'Procédure sommaire',
-                legalArea: 'Domaine juridique',
-                legalAreaStandard: 'Standard',
-                disputeValue: 'Valeur litigieuse',
-                utilizationRate: 'Utilisation du barème',
-                successProspects: 'Chances de succès',
-                feeRange: 'Fourchette des frais',
-                extrajudicial: 'Phase extrajudiciaire',
-                attorneyFees: 'Honoraires d\'avocat',
-                attorneyFeeTariff: 'Honoraires (tarif)',
-                additionalFees: 'Honoraires suppl.',
-                expenses: 'Débours',
-                expensesVat: 'Débours + TVA',
-                vat: 'TVA',
-                conciliation: 'Conciliation',
-                expertises: 'Expertises',
-                enforcement: 'Poursuite/mainlevée',
-                instance1: '1ère instance - Procédure judiciaire',
-                instance2: '2ème instance - Appel',
-                instance3: '3ème instance - Tribunal fédéral',
-                courtCosts: 'Frais judiciaires',
-                courtCostsRange: 'Frais jud. (fourchette)',
-                attorneyRange: 'Honoraires (fourchette)',
-                partyCompensation: 'Dépens (en cas de perte)',
-                subtotal: 'Sous-total',
-                grandTotal: 'FRAIS TOTAUX (estimation)',
-                disclaimer: 'Cet outil sert uniquement d\'orientation. Les frais réels peuvent varier.',
-                dataStatus: 'État: 14.08.2026 | Excel CAP et modèles cantonaux signalés'
+                legalProtection: 'Protection juridique', documentTitle: 'Analyse des frais de procédure', documentTitleShort: 'Analyse des frais',
+                title: 'Estimation des frais de procédure', subtitle: 'Procédure civile suisse | Calcul indicatif et transparent',
+                caseNo: 'Dossier', date: 'Date', estimatedTotal: 'Frais totaux estimés', baseData: 'Données de base', canton: 'Canton',
+                dataBasis: 'Qualité des données', procedure: 'Type de procédure', ordinary: 'Procédure ordinaire/simplifiée', summary: 'Procédure sommaire',
+                legalArea: 'Domaine juridique', disputeValue: 'Valeur litigieuse', utilizationRate: 'Utilisation du barème', successProspects: 'Chances de succès',
+                extrajudicial: 'Phase extrajudiciaire', attorneyFees: 'Honoraires d\'avocat', attorneyFeeTariff: 'Honoraires selon tarif',
+                additionalFees: 'Honoraires supplémentaires', expenses: 'Débours', expensesVat: 'Débours + TVA', vat: 'TVA', conciliation: 'Conciliation',
+                expertises: 'Expertises', enforcement: 'Poursuite/mainlevée', instance1: '1re instance | Procédure judiciaire', instance2: '2e instance | Appel',
+                instance3: '3e instance | Tribunal fédéral', courtCosts: 'Frais judiciaires', courtCostsRange: 'Fourchette des frais judiciaires',
+                attorneyRange: 'Fourchette des honoraires', partyCompensation: 'Dépens en cas de perte', reducedCourtCosts: '50 % selon scénario',
+                subtotal: 'Sous-total', grandTotal: 'Total estimé', calculationBasis: 'Base de calcul et limites', tariffSource: 'Source tarifaire',
+                reviewedAt: 'Données vérifiées le', methodLabel: 'Méthode', source: 'Source officielle', important: 'Important', notAvailable: 'Non disponible',
+                legalBasisLabel: 'Cadre juridique',
+                legalBasis: 'Les art. 95 à 106 CPC règlent les frais et leur répartition; les art. 113 et 114 CPC prévoient des cas sans frais de conciliation. Depuis le 1er janvier 2025, l’avance selon l’art. 98 CPC est en principe limitée à la moitié des frais judiciaires présumés. Les prestations d’avocat sont modélisées avec une TVA de 8,1%.',
+                federalSources: [
+                    { label: 'CPC', url: 'https://www.fedlex.admin.ch/eli/cc/2010/262/fr' },
+                    { label: 'Tarif du Tribunal fédéral', url: 'https://www.fedlex.admin.ch/eli/cc/2006/1055/fr' },
+                    { label: 'TVA', url: 'https://www.estv.admin.ch/estv/fr/accueil/taxe-sur-la-valeur-ajoutee/taux-tva-suisse.html' }
+                ],
+                disclaimer: 'Ce document est une estimation sans engagement et ne remplace pas un conseil juridique. Les frais effectifs dépendent notamment de la décision du tribunal, du déroulement de la procédure, des preuves, des suppléments et de la répartition des frais. Les modèles cantonaux signalés comme indicatifs ne reproduisent pas un tarif cantonal complet.',
+                footerLabel: 'CAP | Estimation des frais de procédure', dataStatus: 'État des données: 14.08.2026', page: 'Page', dataDate: '14.08.2026'
             };
         }
 
         return {
-            title: 'Prozesskostenrechner',
-            subtitle: 'Voraussichtliche Kosten für Zivilverfahren',
-            caseNo: 'Fall-Nr.',
-            date: 'Datum',
-            baseData: 'Basisdaten',
-            canton: 'Kanton',
-            dataBasis: 'Datenbasis',
-            procedure: 'Verfahrensart',
-            ordinary: 'Ordentliches/Vereinfachtes Verfahren',
-            summary: 'Summarisches Verfahren',
-            legalArea: 'Rechtsgebiet',
-            legalAreaStandard: 'Standard',
-            disputeValue: 'Streitwert',
-            utilizationRate: 'Ausschöpfung',
-            successProspects: 'Erfolgsaussichten',
-            feeRange: 'Gebührenrahmen',
-            extrajudicial: 'Aussergerichtliche Phase',
-            attorneyFees: 'Anwaltshonorar',
-            attorneyFeeTariff: 'Anwaltshonorar (PKV)',
-            additionalFees: 'Zusatzhonorar',
-            expenses: 'Spesen',
-            expensesVat: 'Spesen + MwSt',
-            vat: 'MwSt',
-            conciliation: 'Schlichtung',
-            expertises: 'Expertisen',
-            enforcement: 'Betreibung/RÖ',
-            instance1: '1. Instanz - Gerichtliches Verfahren',
-            instance2: '2. Instanz - Berufung',
-            courtCostsRange: 'Gerichtskosten (Rahmen)',
-            attorneyRange: 'Anwaltshonorar (Rahmen)',
-            instance3: '3. Instanz - Bundesgericht',
-            courtCosts: 'Gerichtskosten',
-            partyCompensation: 'PKE (bei Verlust)',
-            subtotal: 'Zwischentotal',
-            grandTotal: 'GESAMTTOTAL (voraussichtlich)',
-            disclaimer: 'Dieses Tool dient nur zur Orientierung. Die tatsächlichen Kosten können abweichen.',
-            dataStatus: 'Stand: 14.08.2026 | CAP-Excel und gekennzeichnete Kantonsmodelle'
+            legalProtection: 'Rechtsschutz', documentTitle: 'Prozesskostenanalyse', documentTitleShort: 'Prozesskostenanalyse',
+            title: 'Voraussichtliche Prozesskosten', subtitle: 'Schweizer Zivilverfahren | Transparente Orientierungsberechnung',
+            caseNo: 'Fall-Nr.', date: 'Datum', estimatedTotal: 'Geschätzter Gesamtaufwand', baseData: 'Basisdaten', canton: 'Kanton',
+            dataBasis: 'Datenqualität', procedure: 'Verfahrensart', ordinary: 'Ordentliches/vereinfachtes Verfahren', summary: 'Summarisches Verfahren',
+            legalArea: 'Rechtsgebiet', disputeValue: 'Streitwert', utilizationRate: 'Tarifausschöpfung', successProspects: 'Erfolgsaussichten',
+            extrajudicial: 'Aussergerichtliche Phase', attorneyFees: 'Anwaltshonorar', attorneyFeeTariff: 'Anwaltshonorar gemäss Tarif',
+            additionalFees: 'Zusatzhonorar', expenses: 'Spesen', expensesVat: 'Spesen + MWST', vat: 'MWST', conciliation: 'Schlichtung',
+            expertises: 'Expertisen', enforcement: 'Betreibung/Rechtsöffnung', instance1: '1. Instanz | Gerichtliches Verfahren',
+            instance2: '2. Instanz | Berufung', instance3: '3. Instanz | Bundesgericht', courtCosts: 'Gerichtskosten',
+            courtCostsRange: 'Gerichtskosten | Tarifrahmen', attorneyRange: 'Anwaltshonorar | Tarifrahmen',
+            partyCompensation: 'Parteikostenentschädigung bei Verlust', reducedCourtCosts: '50 % gemäss Szenario', subtotal: 'Zwischentotal',
+            grandTotal: 'Voraussichtlicher Gesamtaufwand', calculationBasis: 'Berechnungsgrundlage und Grenzen', tariffSource: 'Tarifquelle',
+            reviewedAt: 'Daten geprüft am', methodLabel: 'Methodik', source: 'Offizielle Quelle', important: 'Wichtiger Hinweis', notAvailable: 'Nicht verfügbar',
+            legalBasisLabel: 'Rechtlicher Rahmen',
+            legalBasis: 'Art. 95 bis 106 ZPO regeln Prozesskosten und Kostenverteilung; Art. 113 und 114 ZPO sehen Fälle ohne Schlichtungsgebühren vor. Seit 1. Januar 2025 ist der Vorschuss nach Art. 98 ZPO grundsätzlich auf die Hälfte der mutmasslichen Gerichtskosten begrenzt. Anwaltsleistungen werden mit 8,1% MWST modelliert.',
+            federalSources: [
+                { label: 'ZPO', url: 'https://www.fedlex.admin.ch/eli/cc/2010/262/de' },
+                { label: 'Tarif Bundesgericht', url: 'https://www.fedlex.admin.ch/eli/cc/2006/1055/de' },
+                { label: 'MWST', url: 'https://www.estv.admin.ch/de/mwst-steuersaetze-schweiz' }
+            ],
+            disclaimer: 'Dieses Dokument ist eine unverbindliche Schätzung und ersetzt keine Rechtsberatung. Die tatsächlichen Kosten hängen insbesondere vom richterlichen Entscheid, Verfahrensverlauf, Beweisverfahren, Zuschlägen und der Kostenverteilung ab. Als Orientierungsmodell gekennzeichnete Kantone bilden keinen vollständigen kantonalen Tarif ab.',
+            footerLabel: 'CAP | Prozesskostenanalyse', dataStatus: 'Datenstand: 14.08.2026', page: 'Seite', dataDate: '14.08.2026'
         };
     }
 };
 
-// Export for Node.js testing
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = CAPPdfExport;
-}
+if (typeof module !== 'undefined' && module.exports) module.exports = CAPPdfExport;

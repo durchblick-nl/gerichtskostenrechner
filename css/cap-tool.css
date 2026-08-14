@@ -260,6 +260,25 @@ body {
 
 .source-intro { margin: 0 0 14px; color: var(--cap-muted); line-height: 1.55; }
 
+.method-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 18px 0 24px;
+    border: 1px solid var(--cap-border);
+    background: var(--cap-border);
+}
+
+.method-overview > div {
+    display: grid;
+    gap: 5px;
+    padding: 16px;
+    background: var(--cap-surface);
+}
+
+.method-overview strong { color: var(--cap-primary); }
+.method-overview span { color: var(--cap-muted); line-height: 1.5; }
+
 .source-subtitle {
     margin: 18px 0 8px;
     color: var(--cap-blue);
@@ -328,6 +347,7 @@ body {
 [data-theme="dark"] .scenario-card,
 [data-theme="dark"] .offline-download,
 [data-theme="dark"] .source-link { background: var(--cap-surface); color: var(--cap-text); }
+[data-theme="dark"] .method-overview > div { background: var(--cap-surface); }
 
 [data-theme="dark"] .form-group label,
 [data-theme="dark"] .result-row,
@@ -357,7 +377,8 @@ body {
     .section { padding: 16px 14px; }
     .header-actions { flex-shrink: 0; }
     .federal-sources,
-    .canton-sources { grid-template-columns: 1fr; }
+    .canton-sources,
+    .method-overview { grid-template-columns: 1fr; }
     .scenario-grid { grid-template-columns: 1fr; }
     .tooltip-trigger::after {
         position: fixed;

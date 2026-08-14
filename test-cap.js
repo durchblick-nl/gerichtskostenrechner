@@ -158,6 +158,20 @@ console.log('\n--- Erweiterte Kantonsabdeckung ---');
         pessimistic.instanz1.total - optimistic.instanz1.total > pessimistic.instanz1.pke);
 }
 
+console.log('\n--- PDF-Export ---');
+
+{
+    global.jspdf = require('./offline-bundle/jspdf.min.js');
+    global.CAPCalculator = CAPCalculator;
+    const CAPPdfExport = require('./scripts/cap-pdf.js');
+    const params = { ...baseParams, datum: new Date('2026-08-14T12:00:00'), fallnummer: 'CAP-Test' };
+    const result = CAPCalculator.berechneAlles(params);
+    const document = CAPPdfExport.generatePDF(result, params, 'de', { save: false });
+    test('CAP-PDF wird ohne Browser-Download erzeugt', document && document.getNumberOfPages() >= 2);
+    test('CAP-PDF enthält ein substanzielles Dokument', document.output('arraybuffer').byteLength > 15000);
+    test('PDF-Dateinamen werden sicher normalisiert', CAPPdfExport.cleanFilename('Fall / 42') === 'Fall_42');
+}
+
 console.log('\n=== ERGEBNIS ===');
 console.log(`${passed} bestanden, ${failed} fehlgeschlagen`);
 

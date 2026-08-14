@@ -674,7 +674,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="../css/cap-tool.css">
+    <link rel="stylesheet" href="../css/cap-tool.css?v=20260814-2">
 </head>
 <body>
     <div class="cap-container">
@@ -1175,12 +1175,18 @@
                 <span class="section-number">i</span>
                 <h2 class="section-title">Methodik, Rechtstexte und Quellen</h2>
             </div>
-            <p class="source-intro" id="source-hint"></p>
+            <p class="source-intro" id="source-hint">Die Berechnung verbindet die ursprünglichen CAP-Excel-Tarifkurven mit aktuellen gesetzlichen Parametern und klar gekennzeichneten kantonalen Orientierungsmodellen. Sämtliche Links führen zu offiziellen Rechtsquellen.</p>
+            <div class="method-overview">
+                <div><strong>Was wird berechnet?</strong><span>Gerichtskosten, eigene Anwaltskosten, Spesen, MWST und eine mögliche Parteikostenentschädigung über die gewählten Instanzen.</span></div>
+                <div><strong>Wie entsteht der Betrag?</strong><span>Streitwert und Verfahrensart bestimmen den Tarifrahmen. Aufwand, Bedeutung und Schwierigkeit steuern die Ausschöpfung innerhalb dieses Rahmens.</span></div>
+                <div><strong>Welche Datenbasis gilt?</strong><span>Excel-basierte Tarife, ergänzte Excel-Tarife und Orientierungsmodelle werden beim ausgewählten Kanton ausdrücklich unterschieden.</span></div>
+                <div><strong>Wie aktuell ist die Berechnung?</strong><span>Quellen und Parameter wurden am 14.08.2026 geprüft. Anwaltsleistungen werden mit 8,1% MWST modelliert.</span></div>
+            </div>
             <h3 class="source-subtitle">Bundesrecht</h3>
             <ul class="federal-sources" id="federal-sources"></ul>
             <h3 class="source-subtitle">Alle 26 Kantone</h3>
             <ul class="canton-sources" id="canton-sources"></ul>
-            <div class="method-note" id="source-method"></div>
+            <div class="method-note" id="source-method"><strong>Methodik:</strong> Die zehn ursprünglichen CAP-Kantone verwenden aus dem Excel-Modell extrahierte Tarifkurven. TI, VD und VS enthalten eine gekennzeichnete Ergänzung für summarische Anwaltshonorare. Die übrigen 16 Kantone sind transparente Orientierungsmodelle auf Basis der Zürcher CAP-Kurve und eines dokumentierten Kantonsfaktors. Es handelt sich nicht um verbindliche Kostenvoranschläge eines Gerichts.</div>
             <div class="method-note">
                 <strong>Wichtige Grenzen:</strong> Nicht enthalten sind insbesondere Beweisführung, Übersetzungen, Gutachten des Gerichts, Reisekosten, besondere Zuschläge, unentgeltliche Rechtspflege sowie abweichende richterliche Ermessensentscheide. Seit 1. Januar 2025 darf der Kostenvorschuss nach Art. 98 ZPO grundsätzlich höchstens die Hälfte der mutmasslichen Gerichtskosten betragen; das ändert nicht die endgültige Kostenhöhe. Anwaltsleistungen werden mit dem aktuellen MWST-Normalsatz von 8,1% modelliert.
             </div>
@@ -1205,10 +1211,10 @@
     <!-- jsPDF für PDF-Export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
     <script src="../scripts/utils.js"></script>
-    <script src="../scripts/cap-data.js"></script>
-    <script src="../scripts/cap-ui.js"></script>
-    <script src="../scripts/cap-calculator.js"></script>
-    <script src="../scripts/cap-pdf.js"></script>
+    <script src="../scripts/cap-data.js?v=20260814-2"></script>
+    <script src="../scripts/cap-ui.js?v=20260814-2"></script>
+    <script src="../scripts/cap-calculator.js?v=20260814-2"></script>
+    <script src="../scripts/cap-pdf.js?v=20260814-2"></script>
     <script>
         // Initialisierung
         document.addEventListener('DOMContentLoaded', function() {

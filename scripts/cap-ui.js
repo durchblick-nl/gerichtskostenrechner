@@ -146,7 +146,9 @@
         const select = document.getElementById('kanton');
         if (!select || typeof CAP_DATA === 'undefined') return;
         const selected = select.value || (language === 'fr' ? 'GE' : 'ZH');
-        select.replaceChildren(...CANTON_ORDER.map(code => {
+        const availableCodes = CANTON_ORDER.filter(code => CAP_DATA.kantone && CAP_DATA.kantone[code]);
+        if (!availableCodes.length) return;
+        select.replaceChildren(...availableCodes.map(code => {
             const option = document.createElement('option');
             option.value = code;
             option.textContent = `${code} – ${CAP_DATA.kantone[code].name[language] || CAP_DATA.kantone[code].name.de}`;
@@ -158,15 +160,19 @@
     function updateDataBasis(language) {
         const box = document.getElementById('canton-data-basis');
         const code = document.getElementById('kanton')?.value;
-        const canton = CAP_DATA.kantone[code];
+        const canton = typeof CAP_DATA !== 'undefined' && CAP_DATA.kantone
+            ? CAP_DATA.kantone[code]
+            : null;
         if (!box || !canton) return;
         const t = TEXTS[language];
         const quality = t.quality[canton.datenqualitaet] || canton.datenqualitaet;
         const modelClass = canton.datenqualitaet === 'orientierungsmodell' ? ' model' : '';
+        const source = canton.quelle || (CAP_DATA.quellen && CAP_DATA.quellen.kantone && CAP_DATA.quellen.kantone[code]);
+        const method = canton.methodik && (canton.methodik[language] || canton.methodik.de);
         box.innerHTML = `<strong>${t.dataTitle}: ${code} – ${canton.name[language] || canton.name.de}</strong>` +
             `<span class="quality-badge${modelClass}">${quality}</span>` +
-            `<p>${canton.methodik[language] || canton.methodik.de}</p>` +
-            `<a href="${canton.quelle.url}" target="_blank" rel="noopener">${t.officialSource}: ${canton.quelle.title}</a>` +
+            `<p>${method || t.sourceHint}</p>` +
+            (source ? `<a href="${source.url}" target="_blank" rel="noopener">${t.officialSource}: ${source.title}</a>` : '') +
             `<small>${t.reviewed}</small>`;
     }
 
@@ -177,11 +183,13 @@
         const t = TEXTS[language];
         document.getElementById('source-hint').textContent = t.sourceHint;
         document.getElementById('source-method').innerHTML = t.methodNote;
-        federal.innerHTML = CAP_DATA.quellen.bund.map(source =>
+        const federalSources = CAP_DATA.quellen?.bund || CAP_DATA.bundesgericht?.quellen || [];
+        federal.innerHTML = federalSources.map(source =>
             `<li><a class="source-link" href="${source.url}" target="_blank" rel="noopener">${source.title}<small>${t.federalDetail}</small></a></li>`
         ).join('');
-        cantons.innerHTML = CANTON_ORDER.map(code => {
-            const source = CAP_DATA.quellen.kantone[code];
+        cantons.innerHTML = CANTON_ORDER.filter(code => CAP_DATA.kantone?.[code]).map(code => {
+            const source = CAP_DATA.quellen?.kantone?.[code] || CAP_DATA.kantone[code].quelle;
+            if (!source) return '';
             const name = CAP_DATA.kantone[code].name[language] || CAP_DATA.kantone[code].name.de;
             return `<li><a class="source-link" href="${source.url}" target="_blank" rel="noopener">${code} – ${name}<small>${source.title}</small></a></li>`;
         }).join('');
