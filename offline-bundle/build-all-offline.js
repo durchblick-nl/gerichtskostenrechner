@@ -40,7 +40,7 @@ const TOOLS = [
         name: { de: 'CAP-Tool', fr: 'Outil CAP' },
         htmlFile: { de: 'de/cap-tool.html', fr: 'fr/cap-tool.html' },
         styles: ['css/cap-tool.css'],
-        scripts: ['scripts/utils.js', 'scripts/cap-data.js', 'scripts/cap-ui.js', 'scripts/cap-calculator.js', 'scripts/cap-fonts.js', 'scripts/cap-pdf.js'],
+        scripts: ['scripts/utils.js', 'scripts/cap-data.js', 'scripts/cap-provenance.js', 'scripts/cap-ui.js', 'scripts/cap-calculator.js', 'scripts/cap-fonts.js', 'scripts/cap-pdf.js'],
         title: { de: 'CAP Schadentool (Offline-Version)', fr: 'Outil CAP dommages (Version hors ligne)' }
     }
 ];

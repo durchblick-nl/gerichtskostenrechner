@@ -4,6 +4,7 @@
  */
 
 global.CAP_DATA = require('./scripts/cap-data.js');
+global.CAPProvenance = require('./scripts/cap-provenance.js');
 const CAPCalculator = require('./scripts/cap-calculator.js');
 
 let passed = 0;
@@ -178,6 +179,31 @@ console.log('\n--- Erweiterte Kantonsabdeckung ---');
 }
 
 console.log('\n--- PDF-Export ---');
+
+{
+    const context = CAPCalculator.getInterpolationContext(150, [
+        { streitwert: 100, min: 10, mittel: 15, max: 20 },
+        { streitwert: 200, min: 30, mittel: 45, max: 60 }
+    ]);
+    test('Nachweis enthält beide unveränderten Ausgangsspannen',
+        context.untererEintrag.min === 10 && context.obererEintrag.max === 60 && context.interpolationsfaktor === 0.5);
+    test('Randwert über Tabellenende wird nicht als Interpolation bezeichnet',
+        CAPCalculator.getInterpolationContext(300, [{ streitwert: 100, min: 10, mittel: 15, max: 20 }]).methode === 'begrenzter_tabellenwert');
+    test('TI-Summarschätzung wird nur dem Anwaltshonorar zugeordnet',
+        CAPProvenance.origin('TI', 'anwaltshonorare', 'summarisch').includes('50%') &&
+        !CAPProvenance.origin('TI', 'gerichtskosten', 'summarisch').includes('50%'));
+    test('Bundesgericht übernimmt keine kantonale Faktorherkunft',
+        !CAPProvenance.origin('ZG', 'gerichtskosten', 'bundesgericht').includes('1.25'));
+    for (const lang of ['de', 'fr']) {
+        const ordinary = CAPProvenance.limitations(baseParams, lang);
+        const summary = CAPProvenance.limitations({ ...baseParams, verfahrensart: 'summarisch', schlichtung: true }, lang);
+        test(`${lang}: unzulässige summarische Schlichtung erzeugt einen Hinweis`,
+            summary.some(text => text.includes('198')) && !ordinary.some(text => text.includes('198')));
+        const employment = CAPProvenance.limitations({ ...baseParams, rechtsgebiet: 'arbeitsrecht', streitwert1: 20000 }, lang);
+        test(`${lang}: fehlende Kostenbefreiung wird bei passendem Rechtsgebiet angezeigt`,
+            employment.some(text => text.includes('114')) && !ordinary.some(text => text.includes('114')));
+    }
+}
 
 {
     global.jspdf = require('./offline-bundle/jspdf.min.js');

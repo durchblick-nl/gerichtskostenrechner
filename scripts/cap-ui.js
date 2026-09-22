@@ -12,15 +12,15 @@
             help: 'Erklärung anzeigen',
             dataTitle: 'Datenbasis',
             quality: {
-                excel: 'CAP-Excel-Tabelle',
-                excel_ergaenzt: 'CAP-Excel + Ergänzung',
-                orientierungsmodell: 'Orientierungsmodell'
+                excel: 'Historische CAP-Kurve (2016)',
+                excel_ergaenzt: 'Historische Kurve + Schätzung',
+                orientierungsmodell: 'Schätzung aus Zürcher Kurve'
             },
-            officialSource: 'Offizielle Rechtsgrundlage',
-            reviewed: 'Quellenprüfung und Parameterstand: 14.08.2026',
+            officialSource: 'Rechtsquelle zum Abgleich (kein Nachweis der Modellbeträge)',
+            reviewed: 'Modellbasis: CAP-Datei 2016 · technische Aufbereitung: 14.08.2026 · fachliche Prüfung: unvollständig',
             proof: {
                 title: 'Rechennachweis',
-                intro: 'Alle Beträge werden intern mit voller Genauigkeit berechnet und erst für die Anzeige auf zwei Rappen gerundet.',
+                intro: 'Alle Beträge werden intern mit voller Genauigkeit berechnet und erst für die Anzeige auf zwei Dezimalstellen gerundet.',
                 assumptions: 'Eingaben und Annahmen',
                 criteria: 'Tarifausschöpfung',
                 rates: 'Pauschalen',
@@ -29,7 +29,7 @@
                 lower: 'untere Stufe',
                 upper: 'obere Stufe',
                 share: 'Anteil zwischen den Stufen',
-                range: 'Interpolierter Tarifrahmen',
+                range: 'Berechnete Modellspanne (nicht rechtlich validiert)',
                 applied: 'Ansatz innerhalb des Rahmens',
                 court: 'Gerichtskosten',
                 attorney: 'Anwaltshonorar',
@@ -58,9 +58,9 @@
                 'Anwaltshonorar': 'Kosten des eigenen Anwalts. Vertragliches Honorar und gerichtlich zugesprochene Parteientschädigung können voneinander abweichen.',
                 'Spesen': 'Pauschal modellierte Auslagen von 3% des Honorars, etwa für Porto, Kopien und Kommunikation.',
                 'MwSt': 'Mehrwertsteuer auf steuerbare Anwaltsleistungen und Spesen; aktueller Normalsatz 8,1%.',
-                'Schlichtung': 'Gerichtsgebühr der Schlichtungsbehörde. In den Fällen von Art. 113/114 ZPO kann sie CHF 0 betragen.',
+                'Schlichtung': 'Gerichtsgebühr der Schlichtungsbehörde. In den Fällen von Art. 113 ZPO kann sie CHF 0 betragen.',
                 'Gerichtskosten': 'Entscheidgebühr des Gerichts. Zusätzliche Beweis-, Übersetzungs- und Gutachterkosten sind nicht automatisch enthalten.',
-                'PKE': 'Parteikostenentschädigung an die Gegenpartei bei Unterliegen. Sie wird nach kantonalem Tarif festgesetzt.',
+                'PKE': 'Parteikostenentschädigung an die Gegenpartei bei Unterliegen. Der Rechner schätzt sie mit derselben historischen Honorarkurve; der gesetzlich geschuldete Betrag kann abweichen.',
                 'Anwaltskosten': 'Summe der modellierten eigenen Anwaltskosten einschliesslich Spesen und MWST.'
             },
             tooltips: {
@@ -68,11 +68,11 @@
                 datum: 'Berechnungsdatum für Dokumentation und PDF. Die hinterlegten Tarife werden nicht historisch nach Datum umgeschaltet.',
                 kanton: 'Massgebend ist der Gerichtsstand. Die kantonalen Tarife gelten für die erste und zweite Instanz; das Bundesgericht verwendet einen eidgenössischen Tarif.',
                 verfahrensart: 'Ordentlich/vereinfacht: reguläre Zivilprozesse; das vereinfachte Verfahren gilt grundsätzlich bis CHF 30’000. Summarisch: beschleunigte Verfahren, etwa vorsorgliche Massnahmen, Rechtsschutz in klaren Fällen oder gesetzlich bezeichnete Angelegenheiten.',
-                rechtsgebiet: 'Das Rechtsgebiet bestimmt insbesondere, ob das Schlichtungsverfahren nach Art. 113/114 ZPO gerichtskostenfrei ist. Andere Kosten können trotzdem anfallen.',
+                rechtsgebiet: 'Das Rechtsgebiet bestimmt insbesondere, ob das Schlichtungsverfahren nach Art. 113 ZPO gerichtskostenfrei ist. Andere Kosten können trotzdem anfallen.',
                 streitwert1: 'Geldwert des eingeklagten Anspruchs oder Streitgegenstands. Er steuert die meisten Gerichts- und Parteikostentarife.',
                 streitwert2: 'Wert der vor der kantonalen Rechtsmittelinstanz noch streitigen Begehren. Er kann tiefer sein, wenn nur ein Teil des Urteils angefochten wird.',
                 streitwert3: 'Wert der vor Bundesgericht noch streitigen Begehren. Zusätzlich gelten die Eintretensvoraussetzungen des BGG, darunter Streitwertgrenzen und zulässige Rügen.',
-                zeitaufwand: 'Schätzt den objektiv gebotenen Aufwand. Ein höherer Wert verschiebt die Berechnung innerhalb des gesetzlichen Tarifrahmens nach oben.',
+                zeitaufwand: 'Schätzt den objektiv gebotenen Aufwand. Ein höherer Wert verschiebt die Berechnung innerhalb der gespeicherten Modellspanne nach oben.',
                 bedeutung: 'Berücksichtigt wirtschaftliche und persönliche Bedeutung sowie Verantwortung. Dies ist ein Ermessenskriterium, kein eigener Zuschlag.',
                 schwierigkeit: 'Berücksichtigt rechtliche und tatsächliche Komplexität, Umfang der Akten und Beweisfragen.',
                 erfolgsaussichten: 'Optimistisch modelliert einen Vergleich mit 50% Gerichtskosten und ohne gegnerische Parteientschädigung. Neutral und pessimistisch zeigen eine stärkere Kostenbelastung; dies ist keine Erfolgsprognose.',
@@ -92,12 +92,12 @@
             help: 'Afficher l’explication',
             dataTitle: 'Base de données',
             quality: {
-                excel: 'Barème Excel CAP',
-                excel_ergaenzt: 'Excel CAP + complément',
-                orientierungsmodell: 'Modèle indicatif'
+                excel: 'Courbe CAP historique (2016)',
+                excel_ergaenzt: 'Courbe historique + estimation',
+                orientierungsmodell: 'Estimation à partir de Zurich'
             },
-            officialSource: 'Base légale officielle',
-            reviewed: 'Vérification des sources et état des paramètres: 14.08.2026',
+            officialSource: 'Source légale pour contrôle (ne valide pas les montants)',
+            reviewed: 'Base: fichier CAP 2016 · préparation technique: 14.08.2026 · validation juridique: incomplète',
             proof: {
                 title: 'Justificatif du calcul',
                 intro: 'Tous les montants sont calculés avec leur précision complète et ne sont arrondis à deux centimes que pour l’affichage.',
@@ -109,7 +109,7 @@
                 lower: 'palier inférieur',
                 upper: 'palier supérieur',
                 share: 'part entre les paliers',
-                range: 'Fourchette tarifaire interpolée',
+                range: 'Fourchette du modèle (non validée juridiquement)',
                 applied: 'Montant dans la fourchette',
                 court: 'Frais judiciaires',
                 attorney: 'Honoraires d’avocat',
@@ -138,9 +138,9 @@
                 'Honoraires': 'Coût de votre propre avocat. Les honoraires contractuels peuvent différer des dépens fixés par le tribunal.',
                 'Débours': 'Débours modélisés forfaitairement à 3% des honoraires, par exemple port, copies et communications.',
                 'TVA': 'TVA sur les prestations d’avocat et les débours imposables; taux normal actuel de 8,1%.',
-                'Conciliation': 'Émolument de l’autorité de conciliation. Il peut être nul dans les cas des art. 113/114 CPC.',
+                'Conciliation': 'Émolument de l’autorité de conciliation. Il peut être nul dans les cas des art. 113 CPC.',
                 'Frais judiciaires': 'Émolument de décision. Les frais de preuve, traduction et expertise ne sont pas automatiquement compris.',
-                'Dépens': 'Indemnité due à la partie adverse en cas de perte, fixée selon le tarif cantonal.',
+                'Dépens': 'Indemnité due à la partie adverse en cas de perte, estimée ici par la même courbe historique d’honoraires; le montant légal peut différer.',
                 'Frais d’avocat': 'Total modélisé de vos propres frais d’avocat, débours et TVA compris.'
             },
             tooltips: {
@@ -148,7 +148,7 @@
                 datum: 'Date du calcul pour la documentation et le PDF. Les tarifs historiques ne sont pas sélectionnés automatiquement selon cette date.',
                 kanton: 'Le for est déterminant. Les tarifs cantonaux s’appliquent aux deux premières instances; le Tribunal fédéral applique un tarif fédéral.',
                 verfahrensart: 'Ordinaire/simplifiée: procès civils réguliers; la procédure simplifiée s’applique en principe jusqu’à CHF 30’000. Sommaire: procédure accélérée, notamment pour mesures provisionnelles ou cas clairs.',
-                rechtsgebiet: 'Le domaine détermine notamment la gratuité de la conciliation selon les art. 113/114 CPC. D’autres frais peuvent néanmoins subsister.',
+                rechtsgebiet: 'Le domaine détermine notamment la gratuité de la conciliation selon les art. 113 CPC. D’autres frais peuvent néanmoins subsister.',
                 streitwert1: 'Valeur pécuniaire de la prétention ou de l’objet litigieux. Elle détermine la plupart des tarifs judiciaires et dépens.',
                 streitwert2: 'Valeur des conclusions encore litigieuses devant l’instance cantonale de recours. Elle peut baisser si seule une partie du jugement est contestée.',
                 streitwert3: 'Valeur encore litigieuse devant le Tribunal fédéral. Les conditions de recevabilité de la LTF s’appliquent en plus.',
@@ -237,6 +237,8 @@
             `<span class="quality-badge${modelClass}">${quality}</span>` +
             `<p>${method || t.sourceHint}</p>` +
             (source ? `<a href="${source.url}" target="_blank" rel="noopener">${t.officialSource}: ${source.title}</a>` : '') +
+            (source ? `<small>${sourceReviewText(source, language)}</small>` : '') +
+            `<p>${CAPProvenance.origin(code, 'gerichtskosten', 'ordentlich_1inst', language)}</p>` +
             `<small>${t.reviewed}</small>`;
     }
 
@@ -246,7 +248,7 @@
         if (!federal || !cantons || typeof CAP_DATA === 'undefined') return;
         const t = TEXTS[language];
         document.getElementById('source-hint').textContent = t.sourceHint;
-        document.getElementById('source-method').innerHTML = t.methodNote;
+        document.getElementById('source-method').innerHTML = t.methodNote + `<p><strong>${CAPProvenance.status(language)}</strong></p>`;
         const federalSources = CAP_DATA.quellen?.bund || CAP_DATA.bundesgericht?.quellen || [];
         federal.innerHTML = federalSources.map(source =>
             `<li><a class="source-link" href="${source.url}" target="_blank" rel="noopener">${source.title}<small>${t.federalDetail}</small></a></li>`
@@ -255,8 +257,15 @@
             const source = CAP_DATA.quellen?.kantone?.[code] || CAP_DATA.kantone[code].quelle;
             if (!source) return '';
             const name = CAP_DATA.kantone[code].name[language] || CAP_DATA.kantone[code].name.de;
-            return `<li><a class="source-link" href="${source.url}" target="_blank" rel="noopener">${code} – ${name}<small>${source.title}</small></a></li>`;
+            return `<li><a class="source-link" href="${source.url}" target="_blank" rel="noopener">${code} – ${name}<small>${source.title}</small><small>${sourceReviewText(source, language)}</small><small>${t.quality[CAP_DATA.kantone[code].datenqualitaet]} · ${language === 'fr' ? 'validation des montants incomplète' : 'Betragsprüfung unvollständig'}</small></a></li>`;
         }).join('');
+    }
+
+    function sourceReviewText(source, language) {
+        if (!source.source_checked_at) return '';
+        return language === 'fr'
+            ? `${source.provisions} · Version trouvée: ${source.law_version || 'date non confirmée'} · Consultée le ${source.source_checked_at}. Contrôle ponctuel des frais judiciaires; pas de validation complète des honoraires.`
+            : `${source.provisions} · Gefundene Fassung: ${source.law_version || 'Datum nicht bestätigt'} · Abgerufen am ${source.source_checked_at}. Stichprobe der Gerichtsgebühren; keine vollständige Honorarvalidierung.`;
     }
 
     function formatMoney(value, language) {
@@ -273,30 +282,41 @@
         })}%`;
     }
 
-    function renderTariffProof(label, tariff, language, effectiveFactor = 1) {
+    function renderTariffProof(label, tariff, language, effectiveFactor = 1, origin = '', source = null) {
         const p = TEXTS[language].proof;
         if (!tariff || !tariff.nachweis) return '';
         const trace = tariff.nachweis;
         const effective = tariff.berechnet * effectiveFactor;
         return `<div class="proof-formula">` +
             `<strong>${label}</strong>` +
+            `<span class="quality-badge model">${CAPProvenance.method(trace, language)}</span>` +
+            `<span>${origin}</span>` +
+            (source ? `<a href="${source.url}" target="_blank" rel="noopener">${TEXTS[language].officialSource}: ${source.title}</a>` : '') +
+            (source ? `<span>${sourceReviewText(source, language)}</span>` : '') +
             `<span>${p.interpolation}: ${p.lower} ${formatMoney(trace.untereStufe, language)}, ${p.upper} ${formatMoney(trace.obereStufe, language)}, ${p.share} ${formatPercent(trace.interpolationsfaktor)}</span>` +
+            (trace.untererEintrag ? `<span>${language === 'fr' ? 'Valeurs enregistrées min / max' : 'Gespeicherte Werte min / max'}: ${p.lower} ${formatMoney(trace.untererEintrag.min, language)} / ${formatMoney(trace.untererEintrag.max, language)}; ${p.upper} ${formatMoney(trace.obererEintrag.min, language)} / ${formatMoney(trace.obererEintrag.max, language)}</span>` : '') +
+            (trace.methode === 'lineare_interpolation' ? `<code>${language === 'fr' ? 'Pour chaque limite' : 'Je Spanngrenze'}: ${language === 'fr' ? 'bas' : 'unten'} + ${formatPercent(trace.interpolationsfaktor)} × (${language === 'fr' ? 'haut − bas' : 'oben − unten'})</code>` : '') +
             `<span>${p.range}: ${formatMoney(tariff.min, language)} - ${formatMoney(tariff.max, language)}</span>` +
             `<code>${formatMoney(tariff.min, language)} + ${formatPercent(trace.ausschoepfung)} × (${formatMoney(tariff.max, language)} - ${formatMoney(tariff.min, language)}) = ${formatMoney(tariff.berechnet, language)}</code>` +
             (effectiveFactor < 1 ? `<code>${formatMoney(tariff.berechnet, language)} × ${formatPercent(effectiveFactor, 0)} = ${formatMoney(effective, language)}</code>` : '') +
             `</div>`;
     }
 
-    function renderInstanceProof(instance, title, language) {
+    function renderInstanceProof(instance, title, language, result, tableKey) {
         if (!instance || !instance.aktiv) return '';
         const p = TEXTS[language].proof;
         const ownFee = instance.anwaltshonorar.berechnet + (instance.honorarVereinbarung || 0);
+        const federal = tableKey === 'bundesgericht';
+        const courtSource = federal ? CAP_DATA.quellen.bund[2] : result.quelle;
+        const lawyerSource = federal ? CAP_DATA.quellen.bund[3] : null;
         return `<details class="proof-instance" open>` +
             `<summary>${title}<span>${formatMoney(instance.total, language)}</span></summary>` +
             `<div class="proof-instance-body">` +
-            renderTariffProof(p.court, instance.gerichtskosten, language, instance.gerichtskostenFaktor) +
-            renderTariffProof(p.attorney, instance.anwaltshonorar, language) +
+            renderTariffProof(p.court, instance.gerichtskosten, language, instance.gerichtskostenFaktor, CAPProvenance.origin(result.kanton, 'gerichtskosten', tableKey, language), courtSource) +
+            renderTariffProof(p.attorney, instance.anwaltshonorar, language, 1, CAPProvenance.origin(result.kanton, 'anwaltshonorare', tableKey, language), lawyerSource) +
+            (!federal ? `<div class="proof-formula">${language === 'fr' ? 'La source des honoraires est le fichier CAP. Une correspondance complète avec les dispositions cantonales sur les dépens manque.' : 'Zahlenquelle des Honorars ist die CAP-Datei. Eine vollständige Zuordnung zu den kantonalen Bestimmungen über Parteientschädigungen fehlt.'}</div>` : '') +
             `<div class="proof-formula"><strong>${p.ancillary}</strong>` +
+            `<code>${formatMoney(instance.anwaltshonorar.berechnet, language)} + ${formatMoney(instance.honorarVereinbarung || 0, language)} = ${formatMoney(ownFee, language)}</code>` +
             `<code>${formatMoney(ownFee, language)} × 3% = ${formatMoney(instance.spesen, language)}</code>` +
             `<code>(${formatMoney(ownFee, language)} + ${formatMoney(instance.spesen, language)}) × 8.1% = ${formatMoney(instance.mwst, language)}</code>` +
             `<span>${p.pke}: ${formatMoney(instance.pke, language)} (${instance.gerichtskostenFaktor < 1 ? p.excluded : p.included})</span></div>` +
@@ -307,6 +327,7 @@
         const target = document.getElementById('calculation-proof');
         if (!target || !result || !result.nachweis) return;
         const p = TEXTS[language].proof;
+        renderLimitations(result, language);
         const b = result.nachweis.bemessung;
         const s = result.nachweis.summen;
         const scenarioText = result.nachweis.szenario.auswahl === 'optimistisch'
@@ -320,15 +341,58 @@
             `<div><strong>${p.rates}</strong><span>${language === 'fr' ? 'Débours' : 'Spesen'} 3% | ${language === 'fr' ? 'TVA' : 'MWST'} 8.1%</span></div>` +
             `<div><strong>${p.scenario}</strong><span>${scenarioText}</span></div>` +
             `</div>` +
-            renderInstanceProof(result.instanz1, p.instance1, language) +
-            renderInstanceProof(result.instanz2, p.instance2, language) +
-            renderInstanceProof(result.instanz3, p.instance3, language) +
+            renderOutsideProof(result, language) +
+            renderInstanceProof(result.instanz1, p.instance1, language, result, result.nachweis.eingaben.verfahrensart === 'summarisch' ? 'summarisch' : 'ordentlich_1inst') +
+            renderInstanceProof(result.instanz2, p.instance2, language, result, 'berufung_2inst') +
+            renderInstanceProof(result.instanz3, p.instance3, language, result, 'bundesgericht') +
             `<div class="proof-total"><strong>${p.total}</strong>` +
             `<span>${p.outside}: ${formatMoney(s.aussergerichtlich, language)}</span>` +
             `<span>${p.ownCosts}: ${formatMoney(s.eigeneKosten, language)}</span>` +
             `<span>${p.fullCourt}: ${formatMoney(s.volleGerichtskosten, language)}</span>` +
             `<span>${p.pke}: ${formatMoney(s.vollePke, language)}</span>` +
             `<code>${s.formel} = ${formatMoney(s.ausgewaehltesTotal, language)}</code></div>`;
+    }
+
+    function renderOutsideProof(result, language) {
+        const input = result.nachweis.eingaben;
+        const outside = result.aussergerichtlich;
+        const fr = language === 'fr';
+        const fmt = value => formatMoney(value, language);
+        const stage = CAP_DATA.kantone[result.kanton].schlichtung.find(row => row.bis === null || input.streitwert1 <= row.bis);
+        const calculation = stage?.satz
+            ? `${fmt(input.streitwert1)} × ${formatPercent(stage.satz)}`
+            : stage ? fmt(stage.gebuehr) : '–';
+        const reason = !input.aussergerichtlichAktiv || !input.schlichtung
+            ? (fr ? 'Désactivée; aucun montant inclus.' : 'Deaktiviert; kein Betrag enthalten.')
+            : input.schlichtungKostenfrei
+                ? (fr ? 'Gratuité sélectionnée selon le domaine (art. 113 CPC).' : 'Kostenfreiheit nach gewähltem Rechtsgebiet (Art. 113 ZPO).')
+                : `${fr ? 'Palier sélectionné jusqu’à' : 'Gewählte Stufe bis'} ${stage?.bis === null ? '∞' : fmt(stage?.bis)}: ${calculation}`;
+        return `<details class="proof-instance" open><summary>${TEXTS[language].proof.outside}<span>${fmt(outside.total)}</span></summary>` +
+            `<div class="proof-instance-body"><div class="proof-formula"><strong>${fr ? 'Honoraires saisis et frais annexes' : 'Eingegebenes Honorar und Nebenkosten'}</strong>` +
+            `<span>${fr ? 'Phase active' : 'Phase aktiviert'}: ${input.aussergerichtlichAktiv ? (fr ? 'oui' : 'ja') : (fr ? 'non' : 'nein')}</span>` +
+            `<code>${input.aussergerichtlichAktiv ? input.stundenAnwalt : 0} h × ${fmt(input.stundenansatz)} = ${fmt(outside.honorarAnwalt)}</code>` +
+            `<span>${fr ? 'Débours / TVA' : 'Spesen / MWST'}: ${fmt(outside.spesen)} / ${fmt(outside.mwst)}</span>` +
+            `<span>${fr ? 'Expertises / poursuite / autres (saisies)' : 'Expertisen / Betreibung / Weiteres (Eingaben)'}: ${fmt(input.aussergerichtlichAktiv ? outside.expertisen : 0)} / ${fmt(input.aussergerichtlichAktiv ? outside.betreibung : 0)} / ${fmt(input.aussergerichtlichAktiv ? outside.weitereKosten : 0)}</span></div>` +
+            `<div class="proof-formula"><strong>${fr ? 'Conciliation: palier, sans interpolation' : 'Schlichtung: Stufenauswahl, keine Interpolation'}</strong>` +
+            `<span>${CAPProvenance.origin(result.kanton, 'schlichtung', 'schlichtung', language)}</span>` +
+            `<span>${reason}</span><code>${fmt(outside.schlichtung)}</code></div></div></details>`;
+    }
+
+    function renderLimitations(result, language) {
+        let box = document.getElementById('cap-model-status');
+        if (!box) {
+            box = document.createElement('div');
+            box.id = 'cap-model-status';
+            box.className = 'cap-model-status';
+            document.getElementById('results-section').prepend(box);
+        }
+        const fr = language === 'fr';
+        box.innerHTML = `<h3>${fr ? 'Fiabilité et limites de cette estimation' : 'Verlässlichkeit und Grenzen dieser Schätzung'}</h3>` +
+            `<p><strong>${CAPProvenance.status(language)}</strong></p>` +
+            `<p>${CAPProvenance.origin(result.kanton, 'gerichtskosten', 'ordentlich_1inst', language)}</p>` +
+            `<details open><summary>${fr ? 'Hypothèses et règles à vérifier avant utilisation' : 'Annahmen und vor Verwendung zu prüfende Regeln'}</summary><ul>` +
+            CAPProvenance.limitations(result.nachweis.eingaben, language).map(text => `<li>${text}</li>`).join('') +
+            `</ul></details>`;
     }
 
     window.CAPTransparency = { render: renderCalculationProof };

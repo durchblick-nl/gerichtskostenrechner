@@ -248,6 +248,21 @@ body {
 
 .quality-badge.model { background: #fff0c7; color: #764c00; }
 
+.cap-model-status {
+    margin: 0 0 24px;
+    padding: 20px;
+    background: var(--cap-surface-alt);
+    color: var(--cap-text);
+    border: 2px solid #b87912;
+    border-radius: 8px;
+    line-height: 1.55;
+}
+.cap-model-status h3 { margin: 0 0 10px; }
+.cap-model-status summary { cursor: pointer; font-weight: 700; }
+.cap-model-status li { margin: 10px 0; }
+.proof-formula a { overflow-wrap: anywhere; }
+.proof-formula .quality-badge { white-space: normal; margin: 0; width: fit-content; }
+
 .tooltip-trigger {
     position: relative;
     width: 20px;

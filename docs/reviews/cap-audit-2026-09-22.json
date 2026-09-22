@@ -1,0 +1,2102 @@
+{
+  "reviewDate": "2026-09-22",
+  "scope": "CAP, not public calculator; legal fixtures require continued maintenance",
+  "rowsInspected": 11133,
+  "structural": [
+    {
+      "name": "LU/gerichtskosten/ordentlich_1inst",
+      "row": {
+        "streitwert": 3000000,
+        "min": 40000,
+        "mittel": 112500,
+        "max": 82500
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/ordentlich_1inst",
+      "row": {
+        "streitwert": 4000000,
+        "min": 45000,
+        "mittel": 150000,
+        "max": 103750
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/ordentlich_1inst",
+      "row": {
+        "streitwert": 5000000,
+        "min": 50000,
+        "mittel": 187500,
+        "max": 125000
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/ordentlich_1inst",
+      "row": {
+        "streitwert": 6000000,
+        "min": 60000,
+        "mittel": 225000,
+        "max": 150000
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/ordentlich_1inst",
+      "row": {
+        "streitwert": 7000000,
+        "min": 70000,
+        "mittel": 262500,
+        "max": 175000
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/ordentlich_1inst",
+      "row": {
+        "streitwert": 8000000,
+        "min": 80000,
+        "mittel": 300000,
+        "max": 200000
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/ordentlich_1inst",
+      "row": {
+        "streitwert": 9000000,
+        "min": 90000,
+        "mittel": 337500,
+        "max": 225000
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/summarisch",
+      "row": {
+        "streitwert": 3000000,
+        "min": 12000,
+        "mittel": 33750,
+        "max": 24750
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/summarisch",
+      "row": {
+        "streitwert": 4000000,
+        "min": 13500,
+        "mittel": 45000,
+        "max": 31125
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/summarisch",
+      "row": {
+        "streitwert": 5000000,
+        "min": 15000,
+        "mittel": 56250,
+        "max": 37500
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/summarisch",
+      "row": {
+        "streitwert": 6000000,
+        "min": 18000,
+        "mittel": 67500,
+        "max": 45000
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/summarisch",
+      "row": {
+        "streitwert": 7000000,
+        "min": 21000,
+        "mittel": 78750,
+        "max": 52500
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/summarisch",
+      "row": {
+        "streitwert": 8000000,
+        "min": 24000,
+        "mittel": 90000,
+        "max": 60000
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/summarisch",
+      "row": {
+        "streitwert": 9000000,
+        "min": 27000,
+        "mittel": 101250,
+        "max": 67500
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/berufung_2inst",
+      "row": {
+        "streitwert": 3000000,
+        "min": 40000,
+        "mittel": 112500,
+        "max": 82500
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/berufung_2inst",
+      "row": {
+        "streitwert": 4000000,
+        "min": 45000,
+        "mittel": 150000,
+        "max": 103750
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/berufung_2inst",
+      "row": {
+        "streitwert": 5000000,
+        "min": 50000,
+        "mittel": 187500,
+        "max": 125000
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/berufung_2inst",
+      "row": {
+        "streitwert": 6000000,
+        "min": 60000,
+        "mittel": 225000,
+        "max": 150000
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/berufung_2inst",
+      "row": {
+        "streitwert": 7000000,
+        "min": 70000,
+        "mittel": 262500,
+        "max": 175000
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/berufung_2inst",
+      "row": {
+        "streitwert": 8000000,
+        "min": 80000,
+        "mittel": 300000,
+        "max": 200000
+      }
+    },
+    {
+      "name": "LU/gerichtskosten/berufung_2inst",
+      "row": {
+        "streitwert": 9000000,
+        "min": 90000,
+        "mittel": 337500,
+        "max": 225000
+      }
+    },
+    {
+      "name": "LU/anwaltshonorare/berufung_2inst",
+      "row": {
+        "streitwert": 3000000,
+        "min": 20000,
+        "mittel": 112500,
+        "max": 99000
+      }
+    },
+    {
+      "name": "LU/anwaltshonorare/berufung_2inst",
+      "row": {
+        "streitwert": 4000000,
+        "min": 22500,
+        "mittel": 150000,
+        "max": 124500
+      }
+    },
+    {
+      "name": "LU/anwaltshonorare/berufung_2inst",
+      "row": {
+        "streitwert": 5000000,
+        "min": 25000,
+        "mittel": 187500,
+        "max": 150000
+      }
+    },
+    {
+      "name": "LU/anwaltshonorare/berufung_2inst",
+      "row": {
+        "streitwert": 6000000,
+        "min": 30000,
+        "mittel": 225000,
+        "max": 180000
+      }
+    },
+    {
+      "name": "LU/anwaltshonorare/berufung_2inst",
+      "row": {
+        "streitwert": 7000000,
+        "min": 35000,
+        "mittel": 262500,
+        "max": 210000
+      }
+    },
+    {
+      "name": "LU/anwaltshonorare/berufung_2inst",
+      "row": {
+        "streitwert": 8000000,
+        "min": 40000,
+        "mittel": 300000,
+        "max": 240000
+      }
+    },
+    {
+      "name": "LU/anwaltshonorare/berufung_2inst",
+      "row": {
+        "streitwert": 9000000,
+        "min": 45000,
+        "mittel": 337500,
+        "max": 270000
+      }
+    }
+  ],
+  "probes": {
+    "employment20k": 3150,
+    "employment20kFederal": 1056,
+    "summaryConciliation": 615,
+    "negativeExpenseTotal": -1000,
+    "activeZeroDisputeCourt": 0,
+    "neutralEqualsPessimistic": true,
+    "zh13m": 135750,
+    "zh20m": 135750,
+    "federalLawyer20m": {
+      "min": 25000,
+      "mittel": 62500,
+      "max": 100000,
+      "berechnet": 62500,
+      "nachweis": {
+        "methode": "begrenzter_tabellenwert",
+        "untereStufe": 10000000,
+        "obereStufe": 10000000,
+        "untererEintrag": {
+          "min": 25000,
+          "mittel": 62500,
+          "max": 100000
+        },
+        "obererEintrag": {
+          "min": 25000,
+          "mittel": 62500,
+          "max": 100000
+        },
+        "interpolationsfaktor": 0,
+        "streitwert": 20000000,
+        "ausschoepfung": 0.5,
+        "formel": "min + ausschoepfung * (max - min)"
+      }
+    },
+    "federalCourt30k": {
+      "min": 1166.66,
+      "mittel": 1389.33,
+      "max": 1612,
+      "berechnet": 1389.33,
+      "nachweis": {
+        "methode": "exakter_tabellenwert",
+        "untereStufe": 30000,
+        "obereStufe": 30000,
+        "untererEintrag": {
+          "min": 1166.66,
+          "mittel": 1389.33,
+          "max": 1612
+        },
+        "obererEintrag": {
+          "min": 1166.66,
+          "mittel": 1389.33,
+          "max": 1612
+        },
+        "interpolationsfaktor": 0,
+        "streitwert": 30000,
+        "ausschoepfung": 0.5,
+        "formel": "min + ausschoepfung * (max - min)"
+      }
+    },
+    "federalLawyer100500": {
+      "min": 3448.8844,
+      "mittel": 4948.8644,
+      "max": 6448.8444,
+      "berechnet": 3448.8844,
+      "nachweis": {
+        "methode": "lineare_interpolation",
+        "untereStufe": 100000,
+        "obereStufe": 150000,
+        "untererEintrag": {
+          "min": 3444.44,
+          "mittel": 4944.42,
+          "max": 6444.4
+        },
+        "obererEintrag": {
+          "min": 3888.88,
+          "mittel": 5388.86,
+          "max": 6888.84
+        },
+        "interpolationsfaktor": 0.01,
+        "streitwert": 100500,
+        "ausschoepfung": 0,
+        "formel": "min + ausschoepfung * (max - min)"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "canton": "GE",
+      "disputeValue": 100000,
+      "law": "RTFMC art. 17",
+      "ordinaryBaseMin": 2000,
+      "ordinaryBaseMax": 8000,
+      "actual": 10500,
+      "outsideBaseRange": true
+    },
+    {
+      "canton": "BS",
+      "disputeValue": 100000,
+      "law": "GGR § 5",
+      "ordinaryBaseMin": 3000,
+      "ordinaryBaseMax": 6000,
+      "actual": 6750,
+      "outsideBaseRange": true
+    },
+    {
+      "canton": "SG",
+      "disputeValue": 30000,
+      "law": "GKV art. 10, Kreisgericht Kollegialgericht",
+      "ordinaryBaseMin": 500,
+      "ordinaryBaseMax": 6000,
+      "actual": 12000,
+      "outsideBaseRange": true
+    },
+    {
+      "canton": "TG",
+      "disputeValue": 100000,
+      "law": "GebV § 11",
+      "ordinaryBaseMin": 1000,
+      "ordinaryBaseMax": 4000,
+      "actual": 4374.9999995,
+      "outsideBaseRange": true
+    },
+    {
+      "canton": "ZG",
+      "disputeValue": 100000,
+      "law": "KoV OG § 11",
+      "ordinaryBaseMin": 4000,
+      "ordinaryBaseMax": 6000,
+      "actual": 10937.5,
+      "outsideBaseRange": true
+    },
+    {
+      "canton": "NW",
+      "disputeValue": 100000,
+      "law": "PkoG art. 7",
+      "ordinaryBaseMin": 2500,
+      "ordinaryBaseMax": 6000,
+      "actual": 7000,
+      "outsideBaseRange": true
+    },
+    {
+      "canton": "OW",
+      "disputeValue": 100000,
+      "law": "Gerichtsgebührenverordnung art. 12",
+      "ordinaryBaseMin": 2000,
+      "ordinaryBaseMax": 6000,
+      "actual": 7000,
+      "outsideBaseRange": true
+    },
+    {
+      "canton": "UR",
+      "disputeValue": 100000,
+      "law": "Gerichtsgebührenverordnung art. 5",
+      "ordinaryBaseMin": 2000,
+      "ordinaryBaseMax": 12000,
+      "actual": 13125,
+      "outsideBaseRange": true
+    },
+    {
+      "canton": "BL",
+      "disputeValue": 30000,
+      "law": "GebT § 8",
+      "ordinaryBaseMin": 500,
+      "ordinaryBaseMax": 3000,
+      "actual": 3752.5,
+      "outsideBaseRange": true
+    },
+    {
+      "canton": "NE",
+      "disputeValue": 100000,
+      "law": "LTFrais art. 12: 4000 + 3% × 70000",
+      "ordinaryBaseMin": 6100,
+      "ordinaryBaseMax": 6100,
+      "actual": 8750,
+      "outsideBaseRange": true
+    }
+  ],
+  "matrices": [
+    {
+      "canton": "AG",
+      "quality": "excel",
+      "factor": null,
+      "court100k": {
+        "min": 3885,
+        "mittel": 7770,
+        "max": 11655,
+        "berechnet": 7770,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 3885,
+            "mittel": 7770,
+            "max": 11655
+          },
+          "obererEintrag": {
+            "min": 3885,
+            "mittel": 7770,
+            "max": 11655
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 6465,
+        "mittel": 12930,
+        "max": 19395,
+        "berechnet": 12930,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 6465,
+            "mittel": 12930,
+            "max": 19395
+          },
+          "obererEintrag": {
+            "min": 6465,
+            "mittel": 12930,
+            "max": 19395
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 500,
+      "source": {
+        "title": "Gebührendekret 662.110",
+        "url": "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/662.110",
+        "law_version": "01.07.2024",
+        "provisions": "§§ 6–10",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "AI",
+      "quality": "orientierungsmodell",
+      "factor": 0.9,
+      "court100k": {
+        "min": 5250,
+        "mittel": 7875,
+        "max": 10500,
+        "berechnet": 7875,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 5250,
+            "mittel": 7875,
+            "max": 10500
+          },
+          "obererEintrag": {
+            "min": 5250,
+            "mittel": 7875,
+            "max": 10500
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 6540,
+        "mittel": 9810,
+        "max": 19620,
+        "berechnet": 13080,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 6540,
+            "mittel": 9810,
+            "max": 19620
+          },
+          "obererEintrag": {
+            "min": 6540,
+            "mittel": 9810,
+            "max": 19620
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 553.5,
+      "source": {
+        "title": "Verordnung über die Gebühren der Gerichte 173.810",
+        "url": "https://ai.clex.ch/app/de/texts_of_law/173.810",
+        "law_version": "01.01.2024",
+        "provisions": "Art. 7, 9–15",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "AR",
+      "quality": "orientierungsmodell",
+      "factor": 0.85,
+      "court100k": {
+        "min": 4958.333333,
+        "mittel": 7437.5,
+        "max": 9916.666667,
+        "berechnet": 7437.5,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 4958.333333,
+            "mittel": 7437.5,
+            "max": 9916.666667
+          },
+          "obererEintrag": {
+            "min": 4958.333333,
+            "mittel": 7437.5,
+            "max": 9916.666667
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 6176.666667,
+        "mittel": 9265,
+        "max": 18530,
+        "berechnet": 12353.333333499999,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 6176.666667,
+            "mittel": 9265,
+            "max": 18530
+          },
+          "obererEintrag": {
+            "min": 6176.666667,
+            "mittel": 9265,
+            "max": 18530
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 522.75,
+      "source": {
+        "title": "Verordnung über die Rechtskosten und Entschädigungen in der Zivil- und Strafrechtspflege 233.3",
+        "url": "https://ar.clex.ch/app/de/texts_of_law/233.3",
+        "law_version": "01.12.2017",
+        "provisions": "Art. 13–20",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "BE",
+      "quality": "excel",
+      "factor": null,
+      "court100k": {
+        "min": 4000,
+        "mittel": 11550,
+        "max": 19100,
+        "berechnet": 11550,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 4000,
+            "mittel": 11550,
+            "max": 19100
+          },
+          "obererEintrag": {
+            "min": 4000,
+            "mittel": 11550,
+            "max": 19100
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 7900,
+        "mittel": 15800,
+        "max": 23700,
+        "berechnet": 15800,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 7900,
+            "mittel": 15800,
+            "max": 23700
+          },
+          "obererEintrag": {
+            "min": 7900,
+            "mittel": 15800,
+            "max": 23700
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 800,
+      "source": {
+        "title": "Dekret betreffend die Verfahrenskosten und die Verwaltungsgebühren der Gerichtsbehörden und der Staatsanwaltschaft 161.12",
+        "url": "https://www.belex.sites.be.ch/app/de/texts_of_law/161.12",
+        "law_version": "01.05.2026",
+        "provisions": "Art. 35–41",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "BL",
+      "quality": "orientierungsmodell",
+      "factor": 0.95,
+      "court100k": {
+        "min": 5541.666666,
+        "mittel": 8312.5,
+        "max": 11083.333334,
+        "berechnet": 8312.5,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 5541.666666,
+            "mittel": 8312.5,
+            "max": 11083.333334
+          },
+          "obererEintrag": {
+            "min": 5541.666666,
+            "mittel": 8312.5,
+            "max": 11083.333334
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 6903.333334,
+        "mittel": 10355,
+        "max": 20710,
+        "berechnet": 13806.666667000001,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 6903.333334,
+            "mittel": 10355,
+            "max": 20710
+          },
+          "obererEintrag": {
+            "min": 6903.333334,
+            "mittel": 10355,
+            "max": 20710
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 584.25,
+      "source": {
+        "title": "Verordnung über die Gebühren der Gerichte 170.31",
+        "url": "https://bl.clex.ch/app/de/texts_of_law/170.31",
+        "law_version": "01.01.2021",
+        "provisions": "§§ 7–10",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "BS",
+      "quality": "excel",
+      "factor": null,
+      "court100k": {
+        "min": 2700,
+        "mittel": 5400,
+        "max": 10800,
+        "berechnet": 6750,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 2700,
+            "mittel": 5400,
+            "max": 10800
+          },
+          "obererEintrag": {
+            "min": 2700,
+            "mittel": 5400,
+            "max": 10800
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 4550,
+        "mittel": 9100,
+        "max": 31850,
+        "berechnet": 18200,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 4550,
+            "mittel": 9100,
+            "max": 31850
+          },
+          "obererEintrag": {
+            "min": 4550,
+            "mittel": 9100,
+            "max": 31850
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 1620,
+      "source": {
+        "title": "Reglement über die Gerichtsgebühren 154.810",
+        "url": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/154.810",
+        "law_version": "03.06.2021",
+        "provisions": "§§ 3–8",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "FR",
+      "quality": "orientierungsmodell",
+      "factor": 1.2,
+      "court100k": {
+        "min": 7000,
+        "mittel": 10500,
+        "max": 14000,
+        "berechnet": 10500,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 7000,
+            "mittel": 10500,
+            "max": 14000
+          },
+          "obererEintrag": {
+            "min": 7000,
+            "mittel": 10500,
+            "max": 14000
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 8720,
+        "mittel": 13080,
+        "max": 26160,
+        "berechnet": 17440,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 8720,
+            "mittel": 13080,
+            "max": 26160
+          },
+          "obererEintrag": {
+            "min": 8720,
+            "mittel": 13080,
+            "max": 26160
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 738,
+      "source": {
+        "title": "Règlement sur la justice 130.11",
+        "url": "https://bdlf.fr.ch/app/fr/texts_of_law/130.11",
+        "law_version": "01.12.2025",
+        "provisions": "Art. 16–23",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "GE",
+      "quality": "excel",
+      "factor": null,
+      "court100k": {
+        "min": 5000,
+        "mittel": 8000,
+        "max": 16000,
+        "berechnet": 10500,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 5000,
+            "mittel": 8000,
+            "max": 16000
+          },
+          "obererEintrag": {
+            "min": 5000,
+            "mittel": 8000,
+            "max": 16000
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 9810,
+        "mittel": 10900,
+        "max": 11990,
+        "berechnet": 10900,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 9810,
+            "mittel": 10900,
+            "max": 11990
+          },
+          "obererEintrag": {
+            "min": 9810,
+            "mittel": 10900,
+            "max": 11990
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 200,
+      "source": {
+        "title": "RTFMC E 1 05.10",
+        "url": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
+        "law_version": "01.07.2025",
+        "provisions": "Art. 15–17, 26",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "GL",
+      "quality": "orientierungsmodell",
+      "factor": 0.85,
+      "court100k": {
+        "min": 4958.333333,
+        "mittel": 7437.5,
+        "max": 9916.666667,
+        "berechnet": 7437.5,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 4958.333333,
+            "mittel": 7437.5,
+            "max": 9916.666667
+          },
+          "obererEintrag": {
+            "min": 4958.333333,
+            "mittel": 7437.5,
+            "max": 9916.666667
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 6176.666667,
+        "mittel": 9265,
+        "max": 18530,
+        "berechnet": 12353.333333499999,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 6176.666667,
+            "mittel": 9265,
+            "max": 18530
+          },
+          "obererEintrag": {
+            "min": 6176.666667,
+            "mittel": 9265,
+            "max": 18530
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 522.75,
+      "source": {
+        "title": "Verordnung zu den Kosten im Zivil- und Strafprozess III A/5",
+        "url": "https://gesetze.gl.ch/app/de/texts_of_law/III-A.5",
+        "law_version": "01.01.2026",
+        "provisions": "Art. 3",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "GR",
+      "quality": "orientierungsmodell",
+      "factor": 2.5,
+      "court100k": {
+        "min": 14583.333332,
+        "mittel": 21875,
+        "max": 29166.666667,
+        "berechnet": 21874.9999995,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 14583.333332,
+            "mittel": 21875,
+            "max": 29166.666667
+          },
+          "obererEintrag": {
+            "min": 14583.333332,
+            "mittel": 21875,
+            "max": 29166.666667
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 18166.666668,
+        "mittel": 27250,
+        "max": 54500,
+        "berechnet": 36333.333333999995,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 18166.666668,
+            "mittel": 27250,
+            "max": 54500
+          },
+          "obererEintrag": {
+            "min": 18166.666668,
+            "mittel": 27250,
+            "max": 54500
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 1537.5,
+      "source": {
+        "title": "Verordnung über die Gerichtsgebühren in Zivilverfahren 320.210",
+        "url": "https://www.gr-lex.gr.ch/app/de/texts_of_law/320.210",
+        "law_version": "01.01.2025",
+        "provisions": "Art. 2–10",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "JU",
+      "quality": "orientierungsmodell",
+      "factor": 1.2,
+      "court100k": {
+        "min": 7000,
+        "mittel": 10500,
+        "max": 14000,
+        "berechnet": 10500,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 7000,
+            "mittel": 10500,
+            "max": 14000
+          },
+          "obererEintrag": {
+            "min": 7000,
+            "mittel": 10500,
+            "max": 14000
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 8720,
+        "mittel": 13080,
+        "max": 26160,
+        "berechnet": 17440,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 8720,
+            "mittel": 13080,
+            "max": 26160
+          },
+          "obererEintrag": {
+            "min": 8720,
+            "mittel": 13080,
+            "max": 26160
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 738,
+      "source": {
+        "title": "Décret sur les émoluments judiciaires 176.511",
+        "url": "https://rsju.jura.ch/fr/viewdocument.html?idn=20021&id=34172",
+        "law_version": null,
+        "provisions": "Art. 19–21",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "LU",
+      "quality": "excel",
+      "factor": null,
+      "court100k": {
+        "min": 5000,
+        "mittel": 6500,
+        "max": 8000,
+        "berechnet": 6500,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 5000,
+            "mittel": 6500,
+            "max": 8000
+          },
+          "obererEintrag": {
+            "min": 5000,
+            "mittel": 6500,
+            "max": 8000
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 3750,
+        "mittel": 7875,
+        "max": 12000,
+        "berechnet": 7875,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 3750,
+            "mittel": 7875,
+            "max": 12000
+          },
+          "obererEintrag": {
+            "min": 3750,
+            "mittel": 7875,
+            "max": 12000
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 500,
+      "source": {
+        "title": "Verordnung über die Kosten in Zivil-, Straf- und verwaltungsgerichtlichen Verfahren 265",
+        "url": "https://srl.lu.ch/app/de/texts_of_law/265",
+        "law_version": "01.01.2026",
+        "provisions": "§§ 4–10",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "NE",
+      "quality": "orientierungsmodell",
+      "factor": 1,
+      "court100k": {
+        "min": 5833.333333,
+        "mittel": 8750,
+        "max": 11666.666667,
+        "berechnet": 8750,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 5833.333333,
+            "mittel": 8750,
+            "max": 11666.666667
+          },
+          "obererEintrag": {
+            "min": 5833.333333,
+            "mittel": 8750,
+            "max": 11666.666667
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 7266.666667,
+        "mittel": 10900,
+        "max": 21800,
+        "berechnet": 14533.333333499999,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 7266.666667,
+            "mittel": 10900,
+            "max": 21800
+          },
+          "obererEintrag": {
+            "min": 7266.666667,
+            "mittel": 10900,
+            "max": 21800
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 615,
+      "source": {
+        "title": "Loi fixant le tarif des frais RSN 164.1",
+        "url": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf",
+        "law_version": "01.04.2023",
+        "provisions": "Art. 11–13",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "NW",
+      "quality": "orientierungsmodell",
+      "factor": 0.8,
+      "court100k": {
+        "min": 4666.666666,
+        "mittel": 7000,
+        "max": 9333.333334,
+        "berechnet": 7000,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 4666.666666,
+            "mittel": 7000,
+            "max": 9333.333334
+          },
+          "obererEintrag": {
+            "min": 4666.666666,
+            "mittel": 7000,
+            "max": 9333.333334
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 5813.333334,
+        "mittel": 8720,
+        "max": 17440,
+        "berechnet": 11626.666667000001,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 5813.333334,
+            "mittel": 8720,
+            "max": 17440
+          },
+          "obererEintrag": {
+            "min": 5813.333334,
+            "mittel": 8720,
+            "max": 17440
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 492,
+      "source": {
+        "title": "Gesetz über die Kosten im Verfahren vor den Gerichten und den Justizbehörden 261.2",
+        "url": "https://gesetze.nw.ch/app/de/texts_of_law/261.2",
+        "law_version": "01.01.2016",
+        "provisions": "Art. 7–9",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "OW",
+      "quality": "orientierungsmodell",
+      "factor": 0.8,
+      "court100k": {
+        "min": 4666.666666,
+        "mittel": 7000,
+        "max": 9333.333334,
+        "berechnet": 7000,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 4666.666666,
+            "mittel": 7000,
+            "max": 9333.333334
+          },
+          "obererEintrag": {
+            "min": 4666.666666,
+            "mittel": 7000,
+            "max": 9333.333334
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 5813.333334,
+        "mittel": 8720,
+        "max": 17440,
+        "berechnet": 11626.666667000001,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 5813.333334,
+            "mittel": 8720,
+            "max": 17440
+          },
+          "obererEintrag": {
+            "min": 5813.333334,
+            "mittel": 8720,
+            "max": 17440
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 492,
+      "source": {
+        "title": "Gebührenordnung für die Rechtspflege 134.15",
+        "url": "https://gdb.ow.ch/app/de/texts_of_law/134.15",
+        "law_version": "01.03.2015",
+        "provisions": "Art. 9, 12–14",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "SG",
+      "quality": "excel",
+      "factor": null,
+      "court100k": {
+        "min": 9600,
+        "mittel": 12000,
+        "max": 48000,
+        "berechnet": 28800,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 9600,
+            "mittel": 12000,
+            "max": 48000
+          },
+          "obererEintrag": {
+            "min": 9600,
+            "mittel": 12000,
+            "max": 48000
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 9300,
+        "mittel": 12400,
+        "max": 15500,
+        "berechnet": 12400,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 9300,
+            "mittel": 12400,
+            "max": 15500
+          },
+          "obererEintrag": {
+            "min": 9300,
+            "mittel": 12400,
+            "max": 15500
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 500,
+      "source": {
+        "title": "Gerichtskostenverordnung 941.12",
+        "url": "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/941.12",
+        "law_version": "01.07.2026",
+        "provisions": "Art. 10–15",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "SH",
+      "quality": "orientierungsmodell",
+      "factor": 0.9,
+      "court100k": {
+        "min": 5250,
+        "mittel": 7875,
+        "max": 10500,
+        "berechnet": 7875,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 5250,
+            "mittel": 7875,
+            "max": 10500
+          },
+          "obererEintrag": {
+            "min": 5250,
+            "mittel": 7875,
+            "max": 10500
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 6540,
+        "mittel": 9810,
+        "max": 19620,
+        "berechnet": 13080,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 6540,
+            "mittel": 9810,
+            "max": 19620
+          },
+          "obererEintrag": {
+            "min": 6540,
+            "mittel": 9810,
+            "max": 19620
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 553.5,
+      "source": {
+        "title": "Justizgesetz 173.200",
+        "url": "https://rechtsbuch.sh.ch/app/de/texts_of_law/173.200",
+        "law_version": "01.05.2026",
+        "provisions": "Art. 81–86",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "SO",
+      "quality": "orientierungsmodell",
+      "factor": 0.9,
+      "court100k": {
+        "min": 5250,
+        "mittel": 7875,
+        "max": 10500,
+        "berechnet": 7875,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 5250,
+            "mittel": 7875,
+            "max": 10500
+          },
+          "obererEintrag": {
+            "min": 5250,
+            "mittel": 7875,
+            "max": 10500
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 6540,
+        "mittel": 9810,
+        "max": 19620,
+        "berechnet": 13080,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 6540,
+            "mittel": 9810,
+            "max": 19620
+          },
+          "obererEintrag": {
+            "min": 6540,
+            "mittel": 9810,
+            "max": 19620
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 553.5,
+      "source": {
+        "title": "Gebührentarif 615.11",
+        "url": "https://bgs.so.ch/app/de/texts_of_law/615.11",
+        "law_version": "01.03.2026",
+        "provisions": "§§ 144–145",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "SZ",
+      "quality": "orientierungsmodell",
+      "factor": 0.9,
+      "court100k": {
+        "min": 5250,
+        "mittel": 7875,
+        "max": 10500,
+        "berechnet": 7875,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 5250,
+            "mittel": 7875,
+            "max": 10500
+          },
+          "obererEintrag": {
+            "min": 5250,
+            "mittel": 7875,
+            "max": 10500
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 6540,
+        "mittel": 9810,
+        "max": 19620,
+        "berechnet": 13080,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 6540,
+            "mittel": 9810,
+            "max": 19620
+          },
+          "obererEintrag": {
+            "min": 6540,
+            "mittel": 9810,
+            "max": 19620
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 553.5,
+      "source": {
+        "title": "Gebührenordnung SRSZ 173.111",
+        "url": "https://www.sz.ch/public/upload/assets/32452/173_111.pdf?fp=12",
+        "law_version": "Sammlung / recueil 01.02.2026",
+        "provisions": "§§ 31–35",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "TG",
+      "quality": "orientierungsmodell",
+      "factor": 0.5,
+      "court100k": {
+        "min": 2916.666666,
+        "mittel": 4375,
+        "max": 5833.333333,
+        "berechnet": 4374.9999995,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 2916.666666,
+            "mittel": 4375,
+            "max": 5833.333333
+          },
+          "obererEintrag": {
+            "min": 2916.666666,
+            "mittel": 4375,
+            "max": 5833.333333
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 3633.333334,
+        "mittel": 5450,
+        "max": 10900,
+        "berechnet": 7266.6666669999995,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 3633.333334,
+            "mittel": 5450,
+            "max": 10900
+          },
+          "obererEintrag": {
+            "min": 3633.333334,
+            "mittel": 5450,
+            "max": 10900
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 307.5,
+      "source": {
+        "title": "Verordnung des Grossen Rates über die Gebühren der Strafverfolgungs- und Gerichtsbehörden 638.1",
+        "url": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/638.1",
+        "law_version": "01.01.2022",
+        "provisions": "§§ 8, 11, 13",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "TI",
+      "quality": "excel_ergaenzt",
+      "factor": null,
+      "court100k": {
+        "min": 5000,
+        "mittel": 6500,
+        "max": 8000,
+        "berechnet": 6500,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 5000,
+            "mittel": 6500,
+            "max": 8000
+          },
+          "obererEintrag": {
+            "min": 5000,
+            "mittel": 6500,
+            "max": 8000
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 8000,
+        "mittel": 11500,
+        "max": 15000,
+        "berechnet": 11500,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 8000,
+            "mittel": 11500,
+            "max": 15000
+          },
+          "obererEintrag": {
+            "min": 8000,
+            "mittel": 11500,
+            "max": 15000
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 3000,
+      "source": {
+        "title": "Legge sulla tariffa giudiziaria",
+        "url": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge/num/137",
+        "law_version": null,
+        "provisions": "Art. 7–9",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "UR",
+      "quality": "orientierungsmodell",
+      "factor": 1.5,
+      "court100k": {
+        "min": 8749.999999,
+        "mittel": 13125,
+        "max": 17500.000001,
+        "berechnet": 13125,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 8749.999999,
+            "mittel": 13125,
+            "max": 17500.000001
+          },
+          "obererEintrag": {
+            "min": 8749.999999,
+            "mittel": 13125,
+            "max": 17500.000001
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 10900.000001,
+        "mittel": 16350,
+        "max": 32700,
+        "berechnet": 21800.0000005,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 10900.000001,
+            "mittel": 16350,
+            "max": 32700
+          },
+          "obererEintrag": {
+            "min": 10900.000001,
+            "mittel": 16350,
+            "max": 32700
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 922.5,
+      "source": {
+        "title": "Reglement über die Gebühren und Entschädigungen vor Gerichtsbehörden 2.3232",
+        "url": "https://rechtsbuch.ur.ch/app/de/texts_of_law/2.3232",
+        "law_version": "01.10.2023",
+        "provisions": "Art. 4–7",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "VD",
+      "quality": "excel_ergaenzt",
+      "factor": null,
+      "court100k": {
+        "min": 7000,
+        "mittel": 7000,
+        "max": 7000,
+        "berechnet": 7000,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 7000,
+            "mittel": 7000,
+            "max": 7000
+          },
+          "obererEintrag": {
+            "min": 7000,
+            "mittel": 7000,
+            "max": 7000
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 6000,
+        "mittel": 10500,
+        "max": 15000,
+        "berechnet": 10500,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 6000,
+            "mittel": 10500,
+            "max": 15000
+          },
+          "obererEintrag": {
+            "min": 6000,
+            "mittel": 10500,
+            "max": 15000
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 900,
+      "source": {
+        "title": "Tarif des frais judiciaires civils",
+        "url": "https://prestations.vd.ch/pub/blv-publication/actes/consolide/270.11.5",
+        "law_version": "01.01.2025",
+        "provisions": "Art. 18, 23",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "VS",
+      "quality": "excel_ergaenzt",
+      "factor": null,
+      "court100k": {
+        "min": 4500,
+        "mittel": 6250,
+        "max": 8000,
+        "berechnet": 6250,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 4500,
+            "mittel": 6250,
+            "max": 8000
+          },
+          "obererEintrag": {
+            "min": 4500,
+            "mittel": 6250,
+            "max": 8000
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 11100,
+        "mittel": 12200,
+        "max": 13300,
+        "berechnet": 12200,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 11100,
+            "mittel": 12200,
+            "max": 13300
+          },
+          "obererEintrag": {
+            "min": 11100,
+            "mittel": 12200,
+            "max": 13300
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 200,
+      "source": {
+        "title": "Gesetz betreffend den Tarif der Kosten und Entschädigungen vor Gerichts- oder Verwaltungsbehörden 173.8",
+        "url": "https://lex.vs.ch/app/de/texts_of_law/173.8",
+        "law_version": "01.01.2025",
+        "provisions": "Art. 16, 18–19",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "ZG",
+      "quality": "orientierungsmodell",
+      "factor": 1.25,
+      "court100k": {
+        "min": 7291.666666,
+        "mittel": 10937.5,
+        "max": 14583.333334,
+        "berechnet": 10937.5,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 7291.666666,
+            "mittel": 10937.5,
+            "max": 14583.333334
+          },
+          "obererEintrag": {
+            "min": 7291.666666,
+            "mittel": 10937.5,
+            "max": 14583.333334
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 9083.333334,
+        "mittel": 13625,
+        "max": 27250,
+        "berechnet": 18166.666666999998,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 9083.333334,
+            "mittel": 13625,
+            "max": 27250
+          },
+          "obererEintrag": {
+            "min": 9083.333334,
+            "mittel": 13625,
+            "max": 27250
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 768.75,
+      "source": {
+        "title": "Verordnung über die Kosten in der Zivil- und Strafrechtspflege 161.7",
+        "url": "https://bgs.zg.ch/app/de/texts_of_law/161.7",
+        "law_version": "01.07.2026",
+        "provisions": "§§ 10–12",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    },
+    {
+      "canton": "ZH",
+      "quality": "excel",
+      "factor": null,
+      "court100k": {
+        "min": 5833.333333,
+        "mittel": 8750,
+        "max": 11666.666667,
+        "berechnet": 8750,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 5833.333333,
+            "mittel": 8750,
+            "max": 11666.666667
+          },
+          "obererEintrag": {
+            "min": 5833.333333,
+            "mittel": 8750,
+            "max": 11666.666667
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "attorney100k": {
+        "min": 7266.666667,
+        "mittel": 10900,
+        "max": 21800,
+        "berechnet": 14533.333333499999,
+        "nachweis": {
+          "methode": "exakter_tabellenwert",
+          "untereStufe": 100000,
+          "obereStufe": 100000,
+          "untererEintrag": {
+            "min": 7266.666667,
+            "mittel": 10900,
+            "max": 21800
+          },
+          "obererEintrag": {
+            "min": 7266.666667,
+            "mittel": 10900,
+            "max": 21800
+          },
+          "interpolationsfaktor": 0,
+          "streitwert": 100000,
+          "ausschoepfung": 0.5,
+          "formel": "min + ausschoepfung * (max - min)"
+        }
+      },
+      "conciliation100k": 615,
+      "source": {
+        "title": "Gebührenverordnung Obergericht LS 211.11",
+        "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-211_11-2010_09_08-2011_01_01-087.html",
+        "law_version": "PDF 01.01.2011; aktuelle Fassung nicht abschliessend bestätigt / version actuelle non confirmée",
+        "provisions": "§§ 3–4, 8, 12",
+        "source_checked_at": "22.09.2026",
+        "review_scope": "court_fee_sample_only"
+      }
+    }
+  ]
+}

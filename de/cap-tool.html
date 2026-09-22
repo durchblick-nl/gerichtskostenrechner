@@ -674,7 +674,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="../css/cap-tool.css?v=20260922-1">
+    <link rel="stylesheet" href="../css/cap-tool.css?v=20260922-2">
 </head>
 <body>
     <div class="cap-container">
@@ -729,11 +729,11 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="rechtsgebiet"><span data-tooltip="Art. 114 ZPO: Bei bestimmten Rechtsgebieten fallen im Schlichtungsverfahren keine Gerichtskosten an">Rechtsgebiet</span></label>
+                    <label for="rechtsgebiet"><span data-tooltip="Art. 113 ZPO: Bei bestimmten Rechtsgebieten fallen im Schlichtungsverfahren keine Gerichtskosten an">Rechtsgebiet</span></label>
                     <select id="rechtsgebiet">
                         <option value="standard">Standard (kostenpflichtig)</option>
                         <option value="arbeitsrecht">Arbeitsrecht (kostenfrei bis CHF 30'000)</option>
-                        <option value="mietrecht">Mietrecht Wohn-/Geschäftsräume (kostenfrei)</option>
+                        <option value="mietrecht">Mietrecht Wohn-/Geschäftsräume (Schlichtung kostenfrei)</option>
                         <option value="gleichstellung">Gleichstellungsgesetz (kostenfrei)</option>
                         <option value="behinderten">Behindertengleichstellungsgesetz (kostenfrei)</option>
                         <option value="mitwirkung">Mitwirkungsgesetz (kostenfrei)</option>
@@ -746,7 +746,7 @@
             <div class="data-basis" id="canton-data-basis" aria-live="polite"></div>
 
             <div class="info-box info-box-art114" id="art114-info" style="display: none;">
-                <strong>Art. 114 ZPO - Kostenfreies Schlichtungsverfahren:</strong> Bei diesem Rechtsgebiet fallen im Schlichtungsverfahren keine Gerichtskosten an. Die Schlichtungskosten werden auf CHF 0 gesetzt.
+                <strong>Art. 113 ZPO - Kostenfreies Schlichtungsverfahren:</strong> Bei diesem Rechtsgebiet fallen im Schlichtungsverfahren keine Gerichtskosten an. Die Schlichtungskosten werden auf CHF 0 gesetzt.
             </div>
 
             <div class="info-box info-box-art114-arbeitsrecht" id="art114-arbeitsrecht-warning" style="display: none;">
@@ -770,13 +770,13 @@
                     <input type="number" id="streitwert2" value="50000" min="0" step="1000" tabindex="5">
                 </div>
                 <div class="form-group">
-                    <label for="streitwert3"><span data-tooltip="Bundesgericht: Streitwert mind. CHF 15'000 für Beschwerde in Zivilsachen">Streitwert 3. Instanz (CHF)</span></label>
+                    <label for="streitwert3"><span data-tooltip="Bundesgericht: Zulässigkeit und Streitwertgrenzen nach BGG gesondert prüfen">Streitwert 3. Instanz (CHF)</span></label>
                     <input type="number" id="streitwert3" value="50000" min="0" step="1000">
                 </div>
             </div>
 
             <div class="warning-box" id="streitwert-warning">
-                <strong>Hinweis Art. 199 ZPO:</strong> Bei Streitwert über CHF 100'000 können die Parteien auf das Schlichtungsverfahren verzichten (Opt-out). Dies kann Zeit und Kosten sparen.
+                <strong>Hinweis Art. 199 ZPO:</strong> Bei Streitwert von mindestens CHF 100'000 können die Parteien gemeinsam auf das Schlichtungsverfahren verzichten (Opt-out). Dies kann Zeit und Kosten sparen.
             </div>
 
             <div class="warning-box" id="streitwert-instanz-warning">
@@ -892,7 +892,7 @@
                         <input type="checkbox" id="schlichtung-aktiv" checked>
                         <span>Schlichtungsverfahren einbeziehen</span>
                     </label>
-                    <span class="help-text" style="margin-left: 30px;">Obligatorisch vor Zivilklage (ausser bei Streitwert > CHF 100'000 mit Opt-out)</span>
+                    <span class="help-text" style="margin-left: 30px;">Grundsätzlich vor Zivilklage; Ausnahmen und Verzicht nach Art. 198/199 ZPO beachten.</span>
                 </div>
             </div>
         </section>
@@ -1180,9 +1180,9 @@
             <p class="source-intro" id="source-hint">Die Berechnung verbindet die ursprünglichen CAP-Excel-Tarifkurven mit aktuellen gesetzlichen Parametern und klar gekennzeichneten kantonalen Orientierungsmodellen. Sämtliche Links führen zu offiziellen Rechtsquellen.</p>
             <div class="method-overview">
                 <div><strong>Was wird berechnet?</strong><span>Gerichtskosten, eigene Anwaltskosten, Spesen, MWST und eine mögliche Parteikostenentschädigung über die gewählten Instanzen.</span></div>
-                <div><strong>Wie entsteht der Betrag?</strong><span>Streitwert und Verfahrensart bestimmen den Tarifrahmen. Aufwand, Bedeutung und Schwierigkeit steuern die Ausschöpfung innerhalb dieses Rahmens.</span></div>
+                <div><strong>Wie entsteht der Betrag?</strong><span>Streitwert und Verfahrensart wählen eine historische Modellkurve. Zwischen Stützpunkten wird linear interpoliert. Die drei Kriterien wählen den Betrag innerhalb der Modellspanne; diese ist kein bestätigter gesetzlicher Tarifrahmen.</span></div>
                 <div><strong>Welche Datenbasis gilt?</strong><span>Excel-basierte Tarife, ergänzte Excel-Tarife und Orientierungsmodelle werden beim ausgewählten Kanton ausdrücklich unterschieden.</span></div>
-                <div><strong>Wie aktuell ist die Berechnung?</strong><span>Quellen und Parameter wurden am 14.08.2026 geprüft. Anwaltsleistungen werden mit 8,1% MWST modelliert.</span></div>
+                <div><strong>Wie aktuell ist die Berechnung?</strong><span>Grundlage ist die CAP-Datei von 2016, technisch aufbereitet am 14.08.2026. Die Prüfung vom 22.09.2026 zeigt fachliche Lücken; die Tarifbeträge sind nicht vollständig validiert. MWST: 8,1%.</span></div>
             </div>
             <h3 class="source-subtitle">Bundesrecht</h3>
             <ul class="federal-sources" id="federal-sources"></ul>
@@ -1213,11 +1213,12 @@
     <!-- jsPDF für PDF-Export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
     <script src="../scripts/utils.js"></script>
-    <script src="../scripts/cap-data.js?v=20260814-4"></script>
-    <script src="../scripts/cap-ui.js?v=20260814-4"></script>
-    <script src="../scripts/cap-calculator.js?v=20260814-4"></script>
+    <script src="../scripts/cap-data.js?v=20260922-2"></script>
+    <script src="../scripts/cap-provenance.js?v=20260922-2"></script>
+    <script src="../scripts/cap-ui.js?v=20260922-2"></script>
+    <script src="../scripts/cap-calculator.js?v=20260922-2"></script>
     <script src="../scripts/cap-fonts.js?v=20260814-4"></script>
-    <script src="../scripts/cap-pdf.js?v=20260814-5"></script>
+    <script src="../scripts/cap-pdf.js?v=20260922-2"></script>
     <script>
         // Initialisierung
         document.addEventListener('DOMContentLoaded', function() {
@@ -1297,7 +1298,7 @@
             const rechtsgebiet = document.getElementById('rechtsgebiet').value;
             const streitwert1 = parseFloat(document.getElementById('streitwert1').value) || 0;
 
-            // Art. 114 ZPO: Kostenfreies Schlichtungsverfahren prüfen
+            // Art. 113 ZPO: Kostenfreies Schlichtungsverfahren prüfen
             const schlichtungKostenfrei = isSchlichtungKostenfrei(rechtsgebiet, streitwert1);
 
             const params = {
@@ -1329,7 +1330,7 @@
             zeigeErgebnisse(result);
         }
 
-        // Art. 114 ZPO: Prüft ob Schlichtung kostenfrei ist
+        // Art. 113 ZPO: Prüft ob Schlichtung kostenfrei ist
         function isSchlichtungKostenfrei(rechtsgebiet, streitwert) {
             if (rechtsgebiet === 'standard') return false;
             if (rechtsgebiet === 'arbeitsrecht') return streitwert <= 30000;
@@ -1337,7 +1338,7 @@
             return true;
         }
 
-        // Art. 114 Info-Boxen aktualisieren
+        // Art. 113 Info-Boxen aktualisieren
         function updateArt114Info() {
             const rechtsgebiet = document.getElementById('rechtsgebiet').value;
             const streitwert = parseFloat(document.getElementById('streitwert1').value) || 0;
@@ -1412,7 +1413,7 @@
 
             // Streitwert-Warnung
             const streitwert = parseFloat(document.getElementById('streitwert1').value) || 0;
-            document.getElementById('streitwert-warning').classList.toggle('visible', streitwert > 100000);
+            document.getElementById('streitwert-warning').classList.toggle('visible', streitwert >= 100000);
 
             // Streitwert-Validierung: 2./3. Instanz sollte nicht > 1. Instanz sein
             const sw1 = parseFloat(document.getElementById('streitwert1').value) || 0;

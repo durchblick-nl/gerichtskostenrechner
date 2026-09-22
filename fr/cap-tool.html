@@ -545,7 +545,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="../css/cap-tool.css?v=20260922-1">
+    <link rel="stylesheet" href="../css/cap-tool.css?v=20260922-2">
 </head>
 <body>
     <div class="cap-container">
@@ -600,7 +600,7 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="rechtsgebiet"><span data-tooltip="Art. 114 CPC: Pour certains domaines juridiques, aucun frais de justice n'est perçu dans la procédure de conciliation">Domaine juridique</span></label>
+                    <label for="rechtsgebiet"><span data-tooltip="Art. 113 CPC: Pour certains domaines juridiques, aucun frais de justice n'est perçu dans la procédure de conciliation">Domaine juridique</span></label>
                     <select id="rechtsgebiet">
                         <option value="standard">Standard (payant)</option>
                         <option value="arbeitsrecht">Droit du travail (gratuit jusqu'à CHF 30'000)</option>
@@ -617,7 +617,7 @@
             <div class="data-basis" id="canton-data-basis" aria-live="polite"></div>
 
             <div class="info-box info-box-art114" id="art114-info" style="display: none;">
-                <strong>Art. 114 CPC - Procédure de conciliation gratuite:</strong> Pour ce domaine juridique, aucun frais de justice n'est perçu dans la procédure de conciliation. Les frais de conciliation sont fixés à CHF 0.
+                <strong>Art. 113 CPC - Procédure de conciliation gratuite:</strong> Pour ce domaine juridique, aucun frais de justice n'est perçu dans la procédure de conciliation. Les frais de conciliation sont fixés à CHF 0.
             </div>
 
             <div class="info-box info-box-art114-arbeitsrecht" id="art114-arbeitsrecht-warning" style="display: none;">
@@ -641,13 +641,13 @@
                     <input type="number" id="streitwert2" value="50000" min="0" step="1000">
                 </div>
                 <div class="form-group">
-                    <label for="streitwert3"><span data-tooltip="TF: valeur litigieuse min. CHF 15'000 pour recours en matière civile">Valeur litigieuse 3ème instance (CHF)</span></label>
+                    <label for="streitwert3"><span data-tooltip="Tribunal fédéral: vérifier séparément les conditions et seuils selon la LTF">Valeur litigieuse 3ème instance (CHF)</span></label>
                     <input type="number" id="streitwert3" value="50000" min="0" step="1000">
                 </div>
             </div>
 
             <div class="warning-box" id="streitwert-warning">
-                <strong>Note Art. 199 CPC:</strong> Pour une valeur litigieuse supérieure à CHF 100'000, les parties peuvent renoncer à la procédure de conciliation (opt-out). Cela peut faire gagner du temps et réduire les coûts.
+                <strong>Note Art. 199 CPC:</strong> Dès CHF 100'000 de valeur litigieuse, les parties peuvent conjointement renoncer à la procédure de conciliation (opt-out). Cela peut faire gagner du temps et réduire les coûts.
             </div>
 
             <div class="warning-box" id="streitwert-instanz-warning">
@@ -763,7 +763,7 @@
                         <input type="checkbox" id="schlichtung-aktiv" checked>
                         <span>Inclure la procédure de conciliation</span>
                     </label>
-                    <span class="help-text" style="margin-left: 30px;">Obligatoire avant action civile (sauf valeur > CHF 100'000 avec opt-out)</span>
+                    <span class="help-text" style="margin-left: 30px;">En principe avant l’action civile; exceptions et renonciation selon les art. 198/199 CPC.</span>
                 </div>
             </div>
         </section>
@@ -792,7 +792,7 @@
                 </div>
 
                 <div class="info-box">
-                    <strong>Honoraires selon tarif:</strong> Les honoraires d'avocat sont calculés selon le tarif cantonal des frais de partie et se situent entre le minimum et le maximum du barème selon l'utilisation.
+                    <strong>Honoraires selon modèle:</strong> Les honoraires sont estimés à partir des courbes historiques CAP. La fourchette du modèle n’est pas une fourchette légale validée; la convention réelle avec l’avocat peut différer.
                 </div>
             </div>
         </section>
@@ -1051,9 +1051,9 @@
             <p class="source-intro" id="source-hint">Le calcul combine les courbes tarifaires du fichier Excel CAP avec les paramètres légaux actuels et des modèles cantonaux indicatifs clairement signalés. Tous les liens renvoient à des sources juridiques officielles.</p>
             <div class="method-overview">
                 <div><strong>Que calcule l’outil?</strong><span>Frais judiciaires, honoraires propres, débours, TVA et éventuels dépens adverses pour les instances sélectionnées.</span></div>
-                <div><strong>Comment le montant est-il établi?</strong><span>La valeur litigieuse et la procédure déterminent la fourchette. La charge, l’importance et la difficulté déterminent son utilisation.</span></div>
+                <div><strong>Comment le montant est-il établi?</strong><span>La valeur litigieuse et la procédure sélectionnent une courbe historique, interpolée entre les paliers. Les critères déterminent le montant dans la fourchette du modèle, qui n’est pas un cadre légal validé.</span></div>
                 <div><strong>Quelle base de données s’applique?</strong><span>Les tarifs Excel, les tarifs Excel complétés et les modèles indicatifs sont distingués pour chaque canton.</span></div>
-                <div><strong>Quel est l’état des données?</strong><span>Les sources et paramètres ont été vérifiés le 14.08.2026. Les prestations d’avocat sont modélisées avec une TVA de 8,1%.</span></div>
+                <div><strong>Quel est l’état des données?</strong><span>Base: fichier CAP de 2016, préparé techniquement le 14.08.2026. Le contrôle du 22.09.2026 révèle des lacunes; les montants ne sont pas entièrement validés. TVA: 8,1%.</span></div>
             </div>
             <h3 class="source-subtitle">Droit fédéral</h3>
             <ul class="federal-sources" id="federal-sources"></ul>
@@ -1084,11 +1084,12 @@
     <!-- jsPDF pour export PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
     <script src="../scripts/utils.js"></script>
-    <script src="../scripts/cap-data.js?v=20260814-4"></script>
-    <script src="../scripts/cap-ui.js?v=20260814-4"></script>
-    <script src="../scripts/cap-calculator.js?v=20260814-4"></script>
+    <script src="../scripts/cap-data.js?v=20260922-2"></script>
+    <script src="../scripts/cap-provenance.js?v=20260922-2"></script>
+    <script src="../scripts/cap-ui.js?v=20260922-2"></script>
+    <script src="../scripts/cap-calculator.js?v=20260922-2"></script>
     <script src="../scripts/cap-fonts.js?v=20260814-4"></script>
-    <script src="../scripts/cap-pdf.js?v=20260814-5"></script>
+    <script src="../scripts/cap-pdf.js?v=20260922-2"></script>
     <script>
         // Initialisation
         document.addEventListener('DOMContentLoaded', function() {
@@ -1168,7 +1169,7 @@
             const rechtsgebiet = document.getElementById('rechtsgebiet').value;
             const streitwert1 = parseFloat(document.getElementById('streitwert1').value) || 0;
 
-            // Art. 114 CPC: Procédure de conciliation gratuite
+            // Art. 113 CPC: Procédure de conciliation gratuite
             const schlichtungKostenfrei = isSchlichtungKostenfrei(rechtsgebiet, streitwert1);
 
             const params = {
@@ -1200,7 +1201,7 @@
             zeigeErgebnisse(result);
         }
 
-        // Art. 114 CPC: Vérifie si la conciliation est gratuite
+        // Art. 113 CPC: Vérifie si la conciliation est gratuite
         function isSchlichtungKostenfrei(rechtsgebiet, streitwert) {
             if (rechtsgebiet === 'standard') return false;
             if (rechtsgebiet === 'arbeitsrecht') return streitwert <= 30000;
@@ -1208,7 +1209,7 @@
             return true;
         }
 
-        // Mise à jour des info boxes Art. 114
+        // Mise à jour des info boxes Art. 113
         function updateArt114Info() {
             const rechtsgebiet = document.getElementById('rechtsgebiet').value;
             const streitwert = parseFloat(document.getElementById('streitwert1').value) || 0;
@@ -1283,7 +1284,7 @@
 
             // Avertissement valeur litigieuse
             const streitwert = parseFloat(document.getElementById('streitwert1').value) || 0;
-            document.getElementById('streitwert-warning').classList.toggle('visible', streitwert > 100000);
+            document.getElementById('streitwert-warning').classList.toggle('visible', streitwert >= 100000);
 
             // Validation valeur litigieuse: 2ème/3ème instance ne devrait pas > 1ère instance
             const sw1 = parseFloat(document.getElementById('streitwert1').value) || 0;

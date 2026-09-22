@@ -185,8 +185,12 @@ const CAP_DATA = {
                 "fr": "Barèmes extraits du fichier Excel CAP 2016; les paramètres actuels sont appliqués séparément."
             },
             "quelle": {
-                "title": "Verfahrenskosten Zivilgerichtsbarkeit",
-                "url": "https://www.zsg.justice.be.ch/de/start/themen/zivilrecht/kosten/verfahrenskosten.html"
+                "title": "Dekret betreffend die Verfahrenskosten und die Verwaltungsgebühren der Gerichtsbehörden und der Staatsanwaltschaft 161.12",
+                "url": "https://www.belex.sites.be.ch/app/de/texts_of_law/161.12",
+                "law_version": "01.05.2026",
+                "provisions": "Art. 35–41",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -2720,7 +2724,11 @@ const CAP_DATA = {
             },
             "quelle": {
                 "title": "Gebührenverordnung Obergericht LS 211.11",
-                "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-211_11-2010_09_08-2011_01_01-087.html"
+                "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-211_11-2010_09_08-2011_01_01-087.html",
+                "law_version": "PDF 01.01.2011; aktuelle Fassung nicht abschliessend bestätigt / version actuelle non confirmée",
+                "provisions": "§§ 3–4, 8, 12",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -5271,8 +5279,12 @@ const CAP_DATA = {
                 "fr": "Barèmes extraits du fichier Excel CAP 2016; les paramètres actuels sont appliqués séparément."
             },
             "quelle": {
-                "title": "Gebührendekret SAR 662.110",
-                "url": "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/662.110"
+                "title": "Gebührendekret 662.110",
+                "url": "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/662.110",
+                "law_version": "01.07.2024",
+                "provisions": "§§ 6–10",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -7801,8 +7813,12 @@ const CAP_DATA = {
                 "fr": "Barèmes extraits du fichier Excel CAP 2016; les paramètres actuels sont appliqués séparément."
             },
             "quelle": {
-                "title": "Gerichtsgebührenreglement SG 154.810",
-                "url": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/154.810"
+                "title": "Reglement über die Gerichtsgebühren 154.810",
+                "url": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/154.810",
+                "law_version": "03.06.2021",
+                "provisions": "§§ 3–8",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -10619,8 +10635,12 @@ const CAP_DATA = {
                 "fr": "Barèmes extraits du fichier Excel CAP 2016; les paramètres actuels sont appliqués séparément."
             },
             "quelle": {
-                "title": "Justiz-Kostenverordnung",
-                "url": "https://gerichte.lu.ch/rechtsgebiete/prozesskosten/zivilprozess/gerichtskosten"
+                "title": "Verordnung über die Kosten in Zivil-, Straf- und verwaltungsgerichtlichen Verfahren 265",
+                "url": "https://srl.lu.ch/app/de/texts_of_law/265",
+                "law_version": "01.01.2026",
+                "provisions": "§§ 4–10",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -13366,7 +13386,11 @@ const CAP_DATA = {
             },
             "quelle": {
                 "title": "RTFMC E 1 05.10",
-                "url": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm"
+                "url": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
+                "law_version": "01.07.2025",
+                "provisions": "Art. 15–17, 26",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -16107,8 +16131,12 @@ const CAP_DATA = {
                 "fr": "Barèmes extraits du fichier Excel CAP 2016; les paramètres actuels sont appliqués séparément."
             },
             "quelle": {
-                "title": "Gerichtskostenverordnung sGS 941.12",
-                "url": "https://www.gesetzessammlung.sg.ch/frontend/versions/1569"
+                "title": "Gerichtskostenverordnung 941.12",
+                "url": "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/941.12",
+                "law_version": "01.07.2026",
+                "provisions": "Art. 10–15",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -18641,8 +18669,12 @@ const CAP_DATA = {
                 "fr": "Barèmes Excel CAP; les honoraires sommaires manquants sont estimés à 50% du tarif ordinaire."
             },
             "quelle": {
-                "title": "Gebührentarif GTar 173.8",
-                "url": "https://lex.vs.ch/app/de/texts_of_law/173.8"
+                "title": "Gesetz betreffend den Tarif der Kosten und Entschädigungen vor Gerichts- oder Verwaltungsbehörden 173.8",
+                "url": "https://lex.vs.ch/app/de/texts_of_law/173.8",
+                "law_version": "01.01.2025",
+                "provisions": "Art. 16, 18–19",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -21380,7 +21412,11 @@ const CAP_DATA = {
             },
             "quelle": {
                 "title": "Legge sulla tariffa giudiziaria",
-                "url": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge/num/137"
+                "url": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge/num/137",
+                "law_version": null,
+                "provisions": "Art. 7–9",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -24154,7 +24190,11 @@ const CAP_DATA = {
             },
             "quelle": {
                 "title": "Tarif des frais judiciaires civils",
-                "url": "https://prestations.vd.ch/pub/blv-publication/actes/consolide/270.11.5"
+                "url": "https://prestations.vd.ch/pub/blv-publication/actes/consolide/270.11.5",
+                "law_version": "01.01.2025",
+                "provisions": "Art. 18, 23",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -26924,8 +26964,12 @@ const CAP_DATA = {
             },
             "faktor": 0.9,
             "quelle": {
-                "title": "Gerichte und Gesetzessammlung Appenzell I.Rh.",
-                "url": "https://www.ai.ch/gerichte"
+                "title": "Verordnung über die Gebühren der Gerichte 173.810",
+                "url": "https://ai.clex.ch/app/de/texts_of_law/173.810",
+                "law_version": "01.01.2024",
+                "provisions": "Art. 7, 9–15",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -29477,8 +29521,12 @@ const CAP_DATA = {
             },
             "faktor": 0.85,
             "quelle": {
-                "title": "Gesetzessammlung Appenzell A.Rh.",
-                "url": "https://ar.clex.ch/"
+                "title": "Verordnung über die Rechtskosten und Entschädigungen in der Zivil- und Strafrechtspflege 233.3",
+                "url": "https://ar.clex.ch/app/de/texts_of_law/233.3",
+                "law_version": "01.12.2017",
+                "provisions": "Art. 13–20",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -32030,8 +32078,12 @@ const CAP_DATA = {
             },
             "faktor": 0.95,
             "quelle": {
-                "title": "Gebührenverordnung SGS 170.31",
-                "url": "https://bl.clex.ch/app/de/texts_of_law/170.31"
+                "title": "Verordnung über die Gebühren der Gerichte 170.31",
+                "url": "https://bl.clex.ch/app/de/texts_of_law/170.31",
+                "law_version": "01.01.2021",
+                "provisions": "§§ 7–10",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -34583,8 +34635,12 @@ const CAP_DATA = {
             },
             "faktor": 1.2,
             "quelle": {
-                "title": "Règlement sur la justice RSF 130.11",
-                "url": "https://bdlf.fr.ch/app/fr/texts_of_law/130.11"
+                "title": "Règlement sur la justice 130.11",
+                "url": "https://bdlf.fr.ch/app/fr/texts_of_law/130.11",
+                "law_version": "01.12.2025",
+                "provisions": "Art. 16–23",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -37136,8 +37192,12 @@ const CAP_DATA = {
             },
             "faktor": 0.85,
             "quelle": {
-                "title": "Gesetzessammlung Glarus",
-                "url": "https://gesetze.gl.ch/"
+                "title": "Verordnung zu den Kosten im Zivil- und Strafprozess III A/5",
+                "url": "https://gesetze.gl.ch/app/de/texts_of_law/III-A.5",
+                "law_version": "01.01.2026",
+                "provisions": "Art. 3",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -39689,8 +39749,12 @@ const CAP_DATA = {
             },
             "faktor": 2.5,
             "quelle": {
-                "title": "Gerichtsgebührenverordnung BR 320.210",
-                "url": "https://www.gr-lex.gr.ch/app/de/texts_of_law/320.210"
+                "title": "Verordnung über die Gerichtsgebühren in Zivilverfahren 320.210",
+                "url": "https://www.gr-lex.gr.ch/app/de/texts_of_law/320.210",
+                "law_version": "01.01.2025",
+                "provisions": "Art. 2–10",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -42243,7 +42307,11 @@ const CAP_DATA = {
             "faktor": 1.2,
             "quelle": {
                 "title": "Décret sur les émoluments judiciaires 176.511",
-                "url": "https://rsju.jura.ch/fr/viewdocument.html?idn=20021&id=34172"
+                "url": "https://rsju.jura.ch/fr/viewdocument.html?idn=20021&id=34172",
+                "law_version": null,
+                "provisions": "Art. 19–21",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -44796,7 +44864,11 @@ const CAP_DATA = {
             "faktor": 1.0,
             "quelle": {
                 "title": "Loi fixant le tarif des frais RSN 164.1",
-                "url": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf"
+                "url": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf",
+                "law_version": "01.04.2023",
+                "provisions": "Art. 11–13",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -47348,8 +47420,12 @@ const CAP_DATA = {
             },
             "faktor": 0.8,
             "quelle": {
-                "title": "Gesetzessammlung Nidwalden",
-                "url": "https://gesetze.nw.ch/"
+                "title": "Gesetz über die Kosten im Verfahren vor den Gerichten und den Justizbehörden 261.2",
+                "url": "https://gesetze.nw.ch/app/de/texts_of_law/261.2",
+                "law_version": "01.01.2016",
+                "provisions": "Art. 7–9",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -49901,8 +49977,12 @@ const CAP_DATA = {
             },
             "faktor": 0.8,
             "quelle": {
-                "title": "Gesetzesdatenbank Obwalden",
-                "url": "https://gdb.ow.ch/"
+                "title": "Gebührenordnung für die Rechtspflege 134.15",
+                "url": "https://gdb.ow.ch/app/de/texts_of_law/134.15",
+                "law_version": "01.03.2015",
+                "provisions": "Art. 9, 12–14",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -52454,8 +52534,12 @@ const CAP_DATA = {
             },
             "faktor": 0.9,
             "quelle": {
-                "title": "Rechtsbuch Schaffhausen",
-                "url": "https://rechtsbuch.sh.ch/"
+                "title": "Justizgesetz 173.200",
+                "url": "https://rechtsbuch.sh.ch/app/de/texts_of_law/173.200",
+                "law_version": "01.05.2026",
+                "provisions": "Art. 81–86",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -55007,8 +55091,12 @@ const CAP_DATA = {
             },
             "faktor": 0.9,
             "quelle": {
-                "title": "Gebührentarif BGS 615.11",
-                "url": "https://bgs.so.ch/app/de/texts_of_law/615.11"
+                "title": "Gebührentarif 615.11",
+                "url": "https://bgs.so.ch/app/de/texts_of_law/615.11",
+                "law_version": "01.03.2026",
+                "provisions": "§§ 144–145",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -57560,8 +57648,12 @@ const CAP_DATA = {
             },
             "faktor": 0.9,
             "quelle": {
-                "title": "Gebühren und Entschädigungen Kanton Schwyz",
-                "url": "https://www.sz.ch/behoerden/justiz/verwaltungsgericht/kosten-und-entschaedigungen.html/8756-8758-8801-11738-11855"
+                "title": "Gebührenordnung SRSZ 173.111",
+                "url": "https://www.sz.ch/public/upload/assets/32452/173_111.pdf?fp=12",
+                "law_version": "Sammlung / recueil 01.02.2026",
+                "provisions": "§§ 31–35",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -60113,8 +60205,12 @@ const CAP_DATA = {
             },
             "faktor": 0.5,
             "quelle": {
-                "title": "Gebührenverordnung RB 638.1",
-                "url": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/638.1"
+                "title": "Verordnung des Grossen Rates über die Gebühren der Strafverfolgungs- und Gerichtsbehörden 638.1",
+                "url": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/638.1",
+                "law_version": "01.01.2022",
+                "provisions": "§§ 8, 11, 13",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -62666,8 +62762,12 @@ const CAP_DATA = {
             },
             "faktor": 1.5,
             "quelle": {
-                "title": "Rechtsbuch Uri",
-                "url": "https://rechtsbuch.ur.ch/"
+                "title": "Reglement über die Gebühren und Entschädigungen vor Gerichtsbehörden 2.3232",
+                "url": "https://rechtsbuch.ur.ch/app/de/texts_of_law/2.3232",
+                "law_version": "01.10.2023",
+                "provisions": "Art. 4–7",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -65219,8 +65319,12 @@ const CAP_DATA = {
             },
             "faktor": 1.25,
             "quelle": {
-                "title": "Kostenverordnung Obergericht BGS 161.7",
-                "url": "https://bgs.zg.ch/app/de/texts_of_law/161.7"
+                "title": "Verordnung über die Kosten in der Zivil- und Strafrechtspflege 161.7",
+                "url": "https://bgs.zg.ch/app/de/texts_of_law/161.7",
+                "law_version": "01.07.2026",
+                "provisions": "§§ 10–12",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "gerichtskosten": {
                 "ordentlich_1inst": [
@@ -68600,11 +68704,11 @@ const CAP_DATA = {
             },
             {
                 "title": "Tarif für die Gerichtsgebühren vor Bundesgericht",
-                "url": "https://www.fedlex.admin.ch/eli/cc/2006/1055/de"
+                "url": "https://www.fedlex.admin.ch/eli/cc/2006/837/de"
             },
             {
                 "title": "Reglement über die Parteientschädigung vor Bundesgericht",
-                "url": "https://www.fedlex.admin.ch/eli/cc/2006/1056/de"
+                "url": "https://www.fedlex.admin.ch/eli/cc/2006/839/de"
             }
         ]
     },
@@ -68620,11 +68724,11 @@ const CAP_DATA = {
             },
             {
                 "title": "Tarif für die Gerichtsgebühren vor Bundesgericht",
-                "url": "https://www.fedlex.admin.ch/eli/cc/2006/1055/de"
+                "url": "https://www.fedlex.admin.ch/eli/cc/2006/837/de"
             },
             {
                 "title": "Reglement über die Parteientschädigung vor Bundesgericht",
-                "url": "https://www.fedlex.admin.ch/eli/cc/2006/1056/de"
+                "url": "https://www.fedlex.admin.ch/eli/cc/2006/839/de"
             },
             {
                 "title": "Aktuelle MWST-Sätze (ESTV)",
@@ -68633,108 +68737,212 @@ const CAP_DATA = {
         ],
         "kantone": {
             "AG": {
-                "title": "Gebührendekret SAR 662.110",
-                "url": "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/662.110"
+                "title": "Gebührendekret 662.110",
+                "url": "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/662.110",
+                "law_version": "01.07.2024",
+                "provisions": "§§ 6–10",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "AI": {
-                "title": "Gerichte und Gesetzessammlung Appenzell I.Rh.",
-                "url": "https://www.ai.ch/gerichte"
+                "title": "Verordnung über die Gebühren der Gerichte 173.810",
+                "url": "https://ai.clex.ch/app/de/texts_of_law/173.810",
+                "law_version": "01.01.2024",
+                "provisions": "Art. 7, 9–15",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "AR": {
-                "title": "Gesetzessammlung Appenzell A.Rh.",
-                "url": "https://ar.clex.ch/"
+                "title": "Verordnung über die Rechtskosten und Entschädigungen in der Zivil- und Strafrechtspflege 233.3",
+                "url": "https://ar.clex.ch/app/de/texts_of_law/233.3",
+                "law_version": "01.12.2017",
+                "provisions": "Art. 13–20",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "BE": {
-                "title": "Verfahrenskosten Zivilgerichtsbarkeit",
-                "url": "https://www.zsg.justice.be.ch/de/start/themen/zivilrecht/kosten/verfahrenskosten.html"
+                "title": "Dekret betreffend die Verfahrenskosten und die Verwaltungsgebühren der Gerichtsbehörden und der Staatsanwaltschaft 161.12",
+                "url": "https://www.belex.sites.be.ch/app/de/texts_of_law/161.12",
+                "law_version": "01.05.2026",
+                "provisions": "Art. 35–41",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "BL": {
-                "title": "Gebührenverordnung SGS 170.31",
-                "url": "https://bl.clex.ch/app/de/texts_of_law/170.31"
+                "title": "Verordnung über die Gebühren der Gerichte 170.31",
+                "url": "https://bl.clex.ch/app/de/texts_of_law/170.31",
+                "law_version": "01.01.2021",
+                "provisions": "§§ 7–10",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "BS": {
-                "title": "Gerichtsgebührenreglement SG 154.810",
-                "url": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/154.810"
+                "title": "Reglement über die Gerichtsgebühren 154.810",
+                "url": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/154.810",
+                "law_version": "03.06.2021",
+                "provisions": "§§ 3–8",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "FR": {
-                "title": "Règlement sur la justice RSF 130.11",
-                "url": "https://bdlf.fr.ch/app/fr/texts_of_law/130.11"
+                "title": "Règlement sur la justice 130.11",
+                "url": "https://bdlf.fr.ch/app/fr/texts_of_law/130.11",
+                "law_version": "01.12.2025",
+                "provisions": "Art. 16–23",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "GE": {
                 "title": "RTFMC E 1 05.10",
-                "url": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm"
+                "url": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
+                "law_version": "01.07.2025",
+                "provisions": "Art. 15–17, 26",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "GL": {
-                "title": "Gesetzessammlung Glarus",
-                "url": "https://gesetze.gl.ch/"
+                "title": "Verordnung zu den Kosten im Zivil- und Strafprozess III A/5",
+                "url": "https://gesetze.gl.ch/app/de/texts_of_law/III-A.5",
+                "law_version": "01.01.2026",
+                "provisions": "Art. 3",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "GR": {
-                "title": "Gerichtsgebührenverordnung BR 320.210",
-                "url": "https://www.gr-lex.gr.ch/app/de/texts_of_law/320.210"
+                "title": "Verordnung über die Gerichtsgebühren in Zivilverfahren 320.210",
+                "url": "https://www.gr-lex.gr.ch/app/de/texts_of_law/320.210",
+                "law_version": "01.01.2025",
+                "provisions": "Art. 2–10",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "JU": {
                 "title": "Décret sur les émoluments judiciaires 176.511",
-                "url": "https://rsju.jura.ch/fr/viewdocument.html?idn=20021&id=34172"
+                "url": "https://rsju.jura.ch/fr/viewdocument.html?idn=20021&id=34172",
+                "law_version": null,
+                "provisions": "Art. 19–21",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "LU": {
-                "title": "Justiz-Kostenverordnung",
-                "url": "https://gerichte.lu.ch/rechtsgebiete/prozesskosten/zivilprozess/gerichtskosten"
+                "title": "Verordnung über die Kosten in Zivil-, Straf- und verwaltungsgerichtlichen Verfahren 265",
+                "url": "https://srl.lu.ch/app/de/texts_of_law/265",
+                "law_version": "01.01.2026",
+                "provisions": "§§ 4–10",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "NE": {
                 "title": "Loi fixant le tarif des frais RSN 164.1",
-                "url": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf"
+                "url": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf",
+                "law_version": "01.04.2023",
+                "provisions": "Art. 11–13",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "NW": {
-                "title": "Gesetzessammlung Nidwalden",
-                "url": "https://gesetze.nw.ch/"
+                "title": "Gesetz über die Kosten im Verfahren vor den Gerichten und den Justizbehörden 261.2",
+                "url": "https://gesetze.nw.ch/app/de/texts_of_law/261.2",
+                "law_version": "01.01.2016",
+                "provisions": "Art. 7–9",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "OW": {
-                "title": "Gesetzesdatenbank Obwalden",
-                "url": "https://gdb.ow.ch/"
+                "title": "Gebührenordnung für die Rechtspflege 134.15",
+                "url": "https://gdb.ow.ch/app/de/texts_of_law/134.15",
+                "law_version": "01.03.2015",
+                "provisions": "Art. 9, 12–14",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "SG": {
-                "title": "Gerichtskostenverordnung sGS 941.12",
-                "url": "https://www.gesetzessammlung.sg.ch/frontend/versions/1569"
+                "title": "Gerichtskostenverordnung 941.12",
+                "url": "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/941.12",
+                "law_version": "01.07.2026",
+                "provisions": "Art. 10–15",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "SH": {
-                "title": "Rechtsbuch Schaffhausen",
-                "url": "https://rechtsbuch.sh.ch/"
+                "title": "Justizgesetz 173.200",
+                "url": "https://rechtsbuch.sh.ch/app/de/texts_of_law/173.200",
+                "law_version": "01.05.2026",
+                "provisions": "Art. 81–86",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "SO": {
-                "title": "Gebührentarif BGS 615.11",
-                "url": "https://bgs.so.ch/app/de/texts_of_law/615.11"
+                "title": "Gebührentarif 615.11",
+                "url": "https://bgs.so.ch/app/de/texts_of_law/615.11",
+                "law_version": "01.03.2026",
+                "provisions": "§§ 144–145",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "SZ": {
-                "title": "Gebühren und Entschädigungen Kanton Schwyz",
-                "url": "https://www.sz.ch/behoerden/justiz/verwaltungsgericht/kosten-und-entschaedigungen.html/8756-8758-8801-11738-11855"
+                "title": "Gebührenordnung SRSZ 173.111",
+                "url": "https://www.sz.ch/public/upload/assets/32452/173_111.pdf?fp=12",
+                "law_version": "Sammlung / recueil 01.02.2026",
+                "provisions": "§§ 31–35",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "TG": {
-                "title": "Gebührenverordnung RB 638.1",
-                "url": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/638.1"
+                "title": "Verordnung des Grossen Rates über die Gebühren der Strafverfolgungs- und Gerichtsbehörden 638.1",
+                "url": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/638.1",
+                "law_version": "01.01.2022",
+                "provisions": "§§ 8, 11, 13",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "TI": {
                 "title": "Legge sulla tariffa giudiziaria",
-                "url": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge/num/137"
+                "url": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge/num/137",
+                "law_version": null,
+                "provisions": "Art. 7–9",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "UR": {
-                "title": "Rechtsbuch Uri",
-                "url": "https://rechtsbuch.ur.ch/"
+                "title": "Reglement über die Gebühren und Entschädigungen vor Gerichtsbehörden 2.3232",
+                "url": "https://rechtsbuch.ur.ch/app/de/texts_of_law/2.3232",
+                "law_version": "01.10.2023",
+                "provisions": "Art. 4–7",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "VD": {
                 "title": "Tarif des frais judiciaires civils",
-                "url": "https://prestations.vd.ch/pub/blv-publication/actes/consolide/270.11.5"
+                "url": "https://prestations.vd.ch/pub/blv-publication/actes/consolide/270.11.5",
+                "law_version": "01.01.2025",
+                "provisions": "Art. 18, 23",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "VS": {
-                "title": "Gebührentarif GTar 173.8",
-                "url": "https://lex.vs.ch/app/de/texts_of_law/173.8"
+                "title": "Gesetz betreffend den Tarif der Kosten und Entschädigungen vor Gerichts- oder Verwaltungsbehörden 173.8",
+                "url": "https://lex.vs.ch/app/de/texts_of_law/173.8",
+                "law_version": "01.01.2025",
+                "provisions": "Art. 16, 18–19",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "ZG": {
-                "title": "Kostenverordnung Obergericht BGS 161.7",
-                "url": "https://bgs.zg.ch/app/de/texts_of_law/161.7"
+                "title": "Verordnung über die Kosten in der Zivil- und Strafrechtspflege 161.7",
+                "url": "https://bgs.zg.ch/app/de/texts_of_law/161.7",
+                "law_version": "01.07.2026",
+                "provisions": "§§ 10–12",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             },
             "ZH": {
                 "title": "Gebührenverordnung Obergericht LS 211.11",
-                "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-211_11-2010_09_08-2011_01_01-087.html"
+                "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-211_11-2010_09_08-2011_01_01-087.html",
+                "law_version": "PDF 01.01.2011; aktuelle Fassung nicht abschliessend bestätigt / version actuelle non confirmée",
+                "provisions": "§§ 3–4, 8, 12",
+                "source_checked_at": "22.09.2026",
+                "review_scope": "court_fee_sample_only"
             }
         }
     }

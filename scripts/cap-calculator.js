@@ -73,6 +73,8 @@ const CAPCalculator = {
             methode,
             untereStufe: lower.streitwert,
             obereStufe: upper.streitwert,
+            untererEintrag: { min: lower.min, mittel: lower.mittel, max: lower.max },
+            obererEintrag: { min: upper.min, mittel: upper.mittel, max: upper.max },
             interpolationsfaktor: ratio
         };
     },
@@ -277,6 +279,14 @@ const CAPCalculator = {
             gesamtTotal: 0,
             szenarien: { obsiegen: 0, vergleich: 0, unterliegen: 0 },
             nachweis: {
+                eingaben: {
+                    verfahrensart, rechtsgebiet, streitwert1, streitwert2, streitwert3,
+                    instanz1Aktiv, instanz2Aktiv, instanz3Aktiv,
+                    schlichtung: inkludiereSchlichtung, schlichtungKostenfrei,
+                    aussergerichtlichAktiv: aussergerichtlichIstAktiv,
+                    stundenAnwalt: stundenAnwalt || 0,
+                    stundenansatz: stundenansatz || meta.stundensatz_anwalt_default
+                },
                 bemessung: {
                     zeitaufwand: zeitaufwand || 0,
                     bedeutung: bedeutung || 0,

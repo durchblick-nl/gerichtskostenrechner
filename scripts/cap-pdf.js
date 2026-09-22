@@ -54,6 +54,8 @@ const CAPPdfExport = {
         doc.text(texts.subtitle, 16, y + 6);
         y += 13;
 
+        y = this.addNote(doc, lang === 'fr' ? 'Modèle non entièrement validé' : 'Modell nicht vollständig validiert', CAPProvenance.status(lang), y, true);
+        y += 4;
         y = this.addSummary(doc, result, y, fmt, texts);
         y += 5;
         y = this.addScenarioSummary(doc, result, y, fmt, texts);
@@ -111,7 +113,15 @@ const CAPPdfExport = {
         y = this.addSectionHeader(doc, texts.methodSources, y);
         const method = result.methodik && (result.methodik[lang] || result.methodik.de);
         if (method) y = this.addNote(doc, texts.methodLabel, method, y);
+        CAPProvenance.limitations(params, lang).forEach(note => { y = this.addNote(doc, texts.important, note, y); });
         if (result.quelle && result.quelle.url) y = this.addSourceLink(doc, result.quelle.url, y);
+        if (result.quelle?.source_checked_at) {
+            const source = result.quelle;
+            const description = lang === 'fr'
+                ? `${source.provisions}. Version trouvée: ${source.law_version || 'date non confirmée'}. Consultée le ${source.source_checked_at}. Contrôle ponctuel des frais judiciaires; les honoraires ne sont pas entièrement validés.`
+                : `${source.provisions}. Gefundene Fassung: ${source.law_version || 'Datum nicht bestätigt'}. Abgerufen am ${source.source_checked_at}. Stichprobe der Gerichtsgebühren; Honorare nicht vollständig validiert.`;
+            y = this.addNote(doc, texts.source, description, y);
+        }
         y = this.addNote(doc, texts.legalBasisLabel, texts.legalBasis, y + 2);
         texts.federalSources.forEach(source => {
             y = this.addSourceLink(doc, source.url, y, source.label);
@@ -334,6 +344,13 @@ const CAPPdfExport = {
             [texts.instance3, result.instanz3]
         ].forEach(([title, instance]) => {
             if (!instance.aktiv || !instance.gerichtskosten.nachweis) return;
+            const tableKey = instance === result.instanz3 ? 'bundesgericht' : instance === result.instanz2 ? 'berufung_2inst' : this._params.verfahrensart === 'summarisch' ? 'summarisch' : 'ordentlich_1inst';
+            for (const [kind, label, tariff] of [['gerichtskosten', texts.courtCosts, instance.gerichtskosten], ['anwaltshonorare', texts.attorneyFees, instance.anwaltshonorar]]) {
+                const t = tariff.nachweis;
+                let detail = CAPProvenance.origin(result.kanton, kind, tableKey, this._lang) + ' ' + CAPProvenance.method(t, this._lang);
+                if (t?.untererEintrag) detail += ` ${texts.proofLevels}: ${fmt(t.untereStufe)} / ${fmt(t.obereStufe)}. Min/max: ${fmt(t.untererEintrag.min)} / ${fmt(t.untererEintrag.max)}; ${fmt(t.obererEintrag.min)} / ${fmt(t.obererEintrag.max)}. ${(t.interpolationsfaktor * 100).toFixed(2)}%. ${fmt(tariff.min)} + ${(t.ausschoepfung * 100).toFixed(2)}% × (${fmt(tariff.max)} - ${fmt(tariff.min)}) = ${fmt(tariff.berechnet)}.`;
+                y = this.addNote(doc, title + ' / ' + label, detail, y);
+            }
             const trace = instance.gerichtskosten.nachweis;
             const line = `${texts.proofLevels}: ${fmt(trace.untereStufe)} - ${fmt(trace.obereStufe)} ` +
                 `(${(trace.interpolationsfaktor * 100).toFixed(1)}%). ` +
@@ -437,13 +454,13 @@ const CAPPdfExport = {
     getRechtsgebietText(value, lang) {
         const texts = {
             de: {
-                standard: 'Standard', arbeitsrecht: 'Arbeitsrecht (Art. 114 ZPO)', mietrecht: 'Mietrecht (Art. 114 ZPO)',
+                standard: 'Standard', arbeitsrecht: 'Arbeitsrecht (Art. 114 ZPO)', mietrecht: 'Mietrecht (Schlichtung: Art. 113 ZPO)',
                 gleichstellung: 'Gleichstellungsgesetz (Art. 114 ZPO)', behinderten: 'Behindertengleichstellung (Art. 114 ZPO)',
                 mitwirkung: 'Mitwirkungsgesetz (Art. 114 ZPO)', zusatzversicherung: 'Zusatzversicherung KVG (Art. 114 ZPO)',
                 datenschutz: 'Datenschutzgesetz (Art. 114 ZPO)'
             },
             fr: {
-                standard: 'Standard', arbeitsrecht: 'Droit du travail (art. 114 CPC)', mietrecht: 'Droit du bail (art. 114 CPC)',
+                standard: 'Standard', arbeitsrecht: 'Droit du travail (art. 114 CPC)', mietrecht: 'Droit du bail (conciliation: art. 113 CPC)',
                 gleichstellung: 'Loi sur l\'égalité (art. 114 CPC)', behinderten: 'Égalité handicapés (art. 114 CPC)',
                 mitwirkung: 'Loi sur la participation (art. 114 CPC)', zusatzversicherung: 'Assurance compl. (art. 114 CPC)',
                 datenschutz: 'Protection des données (art. 114 CPC)'
@@ -460,13 +477,13 @@ const CAPPdfExport = {
                 caseNo: 'Dossier', date: 'Date', estimatedTotal: 'Frais totaux estimés', baseData: 'Données de base', canton: 'Canton',
                 dataBasis: 'Qualité des données', procedure: 'Type de procédure', ordinary: 'Procédure ordinaire/simplifiée', summary: 'Procédure sommaire',
                 legalArea: 'Domaine juridique', disputeValue: 'Valeur litigieuse', utilizationRate: 'Utilisation du barème', successProspects: 'Chances de succès',
-                extrajudicial: 'Phase extrajudiciaire', attorneyFees: 'Honoraires d\'avocat', attorneyFeeTariff: 'Honoraires selon tarif',
+                extrajudicial: 'Phase extrajudiciaire', attorneyFees: 'Honoraires d\'avocat', attorneyFeeTariff: 'Honoraires selon modèle',
                 additionalFees: 'Honoraires supplémentaires', expenses: 'Débours', expensesVat: 'Débours + TVA', vat: 'TVA', conciliation: 'Conciliation',
                 expertises: 'Expertises', enforcement: 'Poursuite/mainlevée', instance1: '1re instance | Procédure judiciaire', instance2: '2e instance | Appel',
-                instance3: '3e instance | Tribunal fédéral', courtCosts: 'Frais judiciaires', courtCostsRange: 'Fourchette des frais judiciaires',
-                attorneyRange: 'Fourchette des honoraires', partyCompensation: 'Dépens en cas de perte', reducedCourtCosts: '50 % selon scénario',
+                instance3: '3e instance | Tribunal fédéral', courtCosts: 'Frais judiciaires', courtCostsRange: 'Fourchette du modèle (tribunal)',
+                attorneyRange: 'Fourchette du modèle (honoraires)', partyCompensation: 'Dépens en cas de perte', reducedCourtCosts: '50 % selon scénario',
                 subtotal: 'Sous-total', grandTotal: 'Total estimé', calculationBasis: 'Base de calcul et limites', tariffSource: 'Source tarifaire',
-                reviewedAt: 'Données vérifiées le', methodSources: 'Méthode, cadre juridique et sources', methodLabel: 'Méthode', source: 'Source officielle', important: 'Important', notAvailable: 'Non disponible',
+                reviewedAt: 'Préparation technique (pas validation)' , methodSources: 'Méthode, cadre juridique et sources', methodLabel: 'Méthode', source: 'Source officielle', important: 'Important', notAvailable: 'Non disponible',
                 scenarioWin: 'GAIN (AVANT DÉPENS)', scenarioSettlement: 'TRANSACTION', scenarioRisk: 'RISQUE COMPLET',
                 scenarioNote: 'Comparaison de modèles, sans pronostic de probabilité. Le gain indique les frais propres avant les dépens éventuellement accordés.',
                 proofTitle: 'Justificatif du calcul', proofCriteria: 'Utilisation du tarif',
@@ -475,14 +492,16 @@ const CAPPdfExport = {
                 proofIncluded: 'compris', proofExcluded: 'non compris', proofOwnCosts: 'frais propres',
                 proofFullCourt: 'frais judiciaires avant facteur', proofSelectedTotal: 'total sélectionné', proofTotal: 'Contrôle du total',
                 legalBasisLabel: 'Cadre juridique',
-                legalBasis: 'Les art. 95 à 106 CPC règlent les frais et leur répartition; les art. 113 et 114 CPC prévoient des cas sans frais de conciliation. Depuis le 1er janvier 2025, l’avance selon l’art. 98 CPC est en principe limitée à la moitié des frais judiciaires présumés. Les prestations d’avocat sont modélisées avec une TVA de 8,1%.',
+                legalBasis: 'Les art. 95 à 106 CPC règlent les frais et leur répartition; l’art. 113 CPC règle la conciliation gratuite et l’art. 114 l’exonération des frais de décision. Depuis le 1er janvier 2025, l’avance selon l’art. 98 CPC est en principe limitée à la moitié des frais judiciaires présumés. Les prestations d’avocat sont modélisées avec une TVA de 8,1%.',
                 federalSources: [
                     { label: 'CPC', url: 'https://www.fedlex.admin.ch/eli/cc/2010/262/fr' },
-                    { label: 'Tarif du Tribunal fédéral', url: 'https://www.fedlex.admin.ch/eli/cc/2006/1055/fr' },
+                    { label: 'LTF', url: 'https://www.fedlex.admin.ch/eli/cc/2006/218/fr' },
+                    { label: 'Tarif du Tribunal fédéral', url: 'https://www.fedlex.admin.ch/eli/cc/2006/837/fr' },
+                    { label: 'Dépens au Tribunal fédéral', url: 'https://www.fedlex.admin.ch/eli/cc/2006/839/fr' },
                     { label: 'TVA', url: 'https://www.estv.admin.ch/estv/fr/accueil/taxe-sur-la-valeur-ajoutee/taux-tva-suisse.html' }
                 ],
                 disclaimer: 'Ce document est une estimation sans engagement et ne remplace pas un conseil juridique. Les frais effectifs dépendent notamment de la décision du tribunal, du déroulement de la procédure, des preuves, des suppléments et de la répartition des frais. Les modèles cantonaux signalés comme indicatifs ne reproduisent pas un tarif cantonal complet.',
-                footerLabel: 'CAP | Estimation des frais de procédure', dataStatus: 'État des données: 14.08.2026', page: 'Page', dataDate: '14.08.2026'
+                footerLabel: 'CAP | Estimation des frais de procédure', dataStatus: 'Base CAP 2016 | Validation incomplète', page: 'Page', dataDate: '14.08.2026'
             };
         }
 
@@ -492,30 +511,32 @@ const CAPPdfExport = {
             caseNo: 'Fall-Nr.', date: 'Datum', estimatedTotal: 'Geschätzter Gesamtaufwand', baseData: 'Basisdaten', canton: 'Kanton',
             dataBasis: 'Datenqualität', procedure: 'Verfahrensart', ordinary: 'Ordentliches/vereinfachtes Verfahren', summary: 'Summarisches Verfahren',
             legalArea: 'Rechtsgebiet', disputeValue: 'Streitwert', utilizationRate: 'Tarifausschöpfung', successProspects: 'Erfolgsaussichten',
-            extrajudicial: 'Aussergerichtliche Phase', attorneyFees: 'Anwaltshonorar', attorneyFeeTariff: 'Anwaltshonorar gemäss Tarif',
+            extrajudicial: 'Aussergerichtliche Phase', attorneyFees: 'Anwaltshonorar', attorneyFeeTariff: 'Anwaltshonorar nach Modell',
             additionalFees: 'Zusatzhonorar', expenses: 'Spesen', expensesVat: 'Spesen + MWST', vat: 'MWST', conciliation: 'Schlichtung',
             expertises: 'Expertisen', enforcement: 'Betreibung/Rechtsöffnung', instance1: '1. Instanz | Gerichtliches Verfahren',
             instance2: '2. Instanz | Berufung', instance3: '3. Instanz | Bundesgericht', courtCosts: 'Gerichtskosten',
-            courtCostsRange: 'Gerichtskosten | Tarifrahmen', attorneyRange: 'Anwaltshonorar | Tarifrahmen',
+            courtCostsRange: 'Gerichtskosten | Modellspanne', attorneyRange: 'Anwaltshonorar | Modellspanne',
             partyCompensation: 'Parteikostenentschädigung bei Verlust', reducedCourtCosts: '50 % gemäss Szenario', subtotal: 'Zwischentotal',
-            grandTotal: 'Voraussichtlicher Gesamtaufwand', calculationBasis: 'Berechnungsgrundlage und Grenzen', tariffSource: 'Tarifquelle',
-            reviewedAt: 'Daten geprüft am', methodSources: 'Methodik, Rechtsrahmen und Quellen', methodLabel: 'Methodik', source: 'Offizielle Quelle', important: 'Wichtiger Hinweis', notAvailable: 'Nicht verfügbar',
+            grandTotal: 'Voraussichtlicher Gesamtaufwand', calculationBasis: 'Berechnungsgrundlage und Grenzen', tariffSource: 'Rechtsquelle zum Abgleich',
+            reviewedAt: 'Technische Aufbereitung (keine Validierung)', methodSources: 'Methodik, Rechtsrahmen und Quellen', methodLabel: 'Methodik', source: 'Offizielle Quelle', important: 'Wichtiger Hinweis', notAvailable: 'Nicht verfügbar',
             scenarioWin: 'OBSIEGEN (VOR PKE)', scenarioSettlement: 'VERGLEICH', scenarioRisk: 'VOLLES KOSTENRISIKO',
             scenarioNote: 'Modellvergleich ohne Wahrscheinlichkeitsprognose. Obsiegen zeigt die eigenen Kosten vor einer zugesprochenen Parteientschädigung.',
             proofTitle: 'Rechennachweis', proofCriteria: 'Tarifausschöpfung',
-            proofRounding: 'Intern wird mit voller Genauigkeit gerechnet; die Anzeige wird auf zwei Rappen gerundet.',
+            proofRounding: 'Intern wird mit voller Genauigkeit gerechnet; die Anzeige wird auf zwei Dezimalstellen gerundet.',
             proofLevels: 'Streitwertstufen', proofScenarioFactor: 'Szenariofaktor',
             proofIncluded: 'enthalten', proofExcluded: 'nicht enthalten', proofOwnCosts: 'eigene Kosten',
             proofFullCourt: 'Gerichtskosten vor Faktor', proofSelectedTotal: 'ausgewähltes Total', proofTotal: 'Summenprüfung',
             legalBasisLabel: 'Rechtlicher Rahmen',
-            legalBasis: 'Art. 95 bis 106 ZPO regeln Prozesskosten und Kostenverteilung; Art. 113 und 114 ZPO sehen Fälle ohne Schlichtungsgebühren vor. Seit 1. Januar 2025 ist der Vorschuss nach Art. 98 ZPO grundsätzlich auf die Hälfte der mutmasslichen Gerichtskosten begrenzt. Anwaltsleistungen werden mit 8,1% MWST modelliert.',
+            legalBasis: 'Art. 95 bis 106 ZPO regeln Prozesskosten und Kostenverteilung; Art. 113 ZPO regelt kostenlose Schlichtung, Art. 114 die Gerichtskostenbefreiung im Entscheidverfahren. Seit 1. Januar 2025 ist der Vorschuss nach Art. 98 ZPO grundsätzlich auf die Hälfte der mutmasslichen Gerichtskosten begrenzt. Anwaltsleistungen werden mit 8,1% MWST modelliert.',
             federalSources: [
                 { label: 'ZPO', url: 'https://www.fedlex.admin.ch/eli/cc/2010/262/de' },
-                { label: 'Tarif Bundesgericht', url: 'https://www.fedlex.admin.ch/eli/cc/2006/1055/de' },
+                { label: 'BGG', url: 'https://www.fedlex.admin.ch/eli/cc/2006/218/de' },
+                { label: 'Tarif Bundesgericht', url: 'https://www.fedlex.admin.ch/eli/cc/2006/837/de' },
+                { label: 'Parteientschädigung Bundesgericht', url: 'https://www.fedlex.admin.ch/eli/cc/2006/839/de' },
                 { label: 'MWST', url: 'https://www.estv.admin.ch/de/mwst-steuersaetze-schweiz' }
             ],
             disclaimer: 'Dieses Dokument ist eine unverbindliche Schätzung und ersetzt keine Rechtsberatung. Die tatsächlichen Kosten hängen insbesondere vom richterlichen Entscheid, Verfahrensverlauf, Beweisverfahren, Zuschlägen und der Kostenverteilung ab. Als Orientierungsmodell gekennzeichnete Kantone bilden keinen vollständigen kantonalen Tarif ab.',
-            footerLabel: 'CAP | Prozesskostenanalyse', dataStatus: 'Datenstand: 14.08.2026', page: 'Seite', dataDate: '14.08.2026'
+            footerLabel: 'CAP | Prozesskostenanalyse', dataStatus: 'CAP-Basis 2016 | Validierung unvollständig', page: 'Seite', dataDate: '14.08.2026'
         };
     }
 };
