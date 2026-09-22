@@ -43,25 +43,33 @@ const CAPProvenance = {
     },
 
     limitations(params = {}, lang = 'de') {
+        return this.limitationNotes(params, lang).map(note => note.text);
+    },
+
+    limitationNotes(params = {}, lang = 'de') {
         const fr = lang === 'fr';
         const items = [];
+        const add = (title, text) => items.push({ title, text });
         const exempt = ['gleichstellung', 'behinderten', 'mitwirkung', 'zusatzversicherung', 'datenschutz'].includes(params.rechtsgebiet) ||
             (params.rechtsgebiet === 'arbeitsrecht' && params.streitwert1 <= 30000);
-        if (exempt) items.push(fr
+        if (exempt) add(fr ? 'Exonération des frais judiciaires' : 'Gerichtskostenbefreiung', fr
             ? 'Domaine avec exonération possible selon l’art. 114 CPC: le modèle calcule néanmoins des frais de décision cantonaux. Vérifier les conditions et corriger la réserve avant utilisation. Les règles du Tribunal fédéral sont distinctes.'
             : 'Rechtsgebiet mit möglicher Gerichtskostenbefreiung nach Art. 114 ZPO: Das Modell berechnet trotzdem kantonale Entscheidgebühren. Voraussetzungen prüfen und Reserve vor Verwendung korrigieren. Für das Bundesgericht gelten eigene Regeln.');
-        if (params.verfahrensart === 'summarisch' && params.schlichtung && params.aussergerichtlichAktiv !== false) items.push(fr
+        if (params.verfahrensart === 'summarisch' && params.schlichtung && params.aussergerichtlichAktiv !== false) add(fr ? 'Conciliation et procédure sommaire' : 'Schlichtung im summarischen Verfahren', fr
             ? 'Conciliation activée en procédure sommaire: elle est exclue par l’art. 198 let. a CPC. Le modèle conserve actuellement la sélection; désactiver la conciliation pour ce scénario.'
             : 'Schlichtung im summarischen Verfahren aktiviert: Sie entfällt nach Art. 198 lit. a ZPO. Das Modell übernimmt die Auswahl derzeit trotzdem; Schlichtung für dieses Szenario ausschalten.');
-        if (params.instanz3Aktiv) items.push(fr
+        if (params.instanz3Aktiv) add(fr ? 'Tribunal fédéral' : 'Bundesgericht', fr
             ? 'Tribunal fédéral: recevabilité, seuil de valeur litigieuse et frais réduits selon l’art. 65 al. 4 LTF ne sont pas contrôlés automatiquement.'
             : 'Bundesgericht: Zulässigkeit, Streitwertgrenze und reduzierte Gebühren nach Art. 65 Abs. 4 BGG werden nicht automatisch geprüft.');
         for (let i = 1; i <= 3; i++) {
-            if (params[`instanz${i}Aktiv`] && !(params[`streitwert${i}`] > 0)) items.push(fr
+            if (params[`instanz${i}Aktiv`] && !(params[`streitwert${i}`] > 0)) add(fr ? `Valeur litigieuse – instance ${i}` : `Fehlender Streitwert – Instanz ${i}`, fr
                 ? `Instance ${i}: sans valeur litigieuse positive, le modèle affiche zéro. Cela ne signifie pas que la procédure est gratuite; les affaires non patrimoniales ne sont pas modélisées.`
                 : `Instanz ${i}: Ohne positiven Streitwert zeigt das Modell null an. Das bedeutet keine Kostenfreiheit; nicht vermögensrechtliche Verfahren sind nicht modelliert.`);
         }
-        items.push(...(fr ? [
+        const titles = fr
+            ? ['Critères de calcul', 'Honoraires propres', 'Débours et TVA', 'Dépens adverses', 'Scénarios', 'Types de procédure', 'Date et précision']
+            : ['Bemessungskriterien', 'Eigenes Anwaltshonorar', 'Spesen und MWST', 'Gegnerische Parteientschädigung', 'Szenarien', 'Verfahrensarten', 'Datum und Genauigkeit'];
+        const generalNotes = fr ? [
             'Les trois critères donnent (temps + importance + difficulté) / 24. Ce pourcentage est une hypothèse de calcul, pas une formule légale universelle. La colonne moyenne du fichier Excel ne détermine pas le résultat.',
             'Les honoraires propres sont estimés à partir du même modèle que les dépens. La convention réelle avec l’avocat prévaut; le supplément saisi s’ajoute au modèle et ne le remplace pas.',
             'Débours propres: forfait de 3%, non validé uniformément pour les 26 cantons. TVA: taux normal de 8,1% appliqué aux honoraires et débours, sans contrôle de l’assujettissement ni de la déduction de l’impôt préalable.',
@@ -77,7 +85,8 @@ const CAPProvenance = {
             'Optimistisch: angenommener Vergleich mit 50% der Gerichtskosten und ohne gegnerische Parteientschädigung. Neutral und pessimistisch ergeben denselben Gesamtbetrag. Beim Obsiegen wird keine erhaltene Parteientschädigung abgezogen. Die Szenarien sind keine berechneten Wahrscheinlichkeiten.',
             'Ordentliches und vereinfachtes Verfahren teilen eine Kurve; Berufung und Beschwerde werden nicht unterschieden. Ausnahmen, Beweiskosten und verfahrensspezifische Ermässigungen sind gesondert zu prüfen.',
             'Das eingegebene Datum dokumentiert die Berechnung; es wählt keine historische Gesetzesfassung aus. Zwei angezeigte Dezimalstellen bedeuten keine entsprechende Genauigkeit der Schätzung.'
-        ]));
+        ];
+        generalNotes.forEach((text, index) => add(titles[index], text));
         return items;
     }
 };

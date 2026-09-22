@@ -113,7 +113,8 @@ const CAPPdfExport = {
         y = this.addSectionHeader(doc, texts.methodSources, y);
         const method = result.methodik && (result.methodik[lang] || result.methodik.de);
         if (method) y = this.addNote(doc, texts.methodLabel, method, y);
-        CAPProvenance.limitations(params, lang).forEach(note => { y = this.addNote(doc, texts.important, note, y); });
+        y = this.addLimitations(doc, CAPProvenance.limitationNotes(params, lang), y + 4, lang);
+        y = this.addSectionHeader(doc, lang === 'fr' ? 'Sources et cadre juridique' : 'Quellen und Rechtsrahmen', this.ensureSpace(doc, y + 6, 40));
         if (result.quelle && result.quelle.url) y = this.addSourceLink(doc, result.quelle.url, y);
         if (result.quelle?.source_checked_at) {
             const source = result.quelle;
@@ -126,7 +127,7 @@ const CAPPdfExport = {
         texts.federalSources.forEach(source => {
             y = this.addSourceLink(doc, source.url, y, source.label);
         });
-        this.addNote(doc, texts.important, texts.disclaimer, y + 2, true);
+        this.addNote(doc, lang === 'fr' ? 'Portée de l’estimation' : 'Einordnung der Schätzung', texts.disclaimer, y + 2, true);
 
         this.addFooters(doc, texts);
 
@@ -366,6 +367,30 @@ const CAPPdfExport = {
         const totalLine = `${texts.proofOwnCosts}: ${fmt(sums.eigeneKosten)}; ${texts.proofFullCourt}: ${fmt(sums.volleGerichtskosten)}; ` +
             `${texts.partyCompensation}: ${fmt(sums.vollePke)}. ${texts.proofSelectedTotal}: ${fmt(sums.ausgewaehltesTotal)}.`;
         return this.addNote(doc, texts.proofTotal, totalLine, y, true);
+    },
+
+    addLimitations(doc, notes, y, lang) {
+        const heading = lang === 'fr' ? 'Hypothèses et limites' : 'Annahmen und Grenzen';
+        y = this.addSectionHeader(doc, heading, this.ensureSpace(doc, y, 45));
+        for (const note of notes) {
+            doc.setFont(this._fontFamily, 'normal');
+            doc.setFontSize(9);
+            const lines = doc.splitTextToSize(note.text, 172);
+            const height = 8 + lines.length * 4;
+            const nextY = this.ensureSpace(doc, y, height + 10);
+            if (nextY !== y) {
+                y = this.addSectionHeader(doc, heading + (lang === 'fr' ? ' (suite)' : ' (Fortsetzung)'), nextY);
+            }
+            doc.setFont(this._fontFamily, 'bold');
+            doc.setFontSize(9);
+            doc.setTextColor(...this.colors.blue);
+            doc.text(note.title, 19, y + 4);
+            doc.setFont(this._fontFamily, 'normal');
+            doc.setTextColor(...this.colors.ink);
+            doc.text(lines, 19, y + 9, { lineHeightFactor: 4 / (9 * 25.4 / 72) });
+            y += height + 1;
+        }
+        return y;
     },
 
     addNote(doc, label, text, y, highlighted = false) {
