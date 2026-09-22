@@ -1,8 +1,8 @@
 /* CAP tool only: Allianz One Compact tokens and component dimensions. */
+/* Use bundled webfonts consistently; installed Allianz Neo versions can differ. */
 @font-face {
     font-family: "Allianz Neo";
-    src: local("Allianz Neo Regular"), local("AllianzNeo-Regular"),
-        url("../fonts/allianz-neo/AllianzNeo-Regular.woff2") format("woff2");
+    src: url("../fonts/allianz-neo/AllianzNeo-Regular.woff2") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
@@ -10,8 +10,7 @@
 
 @font-face {
     font-family: "Allianz Neo";
-    src: local("Allianz Neo SemiBold"), local("AllianzNeo-SemiBold"),
-        url("../fonts/allianz-neo/AllianzNeo-SemiBold.woff2") format("woff2");
+    src: url("../fonts/allianz-neo/AllianzNeo-SemiBold.woff2") format("woff2");
     font-style: normal;
     font-weight: 600;
     font-display: swap;
@@ -19,8 +18,7 @@
 
 @font-face {
     font-family: "Allianz Neo";
-    src: local("Allianz Neo Bold"), local("AllianzNeo-Bold"),
-        url("../fonts/allianz-neo/AllianzNeo-Bold.woff2") format("woff2");
+    src: url("../fonts/allianz-neo/AllianzNeo-Bold.woff2") format("woff2");
     font-style: normal;
     font-weight: 700;
     font-display: swap;
