@@ -2,6 +2,10 @@
 const CAP_LANG = document.documentElement.lang;
 const capText = (de, fr, it) => CAPLocale.pick(CAP_LANG, de, fr, it);
 const capNumber = id => document.getElementById(id).valueAsNumber;
+const capToday = () => {
+    const date = new Date();
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+};
 
 // Initialisierung
 document.addEventListener('DOMContentLoaded', function() {
@@ -10,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Datum auf heute setzen falls leer
     if (!document.getElementById('datum').value) {
-        document.getElementById('datum').valueAsDate = new Date();
+        document.getElementById('datum').value = capToday();
     }
 
     // Event Listeners
@@ -83,11 +87,11 @@ function showCalculationError(error) {
     box.append(title);
     const list = document.createElement('ul');
     for (const issue of error.issues || []) {
-        const id = { stundenAnwalt: 'stunden-anwalt', honorarVereinbarung: 'honorar-vereinbarung' }[issue.field] || issue.field;
+        const id = { stundenAnwalt: 'stunden-anwalt', honorarVereinbarung: 'honorar-vereinbarung', honorarEigen1: 'honorar-eigen-1', honorarEigen2: 'honorar-eigen-2', honorarEigen3: 'honorar-eigen-3' }[issue.field] || issue.field;
         const input = document.getElementById(id);
         input?.setAttribute('aria-invalid', 'true');
         const label = document.querySelector(`label[for="${id}"]`);
-        const name = label?.childNodes[0]?.textContent?.trim() || issue.field;
+        const name = label?.textContent?.trim() || issue.field;
         const item = document.createElement('li');
         let message = capText('Bitte eine endliche Zahl ab 0 eingeben.', 'Saisir un nombre fini supérieur ou égal à 0.', 'Inserire un numero finito maggiore o uguale a 0.');
         if (issue.code === 'dispute') message = capText('Positiver Streitwert erforderlich. Nicht vermögensrechtliche Verfahren sind nicht unterstützt.', 'Valeur litigieuse positive requise. Les affaires non patrimoniales ne sont pas prises en charge.', 'È necessario un valore litigioso positivo. Le cause non patrimoniali non sono supportate.');
@@ -102,6 +106,12 @@ function showCalculationError(error) {
         list.append(item);
     }
     box.append(list);
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.className = 'btn btn-outline';
+    reset.textContent = capText('Zurücksetzen', 'Réinitialiser', 'Ripristina');
+    reset.addEventListener('click', resetForm);
+    box.append(reset);
     box.hidden = false;
     document.getElementById('results-section').hidden = true;
     document.querySelectorAll('[onclick="exportPDF()"], [onclick="printPDF()"]').forEach(button => button.disabled = true);
@@ -132,6 +142,8 @@ function berechneUndZeige() {
     updateLegalInfo(params);
     // Re-read the checkbox after applying the procedural exclusion.
     params.schlichtung = document.getElementById('schlichtung-aktiv').checked;
+    // Retain the actual form state across language changes, including a pending correction.
+    saveToStorage();
     try {
         const result = CAPCalculator.berechneAlles(params);
         document.getElementById('calculation-error').hidden = true;
@@ -154,6 +166,13 @@ function zeigeErgebnisse(r) {
     document.getElementById('r-ag-mwst').textContent = fmt(r.aussergerichtlich.mwst);
     document.getElementById('r-ag-schlichtung').textContent = fmt(r.aussergerichtlich.schlichtung);
     document.getElementById('r-ag-total').textContent = fmt(r.aussergerichtlich.total);
+    const outsideActive = r.nachweis.eingaben.aussergerichtlichAktiv;
+    for (const key of ['expertisen', 'betreibung']) {
+        const row = document.getElementById('r-ag-' + key);
+        if (row) row.textContent = fmt(outsideActive ? r.aussergerichtlich[key] : 0);
+    }
+    document.getElementById('result-aussergerichtlich').classList.toggle('hidden', !outsideActive);
+    document.getElementById('tl-dot-ag').classList.toggle('inactive', !outsideActive);
 
     // 1. Instanz - Gerichtskosten mit Faktor anzeigen
     const gkLabel1 = r.instanz1.gerichtskostenFaktor < 1
@@ -173,6 +192,8 @@ function zeigeErgebnisse(r) {
     document.getElementById('r-i2-honorar').textContent = fmt(r.instanz2.anwaltshonorar.berechnet);
     document.getElementById('r-i2-nebenkosten').textContent = fmt(r.instanz2.spesen + r.instanz2.mwst);
     document.getElementById('r-i2-total').textContent = fmt(r.instanz2.total);
+    const pke2 = document.getElementById('r-i2-pke');
+    if (pke2) pke2.textContent = fmt(r.nachweis.szenario.pkeEnthalten ? r.instanz2.pke : 0);
 
     // 3. Instanz - Gerichtskosten mit Faktor anzeigen
     const gkLabel3 = r.instanz3.gerichtskostenFaktor < 1
@@ -182,6 +203,8 @@ function zeigeErgebnisse(r) {
     document.getElementById('r-i3-honorar').textContent = fmt(r.instanz3.anwaltshonorar.berechnet);
     document.getElementById('r-i3-nebenkosten').textContent = fmt(r.instanz3.spesen + r.instanz3.mwst);
     document.getElementById('r-i3-total').textContent = fmt(r.instanz3.total);
+    const pke3 = document.getElementById('r-i3-pke');
+    if (pke3) pke3.textContent = fmt(r.nachweis.szenario.pkeEnthalten ? r.instanz3.pke : 0);
 
     // Gesamt
     document.getElementById('r-gesamt').textContent = fmt(r.gesamtTotal);
@@ -245,14 +268,19 @@ function zeigeErgebnisse(r) {
     document.getElementById('scenario-likely').textContent = fmtShort(likelyCase);
     document.getElementById('scenario-worst').textContent = fmtShort(worstCase);
 
-    // Kostenbalken
-    const maxCost = Math.max(totalGericht, totalAnwalt, totalPKE, 1);
+    // Every selected cost belongs to one bar, including non-lawyer out-of-court costs.
+    const totalWeitere = outsideActive ? r.aussergerichtlich.schlichtung + r.aussergerichtlich.expertisen + r.aussergerichtlich.betreibung + r.aussergerichtlich.weitereKosten : 0;
+    const maxCost = Math.max(totalGericht, totalAnwalt, totalPKE, totalWeitere, 1);
     document.getElementById('bar-gericht').style.width = (totalGericht / maxCost * 80) + '%';
-    document.getElementById('bar-gericht-val').textContent = fmtShort(totalGericht);
+    document.getElementById('bar-gericht-val').textContent = fmt(totalGericht);
     document.getElementById('bar-anwalt').style.width = (totalAnwalt / maxCost * 80) + '%';
-    document.getElementById('bar-anwalt-val').textContent = fmtShort(totalAnwalt);
+    document.getElementById('bar-anwalt-val').textContent = fmt(totalAnwalt);
     document.getElementById('bar-pke').style.width = (totalPKE / maxCost * 80) + '%';
-    document.getElementById('bar-pke-val').textContent = fmtShort(totalPKE);
+    document.getElementById('bar-pke-val').textContent = fmt(totalPKE);
+    const otherBar = document.getElementById('bar-weitere');
+    if (otherBar) otherBar.style.width = (totalWeitere / maxCost * 80) + '%';
+    const otherValue = document.getElementById('bar-weitere-val');
+    if (otherValue) otherValue.textContent = fmt(totalWeitere);
 
     // Zusammenfassung generieren
     const kantonName = r.kantonName[CAP_LANG] || r.kantonName.de;
@@ -265,11 +293,15 @@ function zeigeErgebnisse(r) {
     if (window.CAPTransparency) window.CAPTransparency.render(r, CAP_LANG);
     for (let i = 1; i <= 3; i++) document.getElementById(`result-instanz${i}`).classList.toggle('hidden', !r[`instanz${i}`].aktiv);
     document.getElementById('tl-dot-i1').classList.toggle('inactive', !r.instanz1.aktiv);
-    // In LocalStorage speichern
-    saveToStorage();
 }
 
 function readParams() {
+    const ownFees = [1, 2, 3].map(i => {
+        const input = document.getElementById('honorar-eigen-' + i);
+        return !input || (input.value === '' && !input.validity.badInput) ? null : input.valueAsNumber;
+    });
+    // An agreed own fee replaces the model; do not add the legacy supplement twice.
+    document.getElementById('honorar-vereinbarung').disabled = ownFees[0] !== null;
     return {
         kanton: document.getElementById('kanton').value,
         streitwert1: capNumber('streitwert1'), streitwert2: capNumber('streitwert2'), streitwert3: capNumber('streitwert3'),
@@ -283,7 +315,9 @@ function readParams() {
         instanz1Aktiv: document.getElementById('instanz1-aktiv').checked,
         instanz2Aktiv: document.getElementById('instanz2-aktiv').checked,
         instanz3Aktiv: document.getElementById('instanz3-aktiv').checked,
-        honorarVereinbarung: capNumber('honorar-vereinbarung'),
+        honorarVereinbarung: ownFees[0] === null ? capNumber('honorar-vereinbarung') : 0,
+        honorarEigen1: ownFees[0], honorarEigen2: ownFees[1], honorarEigen3: ownFees[2],
+        mwstAnwenden: document.getElementById('mwst-anwenden')?.checked !== false,
         fallnummer: document.getElementById('fallnummer').value,
         datum: document.getElementById('datum').valueAsDate || new Date()
     };
@@ -315,7 +349,7 @@ function resetForm() {
     document.querySelectorAll('select').forEach(select => {
         select.selectedIndex = Math.max(0, Array.from(select.options).findIndex(option => option.defaultSelected));
     });
-    document.getElementById('datum').valueAsDate = new Date();
+    document.getElementById('datum').value = capToday();
     for (const section of ['aussergerichtlich', 'instanz1', 'instanz2', 'instanz3']) document.getElementById(section + '-content').classList.toggle('collapsed', !document.getElementById(section + '-aktiv').checked);
     for (const id of ['zeitaufwand', 'bedeutung', 'schwierigkeit']) document.getElementById(id).dispatchEvent(new Event('input'));
     berechneUndZeige();
@@ -378,11 +412,15 @@ function saveToStorage() {
         expertisen: document.getElementById('expertisen').value,
         betreibung: document.getElementById('betreibung').value,
         honorarVereinbarung: document.getElementById('honorar-vereinbarung').value,
+        honorarEigen1: document.getElementById('honorar-eigen-1')?.value ?? '',
+        honorarEigen2: document.getElementById('honorar-eigen-2')?.value ?? '',
+        honorarEigen3: document.getElementById('honorar-eigen-3')?.value ?? '',
         schlichtungAktiv: document.getElementById('schlichtung-aktiv').checked,
         aussergerichtlichAktiv: document.getElementById('aussergerichtlich-aktiv').checked,
         instanz1Aktiv: document.getElementById('instanz1-aktiv').checked,
         instanz2Aktiv: document.getElementById('instanz2-aktiv').checked,
         instanz3Aktiv: document.getElementById('instanz3-aktiv').checked,
+        mwstAnwenden: document.getElementById('mwst-anwenden')?.checked !== false,
         savedAt: new Date().toISOString()
     };
     try {
@@ -394,7 +432,9 @@ function saveToStorage() {
 
 function loadFromStorage() {
     try {
-        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('cap_tool_data_' + CAP_LANG);
+        const legacyKey = 'cap_tool_data_' + CAP_LANG;
+        const storageKey = localStorage.getItem(STORAGE_KEY) ? STORAGE_KEY : legacyKey;
+        const saved = localStorage.getItem(storageKey);
         if (!saved) return;
 
         const data = JSON.parse(saved);
@@ -402,8 +442,8 @@ function loadFromStorage() {
         // Nur laden wenn nicht älter als 7 Tage
         const savedAt = new Date(data.savedAt);
         const daysDiff = (new Date() - savedAt) / (1000 * 60 * 60 * 24);
-        if (daysDiff > 7) {
-            localStorage.removeItem(STORAGE_KEY);
+        if (!Number.isFinite(daysDiff) || daysDiff < 0 || daysDiff > 7) {
+            localStorage.removeItem(storageKey);
             return;
         }
 
@@ -426,6 +466,14 @@ function loadFromStorage() {
         if (data.betreibung !== undefined) document.getElementById('betreibung').value = data.betreibung;
         if (data.honorarVereinbarung !== undefined) document.getElementById('honorar-vereinbarung').value = data.honorarVereinbarung;
 
+        for (let i = 1; i <= 3; i++) {
+            const input = document.getElementById('honorar-eigen-' + i);
+            if (input && data['honorarEigen' + i] !== undefined) input.value = data['honorarEigen' + i];
+        }
+
+        const vat = document.getElementById('mwst-anwenden');
+        if (vat) vat.checked = data.mwstAnwenden !== false;
+
         // Checkboxen
         document.getElementById('schlichtung-aktiv').checked = data.schlichtungAktiv !== false;
         document.getElementById('aussergerichtlich-aktiv').checked = data.aussergerichtlichAktiv !== false;
@@ -434,10 +482,9 @@ function loadFromStorage() {
         document.getElementById('instanz3-aktiv').checked = data.instanz3Aktiv === true;
 
         // UI aktualisieren
-        if (data.aussergerichtlichAktiv === false) document.getElementById('aussergerichtlich-content').classList.add('collapsed');
-        if (data.instanz1Aktiv === false) document.getElementById('instanz1-content').classList.add('collapsed');
-        if (data.instanz2Aktiv !== undefined) document.getElementById('instanz2-content').classList.remove('collapsed');
-        if (data.instanz3Aktiv !== undefined) document.getElementById('instanz3-content').classList.remove('collapsed');
+        for (const section of ['aussergerichtlich', 'instanz1', 'instanz2', 'instanz3']) {
+            document.getElementById(section + '-content').classList.toggle('collapsed', !document.getElementById(section + '-aktiv').checked);
+        }
 
     } catch (e) {
         console.warn('Fehler beim Laden:', e);

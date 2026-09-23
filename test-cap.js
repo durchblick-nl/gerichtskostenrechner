@@ -303,6 +303,25 @@ for (const code of Object.keys(CAP_DATA.kantone)) {
     }
     test('Italienische Kantonsnamen sind für alle 26 Kantone verfügbar', Object.values(CAP_DATA.kantone).every(c => c.name.it && c.methodik.it));
 }
+
+for (const claim of [29999.99, 30000]) {
+    const params = { kanton: 'GL', rechtsgebiet: 'arbeitsrecht', streitwert1: claim };
+    const result = calc(params);
+    test(`GL ${claim}: keine kantonale PKE`, result.instanz1.pke === 0 && result.instanz2.pke === 0);
+    test(`GL ${claim}: eigene Honorare und Bundesgerichts-PKE bleiben`, result.instanz1.anwaltshonorar.berechnet > 0 && result.instanz3.pke > 0);
+    test(`GL ${claim}: alle Szenarien verwenden korrigierte PKE`, approx(result.szenarien.unterliegen - result.szenarien.obsiegen, result.nachweis.summen.volleGerichtskosten + result.instanz3.pke));
+}
+test('GL oberhalb Grenze: keine automatische PKE-Befreiung', calc({kanton:'GL',rechtsgebiet:'arbeitsrecht',streitwert1:30000.01}).instanz2.pke > 0);
+test('GL anderer Rechtsbereich: PKE bleibt', calc({kanton:'GL',rechtsgebiet:'standard'}).instanz1.pke > 0);
+test('ZH Arbeitsrecht: GL-Regel wird nicht übertragen', calc({kanton:'ZH',rechtsgebiet:'arbeitsrecht'}).instanz1.pke > 0);
+for (const lang of ['de','fr','it']) test(`${lang}: GL-Rechtsgrundlage im gemeinsamen Web/PDF-Hinweis`, CAPProvenance.limitations({...baseParams,kanton:'GL',rechtsgebiet:'arbeitsrecht'},lang).some(t=>t.includes('GL EG ZPO')));
+const tariffReview = require('./scripts/cap-tariff-review.js');
+test('Prüfregister deckt genau die unterstützten Kantone ab', Object.keys(tariffReview).sort().join() === Object.keys(CAP_DATA.kantone).sort().join());
+for (const [code, review] of Object.entries(tariffReview)) {
+    test(`${code}: drei Sprachen und expliziter Teilprüfungsstatus`, ['de','fr','it'].every(lang => review.summary[lang]?.length > 30) && review.status === 'partial_review');
+    test(`${code}: getrennte Rechtsquellen für Gericht und Parteientschädigung`, review.sources.some(s=>['court','courtAndPartyCompensation'].includes(s.kind)) && review.sources.some(s=>['lawyer','courtAndPartyCompensation'].includes(s.kind)));
+    test(`${code}: Quellen haben Vorschrift, Fassung und HTTPS-Adresse`, review.sources.every(s=>s.provisions && s.version && s.url.startsWith('https://')));
+}
 console.log('\n=== ERGEBNIS ===');
 console.log(`${passed} bestanden, ${failed} fehlgeschlagen`);
 

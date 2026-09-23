@@ -1,6 +1,14 @@
 /** Shared, explicit DE/FR/IT labels for the CAP form and its exports. */
 const CAPLocale = {
     sourceVersion(source, lang) {
+        if (source.version) {
+            return source.version
+                .replace('Aktuelle Version in Kraft seit:', this.pick(lang, 'Aktuelle Version in Kraft seit:', 'Version actuelle en vigueur depuis le:', 'Versione attuale in vigore dal:'))
+                .replace('Aktuelle Fassung in Vollzug seit:', this.pick(lang, 'Aktuelle Fassung in Vollzug seit:', 'Version actuelle applicable depuis le:', 'Versione attuale applicabile dal:'))
+                .replace('Beschlussdatum:', this.pick(lang, 'Beschlussdatum:', 'date de décision:', 'data della decisione:'))
+                .replace('Erlassdatum:', this.pick(lang, 'Erlassdatum:', 'date d’adoption:', 'data di adozione:'))
+                .replace('bis:', this.pick(lang, 'bis:', 'jusqu’au:', 'fino al:'));
+        }
         const value = source.law_version;
         if (!value) return this.pick(lang, 'Datum nicht bestätigt', 'date non confirmée', 'data non confermata');
         if (value.startsWith('PDF 01.01.2011')) return this.pick(lang, 'PDF 01.01.2011; aktuelle Fassung nicht abschliessend bestätigt', 'PDF 01.01.2011; version actuelle non confirmée', 'PDF 01.01.2011; versione attuale non confermata');
@@ -264,7 +272,8 @@ const CAPLocale = {
         "canton": "Kanton",
         "dataBasis": "Datenqualität",
         "procedure": "Verfahrensart",
-        "ordinary": "Ordentliches/vereinfachtes Verfahren",
+        "ordinary": "Ordentliches Verfahren",
+        "simplified": "Vereinfachtes Verfahren",
         "summary": "Summarisches Verfahren",
         "legalArea": "Rechtsgebiet",
         "disputeValue": "Streitwert",
@@ -314,7 +323,7 @@ const CAPLocale = {
         "proofSelectedTotal": "ausgewähltes Total",
         "proofTotal": "Summenprüfung",
         "legalBasisLabel": "Rechtlicher Rahmen",
-        "legalBasis": "Art. 95 bis 106 ZPO regeln Prozesskosten und Kostenverteilung; Art. 113 ZPO regelt kostenlose Schlichtung, Art. 114 die Gerichtskostenbefreiung im Entscheidverfahren. Seit 1. Januar 2025 ist der Vorschuss nach Art. 98 ZPO grundsätzlich auf die Hälfte der mutmasslichen Gerichtskosten begrenzt. Anwaltsleistungen werden mit 8,1% MWST modelliert.",
+        "legalBasis": "Art. 95 bis 106 ZPO regeln Prozesskosten und Kostenverteilung; Art. 113 ZPO regelt kostenlose Schlichtung, Art. 114 die Gerichtskostenbefreiung im Entscheidverfahren. Seit 1. Januar 2025 ist der Vorschuss nach Art. 98 ZPO grundsätzlich auf die Hälfte der mutmasslichen Gerichtskosten begrenzt. Eigene Anwaltsleistungen werden gemäss Auswahl mit 8,1% oder 0% MWST modelliert.",
         "federalSources": [
             {
                 "label": "ZPO",
@@ -341,7 +350,7 @@ const CAPLocale = {
         "footerLabel": "CAP | Prozesskostenanalyse",
         "dataStatus": "CAP-Basis 2016 | Validierung unvollständig",
         "page": "Seite",
-        "dataDate": "14.08.2026"
+        "dataDate": "23.09.2026"
     },
     "fr": {
         "legalProtection": "Protection juridique",
@@ -356,7 +365,8 @@ const CAPLocale = {
         "canton": "Canton",
         "dataBasis": "Qualité des données",
         "procedure": "Type de procédure",
-        "ordinary": "Procédure ordinaire/simplifiée",
+        "ordinary": "Procédure ordinaire",
+        "simplified": "Procédure simplifiée",
         "summary": "Procédure sommaire",
         "legalArea": "Domaine juridique",
         "disputeValue": "Valeur litigieuse",
@@ -406,7 +416,7 @@ const CAPLocale = {
         "proofSelectedTotal": "total sélectionné",
         "proofTotal": "Contrôle du total",
         "legalBasisLabel": "Cadre juridique",
-        "legalBasis": "Les art. 95 à 106 CPC règlent les frais et leur répartition; l’art. 113 CPC règle la conciliation gratuite et l’art. 114 l’exonération des frais de décision. Depuis le 1er janvier 2025, l’avance selon l’art. 98 CPC est en principe limitée à la moitié des frais judiciaires présumés. Les prestations d’avocat sont modélisées avec une TVA de 8,1%.",
+        "legalBasis": "Les art. 95 à 106 CPC règlent les frais et leur répartition; l’art. 113 CPC règle la conciliation gratuite et l’art. 114 l’exonération des frais de décision. Depuis le 1er janvier 2025, l’avance selon l’art. 98 CPC est en principe limitée à la moitié des frais judiciaires présumés. Les prestations de son avocat sont modélisées avec 8,1% ou 0% de TVA selon sélection.",
         "federalSources": [
             {
                 "label": "CPC",
@@ -433,7 +443,7 @@ const CAPLocale = {
         "footerLabel": "CAP | Estimation des frais de procédure",
         "dataStatus": "Base CAP 2016 | Validation incomplète",
         "page": "Page",
-        "dataDate": "14.08.2026"
+        "dataDate": "23.09.2026"
     },
     "it": {
         "legalProtection": "Protezione giuridica",
@@ -448,7 +458,8 @@ const CAPLocale = {
         "canton": "Cantone",
         "dataBasis": "Qualità dei dati",
         "procedure": "Tipo di procedura",
-        "ordinary": "Procedura ordinaria/semplificata",
+        "ordinary": "Procedura ordinaria",
+        "simplified": "Procedura semplificata",
         "summary": "Procedura sommaria",
         "legalArea": "Settore giuridico",
         "disputeValue": "Valore litigioso",
@@ -498,7 +509,7 @@ const CAPLocale = {
         "proofSelectedTotal": "totale selezionato",
         "proofTotal": "Verifica del totale",
         "legalBasisLabel": "Quadro giuridico",
-        "legalBasis": "Gli art. 95-106 CPC disciplinano le spese giudiziarie e la loro ripartizione; l’art. 113 CPC disciplina la conciliazione gratuita e l’art. 114 l’esenzione dalle spese processuali nella procedura decisionale. Dal 1° gennaio 2025 l’anticipo secondo l’art. 98 CPC è di norma limitato alla metà delle spese processuali presumibili. Le prestazioni legali sono stimate con IVA dell’8,1%.",
+        "legalBasis": "Gli art. 95-106 CPC disciplinano le spese giudiziarie e la loro ripartizione; l’art. 113 CPC disciplina la conciliazione gratuita e l’art. 114 l’esenzione dalle spese processuali nella procedura decisionale. Dal 1° gennaio 2025 l’anticipo secondo l’art. 98 CPC è di norma limitato alla metà delle spese processuali presumibili. Le prestazioni del proprio avvocato sono stimate con IVA dell’8,1% oppure 0% secondo selezione.",
         "federalSources": [
             {
                 "label": "CPC",
@@ -525,7 +536,7 @@ const CAPLocale = {
         "footerLabel": "CAP - Analisi delle spese processuali",
         "dataStatus": "Base CAP 2016 - Verifica incompleta",
         "page": "Pagina",
-        "dataDate": "14.08.2026"
+        "dataDate": "23.09.2026"
     }
 },
 };

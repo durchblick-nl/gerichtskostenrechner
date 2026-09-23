@@ -674,7 +674,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="../css/cap-tool.css?v=20260923-1">
+    <link rel="stylesheet" href="../css/cap-tool.css?v=20260923-3">
 </head>
 <body>
     <div class="cap-container">
@@ -724,7 +724,8 @@
                 <div class="form-group">
                     <label for="verfahrensart">Tipo di procedura</label>
                     <select id="verfahrensart">
-                        <option value="ordentlich">Procedura ordinaria / semplificata</option>
+                        <option value="ordentlich">Procedura ordinaria</option>
+                        <option value="vereinfacht">Procedura semplificata</option>
                         <option value="summarisch">Procedura sommaria</option>
                     </select>
                 </div>
@@ -774,6 +775,12 @@
                     <input type="number" id="streitwert3" value="50000" min="0" step="any">
                 </div>
             </div>
+
+<div class="form-grid"><div class="form-group"><label for="honorar-eigen-1">Onorario proprio netto · 1 (CHF)</label><input type="number" id="honorar-eigen-1" min="0" step="any" aria-describedby="honorar-eigen-help"></div>
+<div class="form-group"><label for="honorar-eigen-2">Onorario proprio netto · 2 (CHF)</label><input type="number" id="honorar-eigen-2" min="0" step="any" aria-describedby="honorar-eigen-help"></div>
+<div class="form-group"><label for="honorar-eigen-3">Onorario proprio netto · 3 (CHF)</label><input type="number" id="honorar-eigen-3" min="0" step="any" aria-describedby="honorar-eigen-help"></div></div>
+<p class="help-text" id="honorar-eigen-help">Vuoto: stima CAP storica. Un importo (anche 0) sostituisce la stima e il supplemento di prima istanza. Si aggiungono spese del 3% e IVA selezionata. Le ripetibili alla controparte restano indipendenti.</p>
+<div class="form-group"><label><input type="checkbox" id="mwst-anwenden" checked> Applicare IVA dell’8,1% ai costi del proprio avvocato</label><p class="help-text">Disattivare senza assoggettamento o con deduzione integrale; nessuna verifica fiscale automatica.</p></div>
 
             <div class="warning-box" id="streitwert-warning">
                 <strong>Avvertenza art. 199 CPC:</strong> Per un valore litigioso di almeno CHF 100’000, le parti possono rinunciare di comune accordo alla conciliazione. Ciò può ridurre tempi e costi.
@@ -987,13 +994,15 @@
                         <span class="result-amount" id="r-ag-spesen">CHF 0.00</span>
                     </div>
                     <div class="result-row">
-                        <span>IVA (8.1%)</span>
+                        <span>IVA (secondo selezione)</span>
                         <span class="result-amount" id="r-ag-mwst">CHF 0.00</span>
                     </div>
                     <div class="result-row">
                         <span>Conciliazione</span>
                         <span class="result-amount" id="r-ag-schlichtung">CHF 0.00</span>
                     </div>
+<div class="result-row"><span>Perizie</span><span class="result-amount" id="r-ag-expertisen">CHF 0.00</span></div>
+<div class="result-row"><span>Esecuzione</span><span class="result-amount" id="r-ag-betreibung">CHF 0.00</span></div>
                     <div class="result-row total">
                         <span>Totale</span>
                         <span class="result-amount" id="r-ag-total">CHF 0.00</span>
@@ -1008,7 +1017,7 @@
                         <span class="result-amount" id="r-i1-gericht">CHF 0.00</span>
                     </div>
                     <div class="result-row">
-                        <span>Onorario (modello)</span>
+                        <span>Onorario proprio</span>
                         <span class="result-amount" id="r-i1-honorar">CHF 0.00</span>
                     </div>
                     <div class="result-row">
@@ -1040,6 +1049,7 @@
                         <span>Spese accessorie + IVA</span>
                         <span class="result-amount" id="r-i2-nebenkosten">CHF 0.00</span>
                     </div>
+<div class="result-row"><span>Ripetibili (scenario scelto)</span><span class="result-amount" id="r-i2-pke">CHF 0.00</span></div>
                     <div class="result-row total">
                         <span>Totale</span>
                         <span class="result-amount" id="r-i2-total">CHF 0.00</span>
@@ -1061,6 +1071,7 @@
                         <span>Spese accessorie + IVA</span>
                         <span class="result-amount" id="r-i3-nebenkosten">CHF 0.00</span>
                     </div>
+<div class="result-row"><span>Ripetibili (scenario scelto)</span><span class="result-amount" id="r-i3-pke">CHF 0.00</span></div>
                     <div class="result-row total">
                         <span>Totale</span>
                         <span class="result-amount" id="r-i3-total">CHF 0.00</span>
@@ -1118,7 +1129,7 @@
 
             <!-- Kostenaufschlüsselung Balken -->
             <h4 style="margin: 25px 0 10px; color: var(--primary);">Composizione dei costi</h4>
-            <div class="cost-bars">
+            <div class="cost-bars"><div class="cost-bar-row"><span class="cost-bar-label">Altri costi</span><div class="cost-bar-container"><div class="cost-bar-fill spesen" id="bar-weitere" style="width:0%"></div><span class="cost-bar-value" id="bar-weitere-val">CHF 0.00</span></div></div>
                 <div class="cost-bar-row">
                     <span class="cost-bar-label">Spese processuali</span>
                     <div class="cost-bar-container">
@@ -1181,17 +1192,17 @@
             <p class="source-intro" id="source-hint">Il calcolo unisce le curve storiche CAP a parametri legali e modelli cantonali indicativi chiaramente segnalati. I collegamenti rimandano a fonti giuridiche ufficiali.</p>
             <div class="method-overview">
                 <div><strong>Che cosa viene calcolato?</strong><span>Spese processuali, propri costi legali, spese accessorie, IVA ed eventuali ripetibili per le istanze selezionate.</span></div>
-                <div><strong>Come viene determinato l’importo?</strong><span>Valore litigioso e procedura selezionano una curva storica. Tra le soglie si interpola linearmente. I tre criteri determinano l’importo nella fascia del modello, che non è una fascia tariffaria legale convalidata.</span></div>
+                <div><strong>Come viene determinato l’importo?</strong><span>Valore litigioso e procedura selezionano una fascia legale di base verificata singolarmente oppure una curva CAP storica. Solo le curve storiche sono interpolate tra soglie. I tre criteri determinano la scelta nella fascia come ipotesi del modello. Gli onorari propri netti inseriti sostituiscono la relativa stima CAP.</span></div>
                 <div><strong>Quale base di dati si applica?</strong><span>Le curve Excel, le curve integrate e i modelli indicativi sono distinti esplicitamente per il cantone selezionato.</span></div>
-                <div><strong>Quanto è aggiornato il calcolo?</strong><span>Correzione parziale del 23.09.2026: verifica dei dati e dei limiti, nessuna conciliazione sommaria ed esenzioni cantonali per i settori proposti. La verifica completa delle tariffe storiche CAP resta aperta. IVA: 8,1%.</span></div>
+                <div><strong>Quanto è aggiornato il calcolo?</strong><span>Stato al 23.09.2026: documentati tutti i 26 cantoni, senza convalida giuridica completa. Applicate alcune fasce di base BE, TI e VS e alcune esenzioni. Ogni voce indica la provenienza effettiva; altre tariffe e norme speciali restano aperte. IVA propria secondo selezione: 8,1% oppure 0%.</span></div>
             </div>
             <h3 class="source-subtitle">Diritto federale</h3>
             <ul class="federal-sources" id="federal-sources"></ul>
             <h3 class="source-subtitle">Tutti i 26 cantoni</h3>
             <ul class="canton-sources" id="canton-sources"></ul>
-            <div class="method-note" id="source-method"><strong>Metodo:</strong> I dieci cantoni CAP originari usano curve estratte dal file Excel. TI, VD e VS contengono una stima supplementare segnalata per gli onorari nella procedura sommaria. Gli altri sedici cantoni sono modelli indicativi basati sulla curva CAP zurighese e su un fattore documentato. Non sono preventivi vincolanti di un tribunale.</div>
+            <div class="method-note" id="source-method"><strong>Metodo:</strong> Ogni voce del dettaglio indica la provenienza: inserimento proprio, fascia legale con fonte o stima CAP storica. Dieci cantoni utilizzano curve Excel e sedici una curva zurighese con fattore cantonale del modello. Le fasce verificate sostituiscono solo le voci indicate espressamente; non convalidano le altre curve.</div>
             <div class="method-note">
-                <strong>Limiti importanti:</strong> Non sono compresi in particolare prove, traduzioni, perizie giudiziarie, trasferte, supplementi particolari, gratuito patrocinio e decisioni discrezionali divergenti. Dal 1° gennaio 2025 l’anticipo secondo l’art. 98 CPC è di norma limitato alla metà delle spese processuali presumibili; ciò non modifica le spese definitive. Le prestazioni legali sono stimate con IVA dell’8,1%.
+                <strong>Limiti importanti:</strong> Non sono compresi in particolare prove, traduzioni, perizie giudiziarie, trasferte, supplementi particolari, gratuito patrocinio e decisioni discrezionali divergenti. Dal 1° gennaio 2025 l’anticipo secondo l’art. 98 CPC è di norma limitato alla metà delle spese processuali presumibili; ciò non modifica le spese definitive. Le prestazioni del proprio avvocato sono stimate con IVA dell’8,1% oppure 0% secondo selezione.
             </div>
         </section>
 
@@ -1214,13 +1225,15 @@
     <!-- jsPDF für PDF-Export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
     <script src="../scripts/utils.js"></script>
-    <script src="../scripts/cap-data.js?v=20260923-1"></script>
-    <script src="../scripts/cap-i18n.js?v=20260923-1"></script>
-    <script src="../scripts/cap-provenance.js?v=20260923-1"></script>
-    <script src="../scripts/cap-ui.js?v=20260923-1"></script>
-    <script src="../scripts/cap-calculator.js?v=20260923-1"></script>
+    <script src="../scripts/cap-data.js?v=20260923-3"></script>
+    <script src="../scripts/cap-i18n.js?v=20260923-3"></script>
+    <script src="../scripts/cap-tariff-corrections.js?v=20260923-3"></script>
+    <script src="../scripts/cap-tariff-review.js?v=20260923-3"></script>
+    <script src="../scripts/cap-provenance.js?v=20260923-3"></script>
+    <script src="../scripts/cap-ui.js?v=20260923-3"></script>
+    <script src="../scripts/cap-calculator.js?v=20260923-3"></script>
     <script src="../scripts/cap-fonts.js?v=20260814-4"></script>
-    <script src="../scripts/cap-pdf.js?v=20260923-1"></script>
-    <script src="../scripts/cap-app.js?v=20260923-1"></script>
+    <script src="../scripts/cap-pdf.js?v=20260923-3"></script>
+    <script src="../scripts/cap-app.js?v=20260923-3"></script>
 </body>
 </html>

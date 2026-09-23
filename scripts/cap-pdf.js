@@ -1,5 +1,6 @@
 if (typeof module !== 'undefined' && module.exports) {
     global.CAPLocale = require('./cap-i18n.js');
+    global.CAPTariffReview = require('./cap-tariff-review.js');
     global.CAPCalculator = require('./cap-calculator.js');
 }
 /**
@@ -72,7 +73,7 @@ const CAPPdfExport = {
         const cantonName = result.kantonName[lang] || result.kantonName.de;
         y = this.addTable(doc, [
             [texts.canton, cantonName],
-            [texts.procedure, params.verfahrensart === 'summarisch' ? texts.summary : texts.ordinary],
+            [texts.procedure, params.verfahrensart === 'summarisch' ? texts.summary : params.verfahrensart === 'vereinfacht' ? CAPLocale.pick(lang, 'Vereinfachtes Verfahren', 'Procédure simplifiée', 'Procedura semplificata') : texts.ordinary],
             [texts.legalArea, this.getRechtsgebietText(params.rechtsgebiet, lang)],
             [texts.disputeValue, fmt(params.streitwert1)],
             [texts.utilizationRate, Math.round(result.ausschoepfung) + '%'],
@@ -80,17 +81,19 @@ const CAPPdfExport = {
         ], 16, y);
         y += 8;
 
-        if (result.aussergerichtlich.total > 0) {
+        if (result.nachweis.eingaben.aussergerichtlichAktiv) {
             y = this.ensureSpace(doc, y, 58);
             y = this.addSectionHeader(doc, texts.extrajudicial, y);
             const rows = [
+                [CAPLocale.pick(lang, 'Stunden × Stundenansatz', 'Heures × taux horaire', 'Ore × tariffa oraria'), `${result.nachweis.eingaben.stundenAnwalt} × ${fmt(result.nachweis.eingaben.stundenansatz)}`],
                 [texts.attorneyFees, fmt(result.aussergerichtlich.honorarAnwalt)],
-                [texts.expenses + ' (3%)', fmt(result.aussergerichtlich.spesen)],
-                [texts.vat + ' (8.1%)', fmt(result.aussergerichtlich.mwst)],
+                [`${texts.expenses} (${result.nachweis.saetze.spesen * 100}%)`, fmt(result.aussergerichtlich.spesen)],
+                [`${texts.vat} (${result.nachweis.saetze.mwst * 100}%)`, fmt(result.aussergerichtlich.mwst)],
                 [texts.conciliation, fmt(result.aussergerichtlich.schlichtung)]
             ];
             if (result.aussergerichtlich.expertisen > 0) rows.push([texts.expertises, fmt(result.aussergerichtlich.expertisen)]);
             if (result.aussergerichtlich.betreibung > 0) rows.push([texts.enforcement, fmt(result.aussergerichtlich.betreibung)]);
+            if (result.aussergerichtlich.weitereKosten > 0) rows.push([CAPLocale.pick(lang, 'Weitere Kosten', 'Autres frais', 'Altri costi'), fmt(result.aussergerichtlich.weitereKosten)]);
             y = this.addTable(doc, rows, 16, y);
             y = this.addTotalLine(doc, texts.subtotal, fmt(result.aussergerichtlich.total), y);
             y += 8;
@@ -108,7 +111,9 @@ const CAPPdfExport = {
 
         y = this.ensureSpace(doc, y, 75);
         y = this.addSectionHeader(doc, texts.calculationBasis, y);
-        const sourceTitle = result.quelle && result.quelle.title ? result.quelle.title : texts.notAvailable;
+        const tariffReview = typeof CAPTariffReview !== 'undefined' && CAPTariffReview[result.kanton];
+        const reviewedCourt = tariffReview?.sources.find(source => ['court', 'courtAndPartyCompensation'].includes(source.kind));
+        const sourceTitle = reviewedCourt?.title || result.quelle?.title || texts.notAvailable;
         y = this.addTable(doc, [
             [texts.dataBasis, this.getDataQualityText(result.datenqualitaet, lang)],
             [texts.tariffSource, sourceTitle],
@@ -122,11 +127,18 @@ const CAPPdfExport = {
         if (method) y = this.addNote(doc, texts.methodLabel, method, y);
         y = this.addLimitations(doc, CAPProvenance.limitationNotes(params, lang), y + 4, lang);
         y = this.addSectionHeader(doc, CAPLocale.pick(lang, 'Quellen und Rechtsrahmen', 'Sources et cadre juridique', "Fonti e quadro giuridico"), this.ensureSpace(doc, y + 6, 40));
-        if (result.quelle && result.quelle.url) y = this.addSourceLink(doc, result.quelle.url, y);
-        if (result.quelle?.source_checked_at) {
+        if (!tariffReview && result.quelle && result.quelle.url) y = this.addSourceLink(doc, result.quelle.url, y);
+        if (!tariffReview && result.quelle?.source_checked_at) {
             const source = result.quelle;
             const description = CAPLocale.pick(lang, `${source.provisions}. Gefundene Fassung: ${CAPLocale.sourceVersion(source, lang)}. Abgerufen am ${source.source_checked_at}. Stichprobe der Gerichtsgebühren; Honorare nicht vollständig validiert.`, `${source.provisions}. Version trouvée: ${CAPLocale.sourceVersion(source, lang)}. Consultée le ${source.source_checked_at}. Contrôle ponctuel des frais judiciaires; les honoraires ne sont pas entièrement validés.`, `${source.provisions}. Versione reperita: ${CAPLocale.sourceVersion(source, lang)}. Consultata il ${source.source_checked_at}. Controllo a campione delle spese processuali; onorari non interamente verificati.`);
             y = this.addNote(doc, texts.source, description, y);
+        }
+        if (tariffReview) {
+            y = this.addNote(doc, CAPLocale.pick(lang, 'Kantonale Tarifprüfung · 23.09.2026', 'Examen cantonal des tarifs · 23.09.2026', 'Esame cantonale delle tariffe · 23.09.2026'), tariffReview.summary[lang], y + 4);
+            for (const source of tariffReview.sources) {
+                y = this.addSourceLink(doc, source.url, y, source.title);
+                y = this.addNote(doc, source.provisions, CAPLocale.sourceVersion(source, lang), y);
+            }
         }
         y = this.addNote(doc, texts.legalBasisLabel, texts.legalBasis, y + 2);
         texts.federalSources.forEach(source => {
@@ -266,22 +278,24 @@ const CAPPdfExport = {
     },
 
     addInstance(doc, instance, title, y, fmt, texts, allowAdditionalFee) {
-        if (!instance.aktiv || instance.total <= 0) return y;
+        if (!instance.aktiv) return y;
         y = this.ensureSpace(doc, y, 65);
         y = this.addSectionHeader(doc, title, y);
         const courtCosts = instance.gerichtskostenFaktor < 1
             ? `${fmt(instance.gerichtskostenEffektiv)} (${texts.reducedCourtCosts})`
             : fmt(instance.gerichtskostenEffektiv);
         const rows = [
+            [texts.disputeValue, fmt(instance.streitwert)],
             [texts.courtCosts, courtCosts],
             instance.gerichtskosten.nachweis?.methode === 'gesetzliche_befreiung'
                 ? [texts.legalBasisLabel, `Art. ${instance.gerichtskosten.nachweis.artikel} ${this._lang === 'de' ? 'ZPO' : 'CPC'}`]
-                : [texts.courtCostsRange, `${fmt(instance.gerichtskosten.min)} - ${fmt(instance.gerichtskosten.max)}`],
-            [texts.attorneyFeeTariff, fmt(instance.anwaltshonorar.berechnet)],
-            [texts.attorneyRange, `${fmt(instance.anwaltshonorar.min)} - ${fmt(instance.anwaltshonorar.max)}`]
+                : [instance.gerichtskosten.nachweis?.methode === 'gesetzlicher_grundrahmen' ? CAPLocale.pick(this._lang, 'Gerichtskosten | Grundrahmen', 'Frais judiciaires | cadre de base', 'Spese processuali | fascia di base') : texts.courtCostsRange, `${fmt(instance.gerichtskosten.min)} - ${fmt(instance.gerichtskosten.max)}`],
+            [instance.anwaltshonorar.nachweis?.methode === 'honorar_eingabe' ? CAPLocale.pick(this._lang, 'Eigenes Honorar (Eingabe)', 'Honoraires propres (saisie)', 'Onorario proprio (inserito)') : texts.attorneyFeeTariff, fmt(instance.anwaltshonorar.berechnet)]
         ];
+        if (instance.anwaltshonorar.nachweis?.methode !== 'honorar_eingabe') rows.push([texts.attorneyRange, `${fmt(instance.anwaltshonorar.min)} - ${fmt(instance.anwaltshonorar.max)}`]);
         if (allowAdditionalFee && instance.honorarVereinbarung > 0) rows.push([texts.additionalFees, fmt(instance.honorarVereinbarung)]);
-        rows.push([texts.expensesVat, fmt(instance.spesen + instance.mwst)], [texts.partyCompensation, fmt(instance.pke)]);
+        const pkeIncluded = this._params.erfolgsaussichten !== 'optimistisch';
+        rows.push([texts.expensesVat, fmt(instance.spesen + instance.mwst)], [texts.partyCompensation, pkeIncluded ? fmt(instance.pke) : `${fmt(0)} (${texts.proofExcluded})`]);
         y = this.addTable(doc, rows, 16, y);
         y = this.addTotalLine(doc, texts.subtotal, fmt(instance.total), y);
         return y + 8;
@@ -299,8 +313,16 @@ const CAPPdfExport = {
     },
 
     addTable(doc, rows, x, y) {
-        const rowHeight = 7.5;
         rows.forEach((row, index) => {
+            doc.setFont(this._fontFamily, 'normal');
+            doc.setFontSize(8.7);
+            const label = doc.splitTextToSize(String(row[0]), 82);
+            doc.setFont(this._fontFamily, 'bold');
+            const value = doc.splitTextToSize(String(row[1]), 82);
+            const rowHeight = Math.max(7.5, Math.max(label.length, value.length) * 4 + 3.5);
+            // Reserve the final row with its subtotal; wrapped rows must never
+            // extend into the footer or collide with the next row.
+            y = this.ensureSpace(doc, y, rowHeight + (index === rows.length - 1 ? 9 : 0));
             if (index % 2 === 0) {
                 doc.setFillColor(...this.colors.surface);
                 doc.rect(x, y - 4.8, 178, rowHeight, 'F');
@@ -308,15 +330,16 @@ const CAPPdfExport = {
             doc.setFont(this._fontFamily, 'normal');
             doc.setFontSize(8.7);
             doc.setTextColor(...this.colors.ink);
-            doc.text(String(row[0]), x + 3, y);
+            doc.text(label, x + 3, y, { lineHeightFactor: 4 / (8.7 * 25.4 / 72) });
             doc.setFont(this._fontFamily, 'bold');
-            doc.text(String(row[1]), x + 172, y, { align: 'right', maxWidth: 88 });
+            doc.text(value, x + 172, y, { align: 'right', lineHeightFactor: 4 / (8.7 * 25.4 / 72) });
             y += rowHeight;
         });
         return y;
     },
 
     addTotalLine(doc, label, amount, y) {
+        y = this.ensureSpace(doc, y, 9);
         doc.setFillColor(...this.colors.blueLight);
         doc.rect(16, y - 4.8, 178, 9, 'F');
         doc.setFont(this._fontFamily, 'bold');
@@ -353,20 +376,39 @@ const CAPPdfExport = {
         ].forEach(([title, instance]) => {
             if (!instance.aktiv || !instance.gerichtskosten.nachweis) return;
             const tableKey = instance === result.instanz3 ? 'bundesgericht' : instance === result.instanz2 ? 'berufung_2inst' : this._params.verfahrensart === 'summarisch' ? 'summarisch' : 'ordentlich_1inst';
-            for (const [kind, label, tariff] of [['gerichtskosten', texts.courtCosts, instance.gerichtskosten], ['anwaltshonorare', texts.attorneyFees, instance.anwaltshonorar]]) {
+            const tariffs = [['gerichtskosten', texts.courtCosts, instance.gerichtskosten], ['anwaltshonorare', texts.attorneyFees, instance.anwaltshonorar]];
+            if (instance.pkeTarif) tariffs.push(['parteientschaedigung', texts.partyCompensation, instance.pkeTarif]);
+            for (const [kind, label, tariff] of tariffs) {
                 const t = tariff.nachweis;
-                let detail = (t?.methode === 'gesetzliche_befreiung' ? '' : CAPProvenance.origin(result.kanton, kind, tableKey, this._lang) + ' ') + CAPProvenance.method(t, this._lang);
+                let detail = (t?.methode === 'gesetzliche_befreiung' ? '' : CAPProvenance.origin(result.kanton, kind, tableKey, this._lang, t) + ' ') + CAPProvenance.method(t, this._lang);
+                if (t?.methode === 'gesetzlicher_grundrahmen') {
+                    detail += ` ${fmt(tariff.min)} + ${(t.ausschoepfung * 100).toFixed(2)}% × (${fmt(tariff.max)} - ${fmt(tariff.min)}) = ${fmt(tariff.berechnet)}.`;
+                }
+                if (t?.methode === 'honorar_eingabe') detail += `: ${fmt(tariff.berechnet)}.`;
                 if (t?.untererEintrag) detail += ` ${texts.proofLevels}: ${fmt(t.untereStufe)} / ${fmt(t.obereStufe)}. Min/max: ${fmt(t.untererEintrag.min)} / ${fmt(t.untererEintrag.max)}; ${fmt(t.obererEintrag.min)} / ${fmt(t.obererEintrag.max)}. ${(t.interpolationsfaktor * 100).toFixed(2)}%. ${fmt(tariff.min)} + ${(t.ausschoepfung * 100).toFixed(2)}% × (${fmt(tariff.max)} - ${fmt(tariff.min)}) = ${fmt(tariff.berechnet)}.`;
                 y = this.addNote(doc, title + ' / ' + label, detail, y);
+                if (t?.methode === 'gesetzlicher_grundrahmen' && t.source?.url) y = this.addSourceLink(doc, t.source.url, y, t.source.title);
+                if (kind === 'parteientschaedigung' && ((instance.pkeSpesen || 0) > 0 || (instance.pkeMwst || 0) > 0)) {
+                    y = this.addNote(doc, texts.partyCompensation, `${texts.attorneyFees}: ${fmt(tariff.berechnet)}; ${texts.expenses}: ${fmt(instance.pkeSpesen || 0)}; ${texts.vat}: ${fmt(instance.pkeMwst || 0)}; ${texts.subtotal}: ${fmt(instance.pke)}.`, y);
+                }
             }
             const trace = instance.gerichtskosten.nachweis;
-            const line = (trace.methode === 'gesetzliche_befreiung' ? CAPProvenance.method(trace, this._lang) + ' ' : `${texts.proofLevels}: ${fmt(trace.untereStufe)} - ${fmt(trace.obereStufe)} ` +
-                `(${(trace.interpolationsfaktor * 100).toFixed(1)}%). ` +
-                `${texts.courtCosts}: ${fmt(instance.gerichtskosten.min)} + ${(trace.ausschoepfung * 100).toFixed(1)}% × ` +
-                `(${fmt(instance.gerichtskosten.max)} - ${fmt(instance.gerichtskosten.min)}) = ${fmt(instance.gerichtskosten.berechnet)}; ` +
-                `${texts.proofScenarioFactor} ${(instance.gerichtskostenFaktor * 100).toFixed(0)}% = ${fmt(instance.gerichtskostenEffektiv)}. `) +
-                `${texts.attorneyFees}: ${fmt(instance.anwaltshonorar.berechnet)}; ${texts.expensesVat}: ${fmt(instance.spesen + instance.mwst)}; ` +
-                `${texts.partyCompensation}: ${fmt(instance.pke)} (${instance.gerichtskostenFaktor < 1 ? texts.proofExcluded : texts.proofIncluded}).`;
+            let courtProof;
+            if (trace.methode === 'gesetzliche_befreiung') {
+                courtProof = CAPProvenance.method(trace, this._lang) + ' ';
+            } else {
+                const interpolation = trace.untereStufe != null
+                    ? `${texts.proofLevels}: ${fmt(trace.untereStufe)} - ${fmt(trace.obereStufe)} (${(trace.interpolationsfaktor * 100).toFixed(1)}%). `
+                    : '';
+                courtProof = interpolation + `${texts.courtCosts}: ${fmt(instance.gerichtskosten.berechnet)}; ` +
+                    `${texts.proofScenarioFactor} ${(instance.gerichtskostenFaktor * 100).toFixed(0)}% = ${fmt(instance.gerichtskostenEffektiv)}. `;
+            }
+            const pkeIncluded = result.nachweis.szenario.pkeEnthalten;
+            const line = courtProof +
+                `${texts.attorneyFees}: ${fmt(instance.anwaltshonorar.berechnet)}; ` +
+                (instance.honorarVereinbarung > 0 ? `${texts.additionalFees}: ${fmt(instance.honorarVereinbarung)}; ` : '') +
+                `${texts.expensesVat}: ${fmt(instance.spesen + instance.mwst)}; ` +
+                `${texts.partyCompensation}: ${fmt(pkeIncluded ? instance.pke : 0)} (${pkeIncluded ? texts.proofIncluded : texts.proofExcluded}).`;
             y = this.addNote(doc, title, line, y);
         });
 
@@ -401,29 +443,39 @@ const CAPPdfExport = {
     },
 
     addNote(doc, label, text, y, highlighted = false) {
+        doc.setFont(this._fontFamily, 'bold');
+        doc.setFontSize(8);
+        const labelLines = doc.splitTextToSize(label, 166);
+        doc.setFont(this._fontFamily, 'normal');
+        doc.setFontSize(7.5);
         const lines = doc.splitTextToSize(text, 166);
-        const height = Math.max(13, 8 + lines.length * 4);
+        const extraLabelHeight = Math.max(0, labelLines.length - 1) * 3.5;
+        const height = Math.max(13, 8 + lines.length * 4 + extraLabelHeight);
         y = this.ensureSpace(doc, y, height + 2);
         doc.setFillColor(...(highlighted ? this.colors.blueLight : this.colors.surface));
         doc.roundedRect(16, y, 178, height, 1.5, 1.5, 'F');
         doc.setFont(this._fontFamily, 'bold');
         doc.setFontSize(8);
         doc.setTextColor(...this.colors.blue);
-        doc.text(label, 21, y + 5.5);
+        doc.text(labelLines, 21, y + 5.5);
         doc.setFont(this._fontFamily, 'normal');
         doc.setFontSize(7.5);
         doc.setTextColor(...this.colors.ink);
-        doc.text(lines, 21, y + 10);
+        doc.text(lines, 21, y + 10 + extraLabelHeight);
         return y + height + 3;
     },
 
     addSourceLink(doc, url, y, label = this._texts.source) {
-        y = this.ensureSpace(doc, y, 12);
         doc.setFont(this._fontFamily, 'normal');
         doc.setFontSize(7.2);
         doc.setTextColor(...this.colors.blue);
         const displayUrl = url.replace(/^https?:\/\//, '');
-        const lines = doc.splitTextToSize(`${label}: ${displayUrl}`, 172).slice(0, 2);
+        const lines = doc.splitTextToSize(`${label}: ${displayUrl}`, 172);
+        y = this.ensureSpace(doc, y, lines.length * 4 + 6);
+        // A new page draws its header and changes the active font and colour.
+        doc.setFont(this._fontFamily, 'normal');
+        doc.setFontSize(7.2);
+        doc.setTextColor(...this.colors.blue);
         doc.text(lines, 19, y + 4);
         if (typeof doc.link === 'function') doc.link(19, y, 172, lines.length * 4 + 2, { url });
         return y + lines.length * 4 + 3;

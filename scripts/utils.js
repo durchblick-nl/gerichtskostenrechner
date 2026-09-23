@@ -164,20 +164,40 @@ const ClipboardUtils = {
 
 const DarkMode = {
     STORAGE_KEY: 'darkMode',
+    sessionPreference: null,
+
+    getPreference() {
+        if (this.sessionPreference !== null) return this.sessionPreference;
+        try {
+            return localStorage.getItem(this.STORAGE_KEY);
+        } catch (_) {
+            // Restricted browsers can still follow the system theme.
+            return null;
+        }
+    },
+
+    savePreference(value) {
+        this.sessionPreference = value;
+        try {
+            localStorage.setItem(this.STORAGE_KEY, value);
+        } catch (_) {
+            // Keep the user's choice for this page when persistence is blocked.
+        }
+    },
 
     /**
      * Initialize dark mode (call on page load)
      */
     init() {
         // Check saved preference or system preference
-        const saved = localStorage.getItem(this.STORAGE_KEY);
+        const saved = this.getPreference();
         if (saved === 'true' || (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             this.enable(false);
         }
 
         // Listen for system preference changes
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-            if (localStorage.getItem(this.STORAGE_KEY) === null) {
+            if (this.getPreference() === null) {
                 if (e.matches) {
                     this.enable(false);
                 } else {
@@ -193,7 +213,7 @@ const DarkMode = {
     enable(save = true) {
         document.documentElement.setAttribute('data-theme', 'dark');
         if (save) {
-            localStorage.setItem(this.STORAGE_KEY, 'true');
+            this.savePreference('true');
         }
         this.updateToggleButton();
     },
@@ -204,7 +224,7 @@ const DarkMode = {
     disable(save = true) {
         document.documentElement.removeAttribute('data-theme');
         if (save) {
-            localStorage.setItem(this.STORAGE_KEY, 'false');
+            this.savePreference('false');
         }
         this.updateToggleButton();
     },

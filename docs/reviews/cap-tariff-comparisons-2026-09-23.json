@@ -1,0 +1,1038 @@
+[
+  {
+    "canton": "AG",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "provision": "§7 Abs1",
+    "sourceUrl": "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/662.110",
+    "classification": "matched_base_sample",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "expectedBase": 7770,
+    "model": {
+      "min": 3885,
+      "max": 11655,
+      "computed": 7770
+    },
+    "historicalModel": {
+      "min": 3885,
+      "max": 11655,
+      "computed": 7770
+    }
+  },
+  {
+    "canton": "AG",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "provision": "§3 Abs1 lit.a Ziff6",
+    "sourceUrl": "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/291.150",
+    "classification": "matched_base_sample",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "expectedBase": 12930,
+    "model": {
+      "min": 6465,
+      "max": 19395,
+      "computed": 12930
+    },
+    "historicalModel": {
+      "min": 6465,
+      "max": 19395,
+      "computed": 12930
+    }
+  },
+  {
+    "canton": "AI",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 9300,
+    "officialMax": 15500,
+    "expectedBase": 12400,
+    "provision": "AnwHV Art.10 lit.d / Art.13",
+    "sourceUrl": "https://ai.clex.ch/app/de/texts_of_law/177.410",
+    "classification": "model_range_differs",
+    "modelMin": 6540,
+    "modelMax": 19620,
+    "modelValue": 13080,
+    "conditions": "Grundhonorar ohne Zuschläge; Ermessensabweichungen bleiben vorbehalten",
+    "historicalModel": {
+      "min": 6540,
+      "max": 19620,
+      "computed": 13080
+    }
+  },
+  {
+    "canton": "AR",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 9300,
+    "officialMax": 15500,
+    "expectedBase": 12400,
+    "provision": "Art.9 lit.d / Art.11",
+    "sourceUrl": "https://ar.clex.ch/app/de/texts_of_law/145.53",
+    "classification": "model_range_differs",
+    "modelMin": 6176.666667,
+    "modelMax": 18530,
+    "modelValue": 12353.3333335,
+    "conditions": "Grundhonorar ohne Zuschläge",
+    "historicalModel": {
+      "min": 6176.666667,
+      "max": 18530,
+      "computed": 12353.333333499999
+    }
+  },
+  {
+    "canton": "BE",
+    "kind": "conciliation",
+    "procedure": "conciliation",
+    "claim": 100000,
+    "officialMin": null,
+    "officialMax": null,
+    "provision": "VBRS S.2",
+    "sourceUrl": "https://www.zsg.justice.be.ch/content/dam/zsg_justice/dokumente/de/zivilrecht/vbrs-richtlinien-gerichtsgebuehren-zivil.pdf",
+    "classification": "guideline_mismatch",
+    "expectedBase": 900,
+    "modelActual": 800,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "computed": 800
+    }
+  },
+  {
+    "canton": "BE",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 3900,
+    "officialMax": 23700,
+    "provision": "PKVArt5",
+    "sourceUrl": "https://www.belex.sites.be.ch/app/de/texts_of_law/168.811",
+    "classification": "range_mismatch",
+    "modelMin": 7900,
+    "modelMax": 23700,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 7900,
+      "max": 23700,
+      "computed": 15800
+    }
+  },
+  {
+    "canton": "BE",
+    "kind": "lawyer",
+    "procedure": "berufung_2inst",
+    "claim": 100000,
+    "officialMin": null,
+    "officialMax": 11850,
+    "provision": "PKVArt7; bisheriger Anwalt",
+    "sourceUrl": "https://www.belex.sites.be.ch/app/de/texts_of_law/168.811",
+    "classification": "model_max_above_base_max",
+    "modelMax": 14220,
+    "conditions": "Bisheriger Anwalt, keine ausserordentlichen Zuschläge",
+    "historicalModel": {
+      "min": 2370,
+      "max": 14220,
+      "computed": 8295
+    }
+  },
+  {
+    "canton": "BL",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 30000,
+    "provision": "§8 Abs1 lit.f Ziff2",
+    "sourceUrl": "https://bl.clex.ch/app/de/texts_of_law/170.31",
+    "classification": "mismatch",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "officialMin": 500,
+    "officialMax": 3000,
+    "model": {
+      "min": 2501.666666,
+      "max": 5003.333334,
+      "computed": 3752.5
+    },
+    "historicalModel": {
+      "min": 2501.666666,
+      "max": 5003.333334,
+      "computed": 3752.5
+    }
+  },
+  {
+    "canton": "BL",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "provision": "§7 Abs1 lit.f",
+    "sourceUrl": "https://bl.clex.ch/app/de/texts_of_law/178.112",
+    "classification": "mismatch",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "officialMin": 6000,
+    "officialMax": 10500,
+    "model": {
+      "min": 6903.333334,
+      "max": 20710,
+      "computed": 13806.666667000001
+    },
+    "historicalModel": {
+      "min": 6903.333334,
+      "max": 20710,
+      "computed": 13806.666667000001
+    }
+  },
+  {
+    "canton": "BS",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "provision": "§5 Abs1 GGR",
+    "sourceUrl": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/154.810",
+    "classification": "mismatch",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "officialMin": 3000,
+    "officialMax": 6000,
+    "model": {
+      "min": 2700,
+      "max": 10800,
+      "computed": 6750
+    },
+    "historicalModel": {
+      "min": 2700,
+      "max": 10800,
+      "computed": 6750
+    }
+  },
+  {
+    "canton": "BS",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "provision": "§5 Abs1 HoR",
+    "sourceUrl": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/291.400",
+    "classification": "mismatch",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "officialMin": 4500,
+    "officialMax": 10000,
+    "model": {
+      "min": 4550,
+      "max": 31850,
+      "computed": 18200
+    },
+    "historicalModel": {
+      "min": 4550,
+      "max": 31850,
+      "computed": 18200
+    }
+  },
+  {
+    "canton": "FR",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 75000,
+    "officialMin": 2500,
+    "officialMax": 20000,
+    "provision": "130.16Art2",
+    "sourceUrl": "https://bdlf.fr.ch/app/fr/texts_of_law/130.16",
+    "classification": "range_mismatch",
+    "modelMin": 6040,
+    "modelMax": 12080,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 6040,
+      "max": 12080,
+      "computed": 9060
+    }
+  },
+  {
+    "canton": "FR",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 75000,
+    "officialMin": 50,
+    "officialMax": 3000,
+    "provision": "RJArt22",
+    "sourceUrl": "https://bdlf.fr.ch/app/fr/texts_of_law/130.11",
+    "classification": "model_above_base_max",
+    "modelActual": 9060,
+    "conditions": "Tribunal des prud’hommes, keine besonderen Schwierigkeiten",
+    "historicalModel": {
+      "min": 6040,
+      "max": 12080,
+      "computed": 9060
+    }
+  },
+  {
+    "canton": "FR",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 30000,
+    "officialMin": null,
+    "officialMax": 6000,
+    "provision": "RJArt64(1)b",
+    "sourceUrl": "https://bdlf.fr.ch/app/fr/texts_of_law/130.11",
+    "classification": "model_max_above_base_max",
+    "modelMax": 12000,
+    "conditions": "Vereinfachtes Verfahren, keine Ausnahme/Sondererhöhung",
+    "historicalModel": {
+      "min": 4000,
+      "max": 12000,
+      "computed": 8000
+    }
+  },
+  {
+    "canton": "GE",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 2000,
+    "officialMax": 8000,
+    "provision": "RTFMCArt17",
+    "sourceUrl": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
+    "classification": "model_above_base_max",
+    "modelActual": 10500,
+    "modelMin": 5000,
+    "modelMax": 16000,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 5000,
+      "max": 16000,
+      "computed": 10500
+    }
+  },
+  {
+    "canton": "GE",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 9810,
+    "officialMax": 11990,
+    "provision": "RTFMCArt85",
+    "sourceUrl": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
+    "classification": "sample_range_matches",
+    "expectedBase": 10900,
+    "modelActual": 10900,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 9810,
+      "max": 11990,
+      "computed": 10900
+    }
+  },
+  {
+    "canton": "GE",
+    "kind": "conciliation",
+    "procedure": "conciliation",
+    "claim": 100000,
+    "officialMin": null,
+    "officialMax": null,
+    "provision": "RTFMCArt15",
+    "sourceUrl": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
+    "classification": "sample_matches",
+    "expectedBase": 200,
+    "modelActual": 200,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "computed": 200
+    }
+  },
+  {
+    "canton": "GL",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 500,
+    "officialMax": 10000,
+    "provision": "Art.3 Abs.1 lit.b",
+    "sourceUrl": "https://gesetze.gl.ch/app/de/texts_of_law/III-A.5",
+    "classification": "sample_within_range_not_validation",
+    "modelValue": 7437.5,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 4958.333333,
+      "max": 9916.666667,
+      "computed": 7437.5
+    }
+  },
+  {
+    "canton": "GL",
+    "kind": "partyCompensation",
+    "procedure": "ordentlich_1inst",
+    "claim": 30000,
+    "officialMin": 0,
+    "officialMax": 0,
+    "expectedBase": 0,
+    "provision": "EG ZPO Art.20 Abs.3",
+    "sourceUrl": "https://gesetze.gl.ch/app/de/texts_of_law/III-C.1",
+    "classification": "missing_exemption",
+    "modelValue": 5666.6666665,
+    "legalArea": "arbeitsrecht",
+    "conditions": "Keine mutwillige Prozessführung; eigene Honorare bleiben",
+    "historicalModel": {
+      "min": 2833.333333,
+      "max": 8500,
+      "computed": 5666.666666499999
+    }
+  },
+  {
+    "canton": "GR",
+    "kind": "conciliation",
+    "procedure": "conciliation",
+    "claim": 100000,
+    "officialMin": 100,
+    "officialMax": 500,
+    "provision": "VGZ Art.2 Abs.1",
+    "sourceUrl": "https://www.gr-lex.gr.ch/app/de/texts_of_law/320.210",
+    "classification": "outside_base_range",
+    "modelValue": 1537.5,
+    "conditions": "Gewöhnliche Schlichtung ohne Entscheid/Urteilsvorschlag/besonderen Aufwand",
+    "historicalModel": {
+      "computed": 1537.5
+    }
+  },
+  {
+    "canton": "GR",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 30000,
+    "officialMin": 1000,
+    "officialMax": 8000,
+    "provision": "VGZ Art.4 Abs.1",
+    "sourceUrl": "https://www.gr-lex.gr.ch/app/de/texts_of_law/320.210",
+    "classification": "outside_base_range",
+    "modelValue": 9875,
+    "legalProcedure": "vereinfacht",
+    "conditions": "Einzelrichter ohne besonderen Aufwand; CAP verwendet dieselbe Kurve für ordentlich/vereinfacht",
+    "historicalModel": {
+      "min": 6583.333333,
+      "max": 13166.666668,
+      "computed": 9875.0000005
+    }
+  },
+  {
+    "canton": "JU",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 75000,
+    "officialMin": 4200,
+    "officialMax": 31500,
+    "provision": "DEJArt19(1);176.210.12Art1",
+    "sourceUrl": "https://rsju.jura.ch/fr/viewdocument.html?download=1&id=34172&idn=20021",
+    "classification": "range_mismatch",
+    "modelMin": 6040,
+    "modelMax": 12080,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 6040,
+      "max": 12080,
+      "computed": 9060
+    }
+  },
+  {
+    "canton": "JU",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 75000,
+    "officialMin": 3800,
+    "officialMax": 22900,
+    "provision": "OTarArt13(1)a",
+    "sourceUrl": "https://rsju.jura.ch/fr/viewdocument.html?detectnav=1&download=1&id=27021",
+    "classification": "range_mismatch",
+    "modelMin": 7400,
+    "modelMax": 22200,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 7400,
+      "max": 22200,
+      "computed": 14800
+    }
+  },
+  {
+    "canton": "LU",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "provision": "§5 Abs2 lit.b",
+    "sourceUrl": "https://srl.lu.ch/app/de/texts_of_law/265",
+    "classification": "range_mismatch",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "officialMin": 2500,
+    "officialMax": 8000,
+    "model": {
+      "min": 5000,
+      "max": 8000,
+      "computed": 6500
+    },
+    "historicalModel": {
+      "min": 5000,
+      "max": 8000,
+      "computed": 6500
+    }
+  },
+  {
+    "canton": "LU",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "provision": "§31 Abs1 i.V.m.§5 Abs2 lit.b",
+    "sourceUrl": "https://srl.lu.ch/app/de/texts_of_law/265",
+    "classification": "range_mismatch",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "officialMin": 1875,
+    "officialMax": 12000,
+    "model": {
+      "min": 3750,
+      "max": 12000,
+      "computed": 7875
+    },
+    "historicalModel": {
+      "min": 3750,
+      "max": 12000,
+      "computed": 7875
+    }
+  },
+  {
+    "canton": "NE",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": null,
+    "officialMax": null,
+    "provision": "Art12",
+    "sourceUrl": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf",
+    "classification": "base_mismatch",
+    "expectedBase": 6100,
+    "modelActual": 8750,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 5833.333333,
+      "max": 11666.666667,
+      "computed": 8750
+    }
+  },
+  {
+    "canton": "NE",
+    "kind": "court",
+    "procedure": "summarisch",
+    "claim": 100000,
+    "officialMin": null,
+    "officialMax": null,
+    "provision": "Art13",
+    "sourceUrl": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf",
+    "classification": "base_mismatch",
+    "expectedBase": 3050,
+    "modelActual": 2625,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 1750,
+      "max": 3500,
+      "computed": 2625
+    }
+  },
+  {
+    "canton": "NE",
+    "kind": "conciliation",
+    "procedure": "conciliation",
+    "claim": 100000,
+    "officialMin": null,
+    "officialMax": null,
+    "provision": "Art11",
+    "sourceUrl": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf",
+    "classification": "base_mismatch",
+    "expectedBase": 1300,
+    "modelActual": 615,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "computed": 615
+    }
+  },
+  {
+    "canton": "NE",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": null,
+    "officialMax": 15000,
+    "provision": "Art59",
+    "sourceUrl": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf",
+    "classification": "model_max_above_base_max",
+    "modelMax": 21800,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 7266.666667,
+      "max": 21800,
+      "computed": 14533.333333499999
+    }
+  },
+  {
+    "canton": "NW",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "provision": "Art7 Abs1 Ziff5",
+    "sourceUrl": "https://gesetze.nw.ch/app/de/texts_of_law/261.2",
+    "classification": "mismatch",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "officialMin": 2500,
+    "officialMax": 6000,
+    "model": {
+      "min": 4666.666666,
+      "max": 9333.333334,
+      "computed": 7000
+    },
+    "historicalModel": {
+      "min": 4666.666666,
+      "max": 9333.333334,
+      "computed": 7000
+    }
+  },
+  {
+    "canton": "NW",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "provision": "Art42 Abs1 Ziff5",
+    "sourceUrl": "https://gesetze.nw.ch/app/de/texts_of_law/261.2",
+    "classification": "range_mismatch",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "officialMin": 4000,
+    "officialMax": 13000,
+    "model": {
+      "min": 5813.333334,
+      "max": 17440,
+      "computed": 11626.666667000001
+    },
+    "historicalModel": {
+      "min": 5813.333334,
+      "max": 17440,
+      "computed": 11626.666667000001
+    }
+  },
+  {
+    "canton": "OW",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "provision": "Art12 Abs1 Ziff2 (Kantonsgericht)",
+    "sourceUrl": "https://gdb.ow.ch/app/de/texts_of_law/134.15",
+    "classification": "mismatch",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "officialMin": 2000,
+    "officialMax": 6000,
+    "model": {
+      "min": 4666.666666,
+      "max": 9333.333334,
+      "computed": 7000
+    },
+    "historicalModel": {
+      "min": 4666.666666,
+      "max": 9333.333334,
+      "computed": 7000
+    }
+  },
+  {
+    "canton": "OW",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "provision": "Art35 Abs1 Ziff3",
+    "sourceUrl": "https://gdb.ow.ch/app/de/texts_of_law/134.15",
+    "classification": "mismatch",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "officialMin": 3000,
+    "officialMax": 11000,
+    "model": {
+      "min": 5813.333334,
+      "max": 17440,
+      "computed": 11626.666667000001
+    },
+    "historicalModel": {
+      "min": 5813.333334,
+      "max": 17440,
+      "computed": 11626.666667000001
+    }
+  },
+  {
+    "canton": "SG",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 30000,
+    "officialMin": 500,
+    "officialMax": 6000,
+    "provision": "GKV Art.10 Ziff.121, Art.11",
+    "sourceUrl": "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/941.12",
+    "classification": "outside_base_range",
+    "modelValue": 12000,
+    "conditions": "Kreisgerichtkollegial;kein aussergewöhnlicher Aufwand",
+    "historicalModel": {
+      "min": 4000,
+      "max": 20000,
+      "computed": 12000
+    }
+  },
+  {
+    "canton": "SG",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 30000,
+    "officialMin": 3100,
+    "officialMax": 9300,
+    "expectedBase": 6200,
+    "provision": "HonO Art.14 lit.b,Art.17",
+    "sourceUrl": "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/963.75",
+    "classification": "baseline_formula_differs",
+    "modelValue": 5540,
+    "modelMin": 4155,
+    "modelMax": 6925,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 4155,
+      "max": 6925,
+      "computed": 5540
+    }
+  },
+  {
+    "canton": "SH",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 500,
+    "officialMax": 25000,
+    "provision": "JGArt83Abs1litc",
+    "sourceUrl": "https://rechtsbuch.sh.ch/app/de/texts_of_law/173.200",
+    "classification": "sample_within_range_not_validation",
+    "modelValue": 7875,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 5250,
+      "max": 10500,
+      "computed": 7875
+    }
+  },
+  {
+    "canton": "SO",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 800,
+    "officialMax": 8000,
+    "provision": "§ 145",
+    "sourceUrl": "https://bgs.so.ch/app/de/texts_of_law/615.11",
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 5250,
+      "max": 10500,
+      "computed": 7875
+    }
+  },
+  {
+    "canton": "TG",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 1000,
+    "officialMax": 4000,
+    "provision": "VGG§11Ziff1.1",
+    "sourceUrl": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/638.1",
+    "classification": "outside_base_range",
+    "modelValue": 4375,
+    "conditions": "Ohne besonderen Aufwand",
+    "historicalModel": {
+      "min": 2916.666666,
+      "max": 5833.333333,
+      "computed": 4374.9999995
+    }
+  },
+  {
+    "canton": "TG",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": null,
+    "officialMax": null,
+    "expectedBase": 10000,
+    "provision": "AnwT§5Abs1–2",
+    "sourceUrl": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/176.31",
+    "classification": "baseline_formula_differs",
+    "modelValue": 7266.666667,
+    "conditions": "Neue Instanz ab 01.01.2025, keine Zu-/Abschläge; § 2 Abs. 2 vorbehalten",
+    "historicalModel": {
+      "min": 3633.333334,
+      "max": 10900,
+      "computed": 7266.6666669999995
+    }
+  },
+  {
+    "canton": "TI",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 3000,
+    "officialMax": 8000,
+    "provision": "LTG Art. 7",
+    "sourceUrl": "https://www3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge-piatta/num/137",
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 5000,
+      "max": 8000,
+      "computed": 6500
+    }
+  },
+  {
+    "canton": "TI",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 8000,
+    "officialMax": 15000,
+    "provision": "RTar Art. 11 Abs. 1",
+    "sourceUrl": "https://www3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge-piatta/num/141",
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 8000,
+      "max": 15000,
+      "computed": 11500
+    }
+  },
+  {
+    "canton": "UR",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 2000,
+    "officialMax": 12000,
+    "provision": "Art. 5 Abs. 2 lit. a",
+    "sourceUrl": "https://rechtsbuch.ur.ch/app/de/texts_of_law/2.3232",
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 8749.999999,
+      "max": 17500.000001,
+      "computed": 13125
+    }
+  },
+  {
+    "canton": "UR",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 3500,
+    "officialMax": 15000,
+    "provision": "Art. 28 Abs. 1 lit. d",
+    "sourceUrl": "https://rechtsbuch.ur.ch/app/de/texts_of_law/2.3232",
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 10900.000001,
+      "max": 32700,
+      "computed": 21800.0000005
+    }
+  },
+  {
+    "canton": "VD",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": null,
+    "officialMax": null,
+    "provision": "TFJCArt18",
+    "sourceUrl": "https://www.lexfind.ch/tolv/249849/fr",
+    "classification": "sample_matches",
+    "expectedBase": 7000,
+    "modelActual": 7000,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 7000,
+      "max": 7000,
+      "computed": 7000
+    }
+  },
+  {
+    "canton": "VD",
+    "kind": "court",
+    "procedure": "vereinfacht",
+    "claim": 100000,
+    "officialMin": null,
+    "officialMax": null,
+    "provision": "TFJCArt23",
+    "sourceUrl": "https://www.lexfind.ch/tolv/249849/fr",
+    "classification": "unsupported_procedure",
+    "expectedBase": 5000,
+    "conditions": "VereinfachtesVerfahrenbeiSachgebiets-Ausnahme",
+    "historicalModel": {
+      "min": 7000,
+      "max": 7000,
+      "computed": 7000
+    }
+  },
+  {
+    "canton": "VD",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 3000,
+    "officialMax": 15000,
+    "provision": "TDCArt4",
+    "sourceUrl": "https://www.lexfind.ch/tolv/183367/fr",
+    "classification": "range_mismatch",
+    "modelMin": 6000,
+    "modelMax": 15000,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 6000,
+      "max": 15000,
+      "computed": 10500
+    }
+  },
+  {
+    "canton": "VD",
+    "kind": "lawyer",
+    "procedure": "summarisch",
+    "claim": 100000,
+    "officialMin": 1500,
+    "officialMax": 6000,
+    "provision": "TDCArt6",
+    "sourceUrl": "https://www.lexfind.ch/tolv/183367/fr",
+    "classification": "range_mismatch",
+    "modelMin": 3000,
+    "modelMax": 7500,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 3000,
+      "max": 7500,
+      "computed": 5250
+    }
+  },
+  {
+    "canton": "VS",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 2700,
+    "officialMax": 9600,
+    "provision": "Art16",
+    "sourceUrl": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
+    "classification": "range_mismatch",
+    "modelMin": 4500,
+    "modelMax": 8000,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 4500,
+      "max": 8000,
+      "computed": 6250
+    }
+  },
+  {
+    "canton": "VS",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "officialMin": 9900,
+    "officialMax": 13300,
+    "provision": "Art32",
+    "sourceUrl": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
+    "classification": "range_mismatch",
+    "modelMin": 11100,
+    "modelMax": 13300,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 11100,
+      "max": 13300,
+      "computed": 12200
+    }
+  },
+  {
+    "canton": "VS",
+    "kind": "lawyer",
+    "procedure": "summarisch",
+    "claim": 100000,
+    "officialMin": 9900,
+    "officialMax": 13300,
+    "provision": "Art32(2)",
+    "sourceUrl": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
+    "classification": "model_below_base_min",
+    "modelActual": 6100,
+    "conditions": "VermögensrechtlicherEndentscheid",
+    "historicalModel": {
+      "min": 5550,
+      "max": 6650,
+      "computed": 6100
+    }
+  },
+  {
+    "canton": "VS",
+    "kind": "lawyer",
+    "procedure": "berufung_2inst",
+    "claim": 100000,
+    "officialMin": 3960,
+    "officialMax": 5320,
+    "provision": "Art35(1) i.V.m.Art32;BGer4A_281/2021E3.1.4",
+    "sourceUrl": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
+    "classification": "model_above_base_max",
+    "modelActual": 7320,
+    "modelMin": 6660,
+    "modelMax": 7980,
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 6660,
+      "max": 7980,
+      "computed": 7320
+    }
+  },
+  {
+    "canton": "ZG",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "provision": "§11 Abs1",
+    "sourceUrl": "https://bgs.zg.ch/app/de/texts_of_law/161.7",
+    "classification": "mismatch",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "officialMin": 4000,
+    "officialMax": 6000,
+    "model": {
+      "min": 7291.666666,
+      "max": 14583.333334,
+      "computed": 10937.5
+    },
+    "historicalModel": {
+      "min": 7291.666666,
+      "max": 14583.333334,
+      "computed": 10937.5
+    }
+  },
+  {
+    "canton": "ZG",
+    "kind": "lawyer",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "provision": "§3 Abs1",
+    "sourceUrl": "https://bgs.zg.ch/app/de/texts_of_law/163.4",
+    "classification": "base_mismatch",
+    "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+    "expectedBase": 10900,
+    "model": {
+      "min": 9083.333334,
+      "max": 27250,
+      "computed": 18166.666666999998
+    },
+    "historicalModel": {
+      "min": 9083.333334,
+      "max": 27250,
+      "computed": 18166.666666999998
+    }
+  },
+  {
+    "canton": "ZH",
+    "kind": "court",
+    "procedure": "ordentlich_1inst",
+    "claim": 100000,
+    "expectedBase": 8750,
+    "provision": "§4 Abs.1; ohne Zu-/Abschläge",
+    "sourceUrl": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-211_11-2010_09_08-2011_01_01-087.html",
+    "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall.",
+    "historicalModel": {
+      "min": 5833.333333,
+      "max": 11666.666667,
+      "computed": 8750
+    }
+  }
+]

@@ -1,0 +1,1884 @@
+{
+  "reviewedAt": "2026-09-23",
+  "scope": "26 Kantone: Gerichtskosten, Schlichtung, Parteientschädigung; Grundregeln und ausgewählte Referenzfälle. Bundesgericht nicht erneut geprüft. Keine vollständige Grenzwert- oder Sonderfallvalidierung.",
+  "modelCommit": "ad5058bd74630921cf6b7c98850f7a3652d01994",
+  "cantons": [
+    {
+      "code": "AG",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "url": "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/662.110",
+          "version": "Aktuelle Version in Kraft seit: 01.07.2024 (Beschlussdatum: 19.09.2023)",
+          "pdf": "https://gesetzessammlungen.ag.ch/api/de/versions/3768/pdf_file",
+          "title": "Gebührendekret",
+          "kind": "court",
+          "provisions": "§§ 5–10, 29"
+        },
+        {
+          "url": "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/291.150",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2024 (Beschlussdatum: 19.09.2023)",
+          "pdf": "https://gesetzessammlungen.ag.ch/api/de/versions/3625/pdf_file",
+          "title": "Dekret über die Entschädigung der Anwälte",
+          "kind": "lawyer",
+          "provisions": "§§ 3–8, 13, 17"
+        }
+      ],
+      "checkedScope": "Aktuelle amtliche Texte gelesen: Grundgebühr, Schlichtung, summarisch, kantonale Rechtsmittel; zivilrechtliche Grundentschädigung, Zuschläge/Abzüge, Auslagen, Übergangsrecht.",
+      "findings": [
+        "Gerichtsgrundansatz bei CHF100000: §7 CHF770 +7%=7770; Modellmittel stimmt punktuell. Der Modellrahmen 3885–11655 ist kein wörtlicher gesetzlicher Grundrahmen.",
+        "Anwaltsgrundentschädigung bei CHF100000: §3 CHF6530+6,4%=12930; Modellmittel stimmt punktuell. §6 setzt für zusätzliche Rechtsschriften/Verhandlungen 5–30% fest, §7 gesonderte ausserordentliche Anpassungen; Sliderpunkte sind keine gesetzliche Umsetzung.",
+        "Schlichtung §6 Gericht: 50–300 für Vergleich/Rückzug/Klagebewilligung, 100–500 Urteil/Vorschlag. Zusammenfassung nach Streitwert allein kann diese Erledigungsarten nicht unterscheiden.",
+        "Anwalt: Vollstreckung10–50%, übrige summarische Verfahren25–100% (§3 Abs2); Rechtsmittel50–100% (§8). §13 notwendige Auslagen; Gerichtsbehörde darf Pauschale festsetzen, aber keine generelle3%-Regel im Erlass.",
+        "GebührD §29 stellt für bereits begonnene Vorgänge auf bisheriges Recht ab; Berechnungsdatum reicht zur Tarifversionierung nicht."
+      ],
+      "gaps": [
+        "Nicht sämtliche Stufen/Grenzen abgeglichen. Zivilrechtliche MWST-Praxis zusätzlich klären; §8c inkl.MWST gilt Verwaltungssachen und darf nicht auf Zivilsachen übertragen werden."
+      ],
+      "recommendation": "Kantonsspezifische Grundregeln mit getrennten Verfahrensarten, Instanzen und belegten Anpassungen implementieren; bis dahin als historisches Modell ausweisen. Musterfälle sind keine vollständige Tarifvalidierung.",
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "provision": "§7 Abs1",
+          "sourceUrl": "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/662.110",
+          "classification": "matched_base_sample",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "expectedBase": 7770,
+          "model": {
+            "min": 3885,
+            "max": 11655,
+            "computed": 7770
+          }
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "provision": "§3 Abs1 lit.a Ziff6",
+          "sourceUrl": "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/291.150",
+          "classification": "matched_base_sample",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "expectedBase": 12930,
+          "model": {
+            "min": 6465,
+            "max": 19395,
+            "computed": 12930
+          }
+        }
+      ],
+      "summary": {
+        "de": "Bei CHF 100’000 stimmen die Grundbeträge für Gericht (CHF 7’770) und Anwalt (CHF 12’930) im Einzelvergleich. Summarische Verfahren, Rechtsmittel, Zuschläge und Auslagen müssen jedoch anhand eigener Regeln abgegrenzt werden; die vollständige Tarifprüfung ist damit nicht abgeschlossen.",
+        "fr": "Pour CHF 100’000, les montants de base du tribunal (CHF 7’770) et de l’avocat (CHF 12’930) concordent dans ce seul exemple. Les procédures sommaires, recours, majorations et débours nécessitent des règles distinctes; la validation complète du tarif reste ouverte.",
+        "it": "Per CHF 100’000, gli importi di base del tribunale (CHF 7’770) e dell’avvocato (CHF 12’930) coincidono in questo singolo esempio. Procedure sommarie, impugnazioni, supplementi e spese richiedono regole distinte; la verifica completa della tariffa resta aperta."
+      },
+      "repairs": []
+    },
+    {
+      "code": "AI",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "173.810 Verordnung über die Gebühren der Gerichte",
+          "url": "https://ai.clex.ch/app/de/texts_of_law/173.810",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2024 (Beschlussdatum: 23.10.2023)",
+          "provisions": "Art. 2, 7, 10–16, 27bis",
+          "evidenceUrl": "https://ai.clex.ch/api/de/versions/2244/pdf_file"
+        },
+        {
+          "kind": "lawyer",
+          "title": "177.410 Verordnung über die Honorare der Anwälte",
+          "url": "https://ai.clex.ch/app/de/texts_of_law/177.410",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2024 (Beschlussdatum: 23.10.2023)",
+          "provisions": "Art. 9–14, 25–30, 32a",
+          "evidenceUrl": "https://ai.clex.ch/api/de/versions/2239/pdf_file"
+        }
+      ],
+      "checkedScope": [
+        "Amtliche Gerichtsgebühren: Schlichtung, erste Instanz, Summarverfahren, kantonale Rechtsmittel",
+        "Amtliche Grundlage der Parteientschädigung: Regelstruktur und ausgewählte Referenzwerte, Spesen/MWST soweit belegt"
+      ],
+      "findings": [
+        "AnwHV Art. 10: mittleres Honorar bei CHF 100’000 = 3’600 + 8,8% = CHF 12’400. Grundhonorar ohne Zuschläge nach Art. 13: CHF 9’300–15’500. CAP: CHF 6’540–19’620; bei 50% CHF 13’080. Die Modellgrenzen sind kein gesetzlicher Grundrahmen.",
+        "Gerichtsgebühren unterscheiden Einzel- und Kollegialgericht sowie Streitwerterhöhungen ab CHF 50’000. Der Zürcher Faktor 0,90 bildet diese Auswahl nicht ab.",
+        "Summarhonorar: 10–50%; Rechtsmittel: schriftlich 20–50%, mündlich 40–75%. Spesenpauschale: 4%, höchstens CHF 1’000. MWST wird hinzugefügt."
+      ],
+      "gaps": [
+        "Gerichtstyp, Zuschläge, effektive Auslagen und MWST-Tatbestand fehlen.",
+        "Gerichtskostenrevision 2024: bisherige Regeln für hängige Instanzen; Honorarrevision 2024: neue Regeln auch für hängige Instanzen."
+      ],
+      "recommendation": "Eigene AI-Regeln und getrennte Versionierung für Gerichtskosten und Honorare.",
+      "summary": {
+        "de": "Gerichts- und Honorartarif sind getrennt geprüft. Die aus Zürich abgeleiteten Honorargrenzen entsprechen dem ordentlichen AI-Grundrahmen nicht; Gerichtstyp, Rechtsmittel und Spesen benötigen eigene Regeln.",
+        "fr": "Les tarifs judiciaires et les honoraires ont été examinés séparément. Les limites des honoraires dérivées de Zurich ne correspondent pas au cadre de base ordinaire d’AI; le type de tribunal, les recours et les débours nécessitent des règles propres.",
+        "it": "Le tariffe giudiziarie e gli onorari sono stati esaminati separatamente. I limiti degli onorari derivati da Zurigo non corrispondono alla fascia ordinaria di base di AI; occorrono regole specifiche per tribunale, impugnazioni e spese."
+      },
+      "cases": [
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 9300,
+          "officialMax": 15500,
+          "expectedBase": 12400,
+          "provision": "AnwHV Art.10 lit.d / Art.13",
+          "sourceUrl": "https://ai.clex.ch/app/de/texts_of_law/177.410",
+          "classification": "model_range_differs",
+          "modelMin": 6540,
+          "modelMax": 19620,
+          "modelValue": 13080,
+          "conditions": "Grundhonorar ohne Zuschläge; Ermessensabweichungen bleiben vorbehalten"
+        }
+      ],
+      "repairs": []
+    },
+    {
+      "code": "AR",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "233.3 Verordnung über die Rechtskosten und Entschädigungen in der Zivil- und Strafrechtspflege",
+          "url": "https://ar.clex.ch/app/de/texts_of_law/233.3",
+          "version": "Aktuelle Version in Kraft seit: 01.12.2017 (Beschlussdatum: 25.09.2017)",
+          "provisions": "Art. 4, 13–20",
+          "evidenceUrl": "https://ar.clex.ch/api/de/versions/1197/pdf_file"
+        },
+        {
+          "kind": "lawyer",
+          "title": "145.53 Verordnung über den Anwaltstarif",
+          "url": "https://ar.clex.ch/app/de/texts_of_law/145.53",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2019 (Beschlussdatum: 26.09.2017)",
+          "provisions": "Art. 3, 8–12, 20–22",
+          "evidenceUrl": "https://ar.clex.ch/api/de/versions/1228/pdf_file"
+        }
+      ],
+      "checkedScope": [
+        "Amtliche Gerichtsgebühren: Schlichtung, erste Instanz, Summarverfahren, kantonale Rechtsmittel",
+        "Amtliche Grundlage der Parteientschädigung: Regelstruktur und ausgewählte Referenzwerte, Spesen/MWST soweit belegt"
+      ],
+      "findings": [
+        "Mittleres Honorar bei CHF 100’000: CHF 12’400 (Art. 9); Grundhonorar ohne Zuschläge CHF 9’300–15’500 (Art. 11). CAP: CHF 6’176.67–18’530, bei 50% CHF 12’353.33. Eine nahe Mitte bestätigt die abweichenden Grenzen nicht.",
+        "Schlichtung Art. 13: CHF 50–200 für bis eine Stunde, zusätzlich CHF 100 pro weitere Stunde; ab CHF 100’000 verdoppelbar. CAP CHF 522.75 bei CHF 30’000 setzt eine nicht abgefragte Mehrdauer voraus.",
+        "Summarhonorar 10–50%; schriftliche Rechtsmittel 20–50%, mündliche 40–75%. Effektive Barauslagen nach Art. 22, MWST-Zuschlag nach Art. 3. Keine allgemeine 3%-Pauschale in diesem Tarif."
+      ],
+      "gaps": [
+        "Schlichtungsdauer, Gerichtstyp, mündliche Verhandlung, Zuschläge und effektive Spesen fehlen.",
+        "Sonderverfahren und alle Ausnahmefälle nicht vollständig validiert."
+      ],
+      "recommendation": "AR-Tarif eigenständig abbilden; Schlichtungsdauer und Rechtsmitteltyp erfassen.",
+      "summary": {
+        "de": "Gerichtsgebühren hängen von Gericht und Aufwand ab; die Honorare haben eine eigene Formel. Der Zürcher Faktor bildet insbesondere Grundhonorargrenzen, Schlichtungsdauer und Rechtsmittelabschläge nicht ab.",
+        "fr": "Les frais judiciaires dépendent du tribunal et du travail requis; les honoraires suivent une formule propre. Le facteur zurichois ne reproduit notamment ni les limites des honoraires de base, ni la durée de conciliation, ni les réductions en recours.",
+        "it": "Le spese giudiziarie dipendono dal tribunale e dal lavoro richiesto; gli onorari seguono una formula propria. Il fattore zurighese non riproduce i limiti di base, la durata della conciliazione e le riduzioni per le impugnazioni."
+      },
+      "cases": [
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 9300,
+          "officialMax": 15500,
+          "expectedBase": 12400,
+          "provision": "Art.9 lit.d / Art.11",
+          "sourceUrl": "https://ar.clex.ch/app/de/texts_of_law/145.53",
+          "classification": "model_range_differs",
+          "modelMin": 6176.666667,
+          "modelMax": 18530,
+          "modelValue": 12353.3333335,
+          "conditions": "Grundhonorar ohne Zuschläge"
+        }
+      ],
+      "repairs": []
+    },
+    {
+      "code": "BE",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "VKD BSG161.12",
+          "url": "https://www.belex.sites.be.ch/app/de/texts_of_law/161.12",
+          "version": "01.05.2026",
+          "provisions": "Art.4–8,35–40,44,46"
+        },
+        {
+          "kind": "court-guideline",
+          "title": "VBRS Gebührenrichtlinien Zivil",
+          "url": "https://www.zsg.justice.be.ch/content/dam/zsg_justice/dokumente/de/zivilrecht/vbrs-richtlinien-gerichtsgebuehren-zivil.pdf",
+          "version": "01.01.2026",
+          "provisions": "S.1–5,8"
+        },
+        {
+          "kind": "lawyer",
+          "title": "PKV BSG168.811",
+          "url": "https://www.belex.sites.be.ch/app/de/texts_of_law/168.811",
+          "version": "01.01.2012 (amtliche aktuelle Fassung)",
+          "provisions": "Art.2,5–10"
+        }
+      ],
+      "checkedScope": [
+        "Ordentlich/vereinfacht: Grundtarif und Stichprobe",
+        "Summarisch: Regelstruktur",
+        "Kantonale Rechtsmittel: Regelstruktur",
+        "Schlichtung: Grundregel",
+        "Parteientschädigung, Auslagen und MWST: Abgrenzung"
+      ],
+      "findings": [
+        "Schlichtung bei CHF 100’000: CAP 800, VBRS-Richtlinie 900; der gesetzliche Rahmen 100–1’000 bleibt vorbehalten.",
+        "Honorar bei CHF 100’000: CAP 7’900–23’700, PKV Art. 5 dagegen 3’900–23’700. Der CAP-Mittelwert 15’800 ist kein gesetzlicher Mittelwert.",
+        "Rechtsmittel mit bisherigem Anwalt: höchstens 50% des Honorars nach Art. 5; bei geringem Aufwand einer Beschwerde höchstens 20%. CAP-Maximum 14’220 entspricht 60% von 23’700 und überschreitet die gewöhnliche 50%-Obergrenze 11’850.",
+        "Notwendige Auslagen kommen nach Art. 2 hinzu; MWST und Vorsteuerabzug sind fallbezogen separat zu prüfen. Gerichtskosten: Taxpunkte mit Grundwert CHF 1; Berufung (Art. 44 VKD) und Beschwerde (Art. 46 VKD) haben unterschiedliche Tarife."
+      ],
+      "gaps": [
+        "Sämtliche Streitwertgrenzen, Sondergerichte und Zuschläge nicht abschliessend fallweise validiert.",
+        "MWST-Behandlung bei Parteikosten nicht aus AmtlichkeitsentschädigungArt42KAG ableiten."
+      ],
+      "recommendation": "PKV-Spannen, Rechtsmittelart und Anwaltswechsel getrennt modellieren; VBRS-Werte als Richtwerte kennzeichnen.",
+      "summary": {
+        "de": "Die PKV und die VBRS-Richtlinien sind separat geprüft. Bei CHF 100’000 weichen die Schlichtungsgebühr und die untere Honorarmodellgrenze ab; bei Rechtsmitteln fehlen die Unterscheidung zur Beschwerde und die Regel für den bisherigen Anwalt.",
+        "fr": "L’ORD et les directives VBRS ont été examinées séparément. À CHF 100’000, le montant de conciliation et la limite inférieure des honoraires du modèle divergent; les règles des recours et de la poursuite du mandat par le même avocat manquent.",
+        "it": "L’ordinanza sulle spese ripetibili e le direttive VBRS sono state esaminate separatamente. A CHF 100’000 divergono la tassa di conciliazione e il limite inferiore degli onorari; mancano le distinzioni relative ai rimedi giuridici e allo stesso avvocato."
+      },
+      "cases": [
+        {
+          "kind": "conciliation",
+          "procedure": "conciliation",
+          "claim": 100000,
+          "officialMin": null,
+          "officialMax": null,
+          "provision": "VBRS S.2",
+          "sourceUrl": "https://www.zsg.justice.be.ch/content/dam/zsg_justice/dokumente/de/zivilrecht/vbrs-richtlinien-gerichtsgebuehren-zivil.pdf",
+          "classification": "guideline_mismatch",
+          "expectedBase": 900,
+          "modelActual": 800,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 3900,
+          "officialMax": 23700,
+          "provision": "PKVArt5",
+          "sourceUrl": "https://www.belex.sites.be.ch/app/de/texts_of_law/168.811",
+          "classification": "range_mismatch",
+          "modelMin": 7900,
+          "modelMax": 23700,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "berufung_2inst",
+          "claim": 100000,
+          "officialMin": null,
+          "officialMax": 11850,
+          "provision": "PKVArt7; bisheriger Anwalt",
+          "sourceUrl": "https://www.belex.sites.be.ch/app/de/texts_of_law/168.811",
+          "classification": "model_max_above_base_max",
+          "modelMax": 14220,
+          "conditions": "Bisheriger Anwalt, keine ausserordentlichen Zuschläge"
+        }
+      ],
+      "status": "partial_review",
+      "reviewedAt": "2026-09-23",
+      "repairs": []
+    },
+    {
+      "code": "BL",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "url": "https://bl.clex.ch/app/de/texts_of_law/170.31",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2021 (Beschlussdatum: 26.11.2020)",
+          "pdf": "https://bl.clex.ch/api/de/versions/2829/pdf_file",
+          "title": "Verordnung über die Gebühren der Gerichte",
+          "kind": "court",
+          "provisions": "§§3,7–9"
+        },
+        {
+          "url": "https://bl.clex.ch/app/de/texts_of_law/178.112",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2014 (Beschlussdatum: 12.04.2013)",
+          "pdf": "https://bl.clex.ch/api/de/versions/3732/pdf_file",
+          "title": "Tarifordnung für die Anwältinnen und Anwälte",
+          "kind": "lawyer",
+          "provisions": "§§2–10,15–18"
+        }
+      ],
+      "checkedScope": "Gerichts-Grundrahmen/Schlichtung/Berufung/Beschwerde und Anwalts-Streitwert-/Zeittarif gelesen; Auslagen/MWST ausdrücklich zugeordnet.",
+      "findings": [
+        "Gericht CHF30000: Modell3752.50 über Grundrahmen500–3000 (§8 Abs1f). Besondere Erhöhungen §3 sind gesondert und im Tool nicht als Sachverhalt erfasst.",
+        "Anwalt CHF100000: Modell13806.67 über Grundhonorar6000–10500 (§7 Abs1f), vor spezifischen Zuschlägen (§8). Historischer ZH-Faktor0,95 bildet die kantonale Skala nicht ab.",
+        "§2 bestimmt Zeitaufwand u.a. für Beschwerde/Rekurs, vorsorgliche Verfügungen/provisorische Bauhandwerkerpfandrechte; §3 CHF200–350/h. Eine allgemeine Summarkurve ist unzureichend.",
+        "Berufungsanwalt nach §10 ohne schriftliche Begründung50%, mit Begründung bis100%; Gericht Berufung §8 sinngemäss, Beschwerde200–10000 (§9).",
+        "§§15–16 tatsächliche Auslagen/Kopiertarife, keine allgemeine3%-Pauschale; §17 MWST gesondert zusätzlich."
+      ],
+      "gaps": [
+        "Zusätzliche Erhöhungs-/Ermässigungsfälle und Grenzwerte vollständig testen; Zeitaufwand je Verfahren fehlt."
+      ],
+      "recommendation": "Kantonsspezifische Grundregeln mit getrennten Verfahrensarten, Instanzen und belegten Anpassungen implementieren; bis dahin als historisches Modell ausweisen. Musterfälle sind keine vollständige Tarifvalidierung.",
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 30000,
+          "provision": "§8 Abs1 lit.f Ziff2",
+          "sourceUrl": "https://bl.clex.ch/app/de/texts_of_law/170.31",
+          "classification": "mismatch",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "officialMin": 500,
+          "officialMax": 3000,
+          "model": {
+            "min": 2501.666666,
+            "max": 5003.333334,
+            "computed": 3752.5
+          }
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "provision": "§7 Abs1 lit.f",
+          "sourceUrl": "https://bl.clex.ch/app/de/texts_of_law/178.112",
+          "classification": "mismatch",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "officialMin": 6000,
+          "officialMax": 10500,
+          "model": {
+            "min": 6903.333334,
+            "max": 20710,
+            "computed": 13806.666667000001
+          }
+        }
+      ],
+      "summary": {
+        "de": "Gerichts- und Anwaltstarif weichen vom Zürcher Faktormodell ab: Bei CHF 100’000 liegt das Modellhonorar über dem ordentlichen Grundrahmen. Mehrere Verfahren werden nach Zeitaufwand entschädigt; Auslagen und MWST sind separat geregelt.",
+        "fr": "Les tarifs judiciaires et d’avocat diffèrent du modèle dérivé de Zurich: pour CHF 100’000, les honoraires du modèle dépassent la fourchette ordinaire de base. Plusieurs procédures sont rémunérées selon le temps consacré; les débours et la TVA sont régis séparément.",
+        "it": "Le tariffe giudiziarie e d’avvocato differiscono dal modello derivato da Zurigo: per CHF 100’000, l’onorario del modello supera la fascia ordinaria di base. Diverse procedure sono remunerate secondo il tempo impiegato; spese e IVA sono disciplinate separatamente."
+      },
+      "repairs": []
+    },
+    {
+      "code": "BS",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "url": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/154.810",
+          "version": "Aktuelle Version in Kraft seit: 03.06.2021 (Beschlussdatum: 26.04.2021)",
+          "pdf": "https://www.gesetzessammlung.bs.ch/api/de/versions/5264/pdf_file",
+          "title": "Reglement über die Gerichtsgebühren",
+          "kind": "court",
+          "provisions": "§§3–6,10–17"
+        },
+        {
+          "url": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/291.400",
+          "version": "Aktuelle Version in Kraft seit: 23.05.2024 (Beschlussdatum: 15.04.2024)",
+          "pdf": "https://www.gesetzessammlung.bs.ch/api/de/versions/6267/pdf_file",
+          "title": "Reglement über das Honorar und die Entschädigung der berufsmässigen Vertretung im Gerichtsverfahren",
+          "kind": "lawyer",
+          "provisions": "§§4–8,12,23–26"
+        }
+      ],
+      "checkedScope": "Aktuelle Grundrahmen von Gericht und Anwalt, summarische Unterarten, Rechtsmittel sowie Auslagen/MWST gelesen.",
+      "findings": [
+        "CHF100000: Gericht Modell6750 vs Grundrahmen3000–6000 (§5 GGR); Anwalt Modell18200 vs4500–10000 (§5 HoR). Die geltenden Grundrahmen unterscheiden sich erheblich von den historischen Kurven.",
+        "HoR §5 Abs2 reduziert im vereinfachten Verfahren nach Art243 Abs2 ZPO bei Streitwert über30000 das Grundhonorar um ein Drittel. §6 SchKG-Summarhonorar und §7 übrige Summarhonorare/Pfandrechte/Ausweisung separat.",
+        "Gericht Berufung gleicher Grundrahmen (§12), Beschwerde Art319a ein- bis anderthalbfach (§13); HoR Rechtsmittelhälfte bis zweiDrittel, übrige Beschwerde nachZeit (§12).",
+        "HoR §23 Auslagenpauschale maximal3% mit Mindestbetrag30, ausserordentliche Auslagen separat; §24 allfällige MWST zusätzlich. Modell-PKE enthält weder separate Auslagen noch MWST.",
+        "HoR §26 Übergangsrecht unterscheidet erstinstanzliche Rechtshängigkeit und Versand schriftlicher Begründung fürs Rechtsmittel."
+      ],
+      "gaps": [
+        "Kantonale Mietkostenbefreiung/Sonderregeln (§6 GGR i.V.m. Gerichtsgebührengesetz §2a) gesondert prüfen; alle Summarunterfälle/Grenzwerte offen."
+      ],
+      "recommendation": "Kantonsspezifische Grundregeln mit getrennten Verfahrensarten, Instanzen und belegten Anpassungen implementieren; bis dahin als historisches Modell ausweisen. Musterfälle sind keine vollständige Tarifvalidierung.",
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "provision": "§5 Abs1 GGR",
+          "sourceUrl": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/154.810",
+          "classification": "mismatch",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "officialMin": 3000,
+          "officialMax": 6000,
+          "model": {
+            "min": 2700,
+            "max": 10800,
+            "computed": 6750
+          }
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "provision": "§5 Abs1 HoR",
+          "sourceUrl": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/291.400",
+          "classification": "mismatch",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "officialMin": 4500,
+          "officialMax": 10000,
+          "model": {
+            "min": 4550,
+            "max": 31850,
+            "computed": 18200
+          }
+        }
+      ],
+      "summary": {
+        "de": "Bei CHF 100’000 überschreiten sowohl die Gerichtsgebühr als auch das Anwaltshonorar des Modells die ordentlichen Grundrahmen. Der aktuelle Honorartarif unterscheidet zudem vereinfachte und verschiedene summarische Verfahren sowie Auslagen und MWST.",
+        "fr": "Pour CHF 100’000, tant les frais judiciaires que les honoraires du modèle dépassent les fourchettes ordinaires de base. Le tarif actuel distingue aussi la procédure simplifiée et différentes procédures sommaires, ainsi que les débours et la TVA.",
+        "it": "Per CHF 100’000, sia le spese giudiziarie sia l’onorario del modello superano le fasce ordinarie di base. La tariffa vigente distingue inoltre la procedura semplificata e diverse procedure sommarie, nonché spese e IVA."
+      },
+      "repairs": []
+    },
+    {
+      "code": "FR",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "RJ130.11",
+          "url": "https://bdlf.fr.ch/app/fr/texts_of_law/130.11",
+          "version": "01.12.2025",
+          "provisions": "Art.18–23"
+        },
+        {
+          "kind": "court",
+          "title": "Gerichtliche Gebührenskala130.16",
+          "url": "https://bdlf.fr.ch/app/fr/texts_of_law/130.16",
+          "version": "01.02.2016 (amtliche aktuelle Fassung)",
+          "provisions": "Art.1–3"
+        },
+        {
+          "kind": "lawyer",
+          "title": "RJ130.11",
+          "url": "https://bdlf.fr.ch/app/fr/texts_of_law/130.11",
+          "version": "01.12.2025",
+          "provisions": "Art.62–68,76ff"
+        }
+      ],
+      "checkedScope": [
+        "Ordentlich/vereinfacht: Grundtarif und Stichprobe",
+        "Summarisch: Regelstruktur",
+        "Kantonale Rechtsmittel: Regelstruktur",
+        "Schlichtung: Grundregel",
+        "Parteientschädigung, Auslagen und MWST: Abgrenzung"
+      ],
+      "findings": [
+        "Die bisher fehlende Skala 130.16 ist gefunden: bei CHF 75’000 allgemeiner Gerichtsrahmen 2’500–20’000, CAP dagegen 6’040–12’080.",
+        "Arbeitsgericht bei CHF 30’001–100’000 grundsätzlich 50–3’000 nach Art. 22 RJ; die allgemeine CAP-Kurve unterscheidet dies nicht.",
+        "Parteientschädigung: globale Festsetzung in den Fällen nach Art. 64 (vereinfachtes Verfahren bis CHF 30’000 gewöhnlich höchstens 6’000) oder detailliert CHF 250/Stunde plus Zuschläge nach Art. 66 und Anhang. CAP liefert bei CHF 30’000 maximal 12’000 ohne gesonderten Erhöhungsgrund.",
+        "Auslagen nach Art. 68: Kopien, Porto und Telefon pauschal 5% der Basisentschädigung ohne Erhöhung; übrige notwendige Auslagen effektiv. MWST ist nach Art. 63 Abs. 4 separat."
+      ],
+      "gaps": [
+        "Zuschläge nach Art. 66 und Anhang 2 sind noch nicht vollständig in Referenzfälle übertragen.",
+        "Globale/detaillierte Festsetzung sowie Sondererhöhungen benötigen zusätzliche Fallangaben."
+      ],
+      "recommendation": "Zürichfaktor 1.2 durch die kantonale Gerichtsskala ersetzen; globale/detaillierte PKE und Basisstunden/Zuschläge gesondert erfassen.",
+      "summary": {
+        "de": "Die amtliche Gebührenskala 130.16 ist zusätzlich zur Justizverordnung erfasst. Die Zürcher Faktorkurve bildet weder die Arbeitsgerichtsgebühren noch die globale oder stundenbezogene Parteientschädigung mit Zuschlägen, 5% Basisauslagen und separater MWST ab.",
+        "fr": "Le barème officiel 130.16 complète désormais le règlement sur la justice. Le modèle dérivé de Zurich ne représente ni les émoluments prud’homaux ni les dépens globaux ou horaires avec majorations, débours de 5% de la base et TVA séparée.",
+        "it": "La scala ufficiale 130.16 integra il regolamento sulla giustizia. Il modello derivato da Zurigo non riproduce le tasse del tribunale del lavoro né le ripetibili globali o orarie con maggiorazioni, spese del 5% della base e IVA separata."
+      },
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 75000,
+          "officialMin": 2500,
+          "officialMax": 20000,
+          "provision": "130.16Art2",
+          "sourceUrl": "https://bdlf.fr.ch/app/fr/texts_of_law/130.16",
+          "classification": "range_mismatch",
+          "modelMin": 6040,
+          "modelMax": 12080,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 75000,
+          "officialMin": 50,
+          "officialMax": 3000,
+          "provision": "RJArt22",
+          "sourceUrl": "https://bdlf.fr.ch/app/fr/texts_of_law/130.11",
+          "classification": "model_above_base_max",
+          "modelActual": 9060,
+          "conditions": "Tribunal des prud’hommes, keine besonderen Schwierigkeiten"
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 30000,
+          "officialMin": null,
+          "officialMax": 6000,
+          "provision": "RJArt64(1)b",
+          "sourceUrl": "https://bdlf.fr.ch/app/fr/texts_of_law/130.11",
+          "classification": "model_max_above_base_max",
+          "modelMax": 12000,
+          "conditions": "Vereinfachtes Verfahren, keine Ausnahme/Sondererhöhung"
+        }
+      ],
+      "status": "partial_review",
+      "reviewedAt": "2026-09-23",
+      "repairs": []
+    },
+    {
+      "code": "GE",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "RTFMC E1 05.10",
+          "url": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
+          "version": "01.07.2025",
+          "provisions": "Art.15,17,26,35–40,68–71"
+        },
+        {
+          "kind": "lawyer",
+          "title": "RTFMC E1 05.10",
+          "url": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
+          "version": "01.07.2025",
+          "provisions": "Art.84–90"
+        },
+        {
+          "kind": "scope-expenses",
+          "title": "LaCC E1 05",
+          "url": "https://silgeneve.ch/legis/data/rsg_e1_05.htm",
+          "version": "04.07.2026",
+          "provisions": "Art.19,22–26"
+        }
+      ],
+      "checkedScope": [
+        "Ordentlich/vereinfacht: Grundtarif und Stichprobe",
+        "Summarisch: Regelstruktur",
+        "Kantonale Rechtsmittel: Regelstruktur",
+        "Schlichtung: Grundregel",
+        "Parteientschädigung, Auslagen und MWST: Abgrenzung"
+      ],
+      "findings": [
+        "Ordentlich bei CHF 100’000: CAP 5’000–16’000, berechnet 10’500, statt Grundrahmen 2’000–8’000. Schlichtung 200 entspricht Art. 15.",
+        "Honorar bei CHF 100’000: Basis 9’700 + 6% × 20’000 = 10’900; mit ±10% ergibt sich 9’810–11’990. Diese Einzelprobe stimmt mit CAP überein.",
+        "LaCC Art. 25: notwendige Auslagen grundsätzlich 3% zusätzlich; Art. 26: festgesetzte PKE inkl. MWST. CAP rechnet bei gegnerischer PKE nur das Grundhonorar.",
+        "LaCC Art. 22: keine Kosten in der Mietgerichtsbarkeit; keine PKE vor den Prud’hommes. RTFMC Art. 69/71 und LaCC Art. 19 unterscheiden bei den Arbeitsgerichtskosten CHF 75’000 in erster und CHF 50’000 in zweiter Instanz. Diese Sonderregeln fehlen."
+      ],
+      "gaps": [
+        "Gerichtstyp, Mietgerichtsbarkeit und arbeitsrechtliche Zuständigkeit sind nicht als Eingabe differenziert.",
+        "Nicht sämtliche Tarifgrenzen, Zuschläge, Reduktionen sowie Summar-/Nicht-Endentscheidregeln durch Referenzfälle geprüft."
+      ],
+      "recommendation": "Genfer Sonderregeln zuerst bei der Anwendbarkeit erfassen; eigenständige Gerichtsrahmen und PKE mit Auslagen/MWST verwenden.",
+      "summary": {
+        "de": "Der Honorarbasiswert bei CHF 100’000 stimmt als Einzelprobe; die Gerichtsgebühr liegt über dem gewöhnlichen Grundrahmen. Zusätzlich fehlen Genfer Sonderregeln zur Kostenfreiheit bei Mietsachen und zur fehlenden Parteientschädigung vor den Arbeitsgerichten sowie Auslagen/MWST bei der PKE.",
+        "fr": "La base des honoraires à CHF 100’000 concorde dans ce cas témoin; les frais judiciaires dépassent le cadre ordinaire. Les règles genevoises de gratuité des baux, d’absence de dépens aux prud’hommes et de débours/TVA dans les dépens manquent.",
+        "it": "L’onorario di base a CHF 100’000 coincide nel caso campione; la tassa giudiziaria supera il quadro ordinario. Mancano le regole ginevrine sulla gratuità delle locazioni, sull’assenza di ripetibili davanti ai tribunali del lavoro e sulle spese/IVA delle ripetibili."
+      },
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 2000,
+          "officialMax": 8000,
+          "provision": "RTFMCArt17",
+          "sourceUrl": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
+          "classification": "model_above_base_max",
+          "modelActual": 10500,
+          "modelMin": 5000,
+          "modelMax": 16000,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 9810,
+          "officialMax": 11990,
+          "provision": "RTFMCArt85",
+          "sourceUrl": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
+          "classification": "sample_range_matches",
+          "expectedBase": 10900,
+          "modelActual": 10900,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "conciliation",
+          "procedure": "conciliation",
+          "claim": 100000,
+          "officialMin": null,
+          "officialMax": null,
+          "provision": "RTFMCArt15",
+          "sourceUrl": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
+          "classification": "sample_matches",
+          "expectedBase": 200,
+          "modelActual": 200,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        }
+      ],
+      "status": "partial_review",
+      "reviewedAt": "2026-09-23",
+      "repairs": []
+    },
+    {
+      "code": "GL",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "III A/5 Verordnung zu den Kosten im Zivil- und Strafprozess",
+          "url": "https://gesetze.gl.ch/app/de/texts_of_law/III-A.5",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2026 (Beschlussdatum: 18.02.2026)",
+          "provisions": "Art. 1–3, 10",
+          "evidenceUrl": "https://gesetze.gl.ch/api/de/versions/2630/pdf_file"
+        },
+        {
+          "kind": "lawyer",
+          "title": "III C/1 Einführungsgesetz zur Schweizerischen Zivilprozessordnung",
+          "url": "https://gesetze.gl.ch/app/de/texts_of_law/III-C.1",
+          "version": "Aktuelle Version in Kraft seit: 01.07.2022 (Beschlussdatum: 05.09.2021)",
+          "provisions": "EG ZPO Art. 20 Abs. 1–3",
+          "evidenceUrl": "https://gesetze.gl.ch/api/de/versions/2283/pdf_file"
+        },
+        {
+          "kind": "partyCompensationCaseLaw",
+          "title": "Obergericht GL, OG.2016.00053 vom 07.08.2020",
+          "url": "https://findinfo.gl.ch/cgi-bin/nph-omniscgi.exe?Aufruf=getMarkupDocument&OmnisClass=rtFindinfoWebHtmlService&OmnisLibrary=JURISWEB&OmnisPlatform=WINDOWS&OmnisServer=JURISWEB%2C7000&Parametername=WEB&Schema=GLWEB&Source=&Template=simple%2Fsearch_result_document.html&W10_KEY=218274&WebServerScript=%2Fcgi-bin%2Fnph-omniscgi.exe&WebServerUrl=&cSprache=DE&nF30_KEY=1316&nTrefferzeile=7",
+          "version": "07.08.2020, aufgerufen 23.09.2026",
+          "provisions": "IV.1; bestätigt Art. 20 Abs. 3 EG ZPO auch für Berufungsverfahren"
+        },
+        {
+          "kind": "scopeBoundary",
+          "title": "GS III I/5 Tarif für öffentliche Verteidigung und unentgeltliche Rechtsvertretung",
+          "url": "https://gesetze.gl.ch/app/de/texts_of_law/III-I.5",
+          "version": "01.01.2008",
+          "provisions": "Art. 1–3, 8; KEIN allgemeiner privater Honorartarif"
+        }
+      ],
+      "checkedScope": [
+        "Amtliche Gerichtsgebühren: Schlichtung, erste Instanz, Summarverfahren, kantonale Rechtsmittel",
+        "Amtliche Grundlage der Parteientschädigung: Regelstruktur und ausgewählte Referenzwerte, Spesen/MWST soweit belegt"
+      ],
+      "findings": [
+        "Gerichtsgebühr bei CHF 100’000: CHF 500–10’000 pro Instanz (Art. 3). CAP CHF 7’437.50 liegt darin, bestätigt aber keine Zürcher Tarifableitung.",
+        "EG ZPO Art. 20 Abs. 3: Bei Arbeitsstreitigkeiten bis CHF 30’000 trägt jede Partei eigene Parteikosten; Ausnahme mutwillige Prozessführung. CAP berechnet dennoch gegnerische PKE. OG.2016.00053 vom 07.08.2020, IV.1 bestätigt den Ausschluss auch in der Berufung.",
+        "PKE richtet sich nach notwendigem Zeitaufwand, Streit- oder Interessenwert und Schwierigkeit. GS III I/5 betrifft unentgeltliche Vertretung; dieser Tarif darf nicht pauschal als gewöhnlicher PKE-Tarif verwendet werden."
+      ],
+      "gaps": [
+        "Allgemeiner ergänzender Anwaltstarif samt Spesen/MWST-Praxis nicht abschliessend gefunden; Art. 20 Abs. 2 delegiert dessen Erlass.",
+        "Grenzfall: ursprünglicher Erstinstanzstreitwert über CHF 30’000, später tieferer Rechtsmittelstreitwert für PKE separat prüfen."
+      ],
+      "recommendation": "Arbeitsrechtliche PKE-Ausnahme begrenzt umsetzen; übrige Honorare weiterhin ungeprüft ausweisen.",
+      "summary": {
+        "de": "Die Gerichtsgebührenrahmen sind belegt, die Zürcher Honorarableitung hingegen nicht. Bei arbeitsrechtlichen Streitigkeiten bis CHF 30’000 tragen die Parteien grundsätzlich ihre eigenen Parteikosten; die kantonale Ausnahme gilt auch im Berufungsverfahren. Diese Parteikostenregel ist jetzt für beide kantonalen Instanzen umgesetzt; eigene Honorare bleiben bestehen.",
+        "fr": "Les fourchettes judiciaires sont établies, mais la dérivation des honoraires zurichois ne l’est pas. Pour les litiges du travail jusqu’à CHF 30’000, chaque partie supporte en principe ses propres dépens; cette exception cantonale s’applique aussi en appel. Cette règle est désormais appliquée aux deux instances cantonales; les honoraires propres subsistent.",
+        "it": "Le fasce delle spese giudiziarie sono documentate, ma non la derivazione degli onorari zurighesi. Nelle controversie di lavoro fino a CHF 30’000, ciascuna parte sopporta di regola le proprie spese legali; l’eccezione cantonale vale anche in appello. Questa regola è ora applicata alle due istanze cantonali; gli onorari propri restano dovuti."
+      },
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 500,
+          "officialMax": 10000,
+          "provision": "Art.3 Abs.1 lit.b",
+          "sourceUrl": "https://gesetze.gl.ch/app/de/texts_of_law/III-A.5",
+          "classification": "sample_within_range_not_validation",
+          "modelValue": 7437.5,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "partyCompensation",
+          "procedure": "ordentlich_1inst",
+          "claim": 30000,
+          "officialMin": 0,
+          "officialMax": 0,
+          "expectedBase": 0,
+          "provision": "EG ZPO Art.20 Abs.3",
+          "sourceUrl": "https://gesetze.gl.ch/app/de/texts_of_law/III-C.1",
+          "classification": "missing_exemption",
+          "modelValue": 5666.6666665,
+          "legalArea": "arbeitsrecht",
+          "conditions": "Keine mutwillige Prozessführung; eigene Honorare bleiben"
+        }
+      ],
+      "repairs": [
+        "Umgesetzt: gegnerische PKE bei arbeitsrechtlichen Streitigkeiten mit ursprünglichem Streitwert bis CHF 30’000 in beiden kantonalen Instanzen auf null; eigene Honorare und Bundesgericht unverändert. Keine mutwillige Prozessführung angenommen."
+      ]
+    },
+    {
+      "code": "GR",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "320.210 Verordnung über die Gerichtsgebühren in Zivilverfahren",
+          "url": "https://www.gr-lex.gr.ch/app/de/texts_of_law/320.210",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2025 (Beschlussdatum: 02.01.2025)",
+          "provisions": "Art. 1–5, 7, 10–14",
+          "evidenceUrl": "https://www.gr-lex.gr.ch/api/de/versions/3503/pdf_file"
+        },
+        {
+          "kind": "lawyer",
+          "title": "310.250 Verordnung über die Bemessung des Honorars der Rechtsanwältinnen und Rechtsanwälte",
+          "url": "https://www.gr-lex.gr.ch/app/de/texts_of_law/310.250",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2011 bis: 31.12.2026 (Beschlussdatum: 21.12.2010)",
+          "provisions": "Art. 1–4, 7",
+          "evidenceUrl": "https://www.gr-lex.gr.ch/api/de/versions/2028/pdf_file"
+        }
+      ],
+      "checkedScope": [
+        "Amtliche Gerichtsgebühren: Schlichtung, erste Instanz, Summarverfahren, kantonale Rechtsmittel",
+        "Amtliche Grundlage der Parteientschädigung: Regelstruktur und ausgewählte Referenzwerte, Spesen/MWST soweit belegt"
+      ],
+      "findings": [
+        "Schlichtung Art. 2: CHF 100–500; Entscheid/Urteilsvorschlag CHF 300–3’000; besonders aufwendig bis doppelt. CAP CHF 1’537.50 bei CHF 100’000 überschreitet die gewöhnliche Schlichtung.",
+        "Vereinfachtes Verfahren Art. 4: höchstens CHF 8’000 ohne besonderen Aufwand. CAP CHF 9’875 bei CHF 30’000 wegen gemeinsamer Kurve für ordentlich/vereinfacht.",
+        "PKE nach berechtigter Rechnung und üblichem vereinbartem Stundenansatz CHF 210–270 sowie angemessenem Interessenwertzuschlag. CAP CHF 36’333.33 bei CHF 100’000 folgt daraus nicht. Die veröffentlichte HV-Version ab Januar 2027 gilt am Prüftag noch nicht."
+      ],
+      "gaps": [
+        "Notwendige Stunden, Honorarvereinbarung und Interessenwertzuschlag fehlen.",
+        "Spesen/MWST für reguläre PKE sowie konkrete Gerichtspraxis noch zu prüfen."
+      ],
+      "recommendation": "Eigene Gerichtsrahmen und aufwandbezogene PKE; kommende HV-Änderung 2027 separat behandeln.",
+      "summary": {
+        "de": "Die Gerichtsordnung 2025 unterscheidet Verfahren und Rechtsmittel deutlich. Die normale Schlichtungsgebühr und der vereinfachte Grundrahmen werden in Referenzfällen überschritten; die Parteientschädigung richtet sich nach angemessenem Aufwand und Vereinbarung.",
+        "fr": "Le règlement judiciaire de 2025 distingue nettement procédures et voies de recours. Des cas de référence dépassent la conciliation ordinaire et la fourchette de base de la procédure simplifiée; les dépens dépendent du travail justifié et de la convention.",
+        "it": "Il regolamento giudiziario del 2025 distingue procedure e mezzi d’impugnazione. Alcuni casi di riferimento superano la conciliazione ordinaria e la fascia di base della procedura semplificata; le ripetibili dipendono dal lavoro giustificato e dall’accordo."
+      },
+      "cases": [
+        {
+          "kind": "conciliation",
+          "procedure": "conciliation",
+          "claim": 100000,
+          "officialMin": 100,
+          "officialMax": 500,
+          "provision": "VGZ Art.2 Abs.1",
+          "sourceUrl": "https://www.gr-lex.gr.ch/app/de/texts_of_law/320.210",
+          "classification": "outside_base_range",
+          "modelValue": 1537.5,
+          "conditions": "Gewöhnliche Schlichtung ohne Entscheid/Urteilsvorschlag/besonderen Aufwand"
+        },
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 30000,
+          "officialMin": 1000,
+          "officialMax": 8000,
+          "provision": "VGZ Art.4 Abs.1",
+          "sourceUrl": "https://www.gr-lex.gr.ch/app/de/texts_of_law/320.210",
+          "classification": "outside_base_range",
+          "modelValue": 9875,
+          "legalProcedure": "vereinfacht",
+          "conditions": "Einzelrichter ohne besonderen Aufwand; CAP verwendet dieselbe Kurve für ordentlich/vereinfacht"
+        }
+      ],
+      "repairs": []
+    },
+    {
+      "code": "JU",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "DEJ176.511",
+          "url": "https://rsju.jura.ch/fr/viewdocument.html?download=1&id=34172&idn=20021",
+          "version": "letzte dokumentierte Änderung01.01.2024",
+          "provisions": "Art.4–6,9,19–22"
+        },
+        {
+          "kind": "court-index",
+          "title": "Indexierung176.210.12",
+          "url": "https://rsju.jura.ch/fr/viewdocument.html?download=1&id=39138&idn=20021",
+          "version": "01.01.2025",
+          "provisions": "Art.1–2"
+        },
+        {
+          "kind": "lawyer",
+          "title": "OTar188.61",
+          "url": "https://rsju.jura.ch/fr/viewdocument.html?detectnav=1&download=1&id=27021",
+          "version": "letzte dokumentierte Änderung01.09.2015; aktuellerSammlungsdownload",
+          "provisions": "Art.3,6–8,10–15"
+        }
+      ],
+      "checkedScope": [
+        "Ordentlich/vereinfacht: Grundtarif und Stichprobe",
+        "Summarisch: Regelstruktur",
+        "Kantonale Rechtsmittel: Regelstruktur",
+        "Schlichtung: Grundregel",
+        "Parteientschädigung, Auslagen und MWST: Abgrenzung"
+      ],
+      "findings": [
+        "Taxpunkt CHF 1.05 seit 2025 bestätigt. Bei CHF 75’000: allgemeiner Gerichtsrahmen 4’000–30’000 Punkte = CHF 4’200–31’500; CAP dagegen 6’040–12’080.",
+        "Separate Miet- und Arbeitsgerichtsrahmen; summarisch 200–4’000 Punkte, Schlichtung 200–1’000 Punkte; Rechtsmittel 30–150% des erstinstanzlichen Tarifs.",
+        "PKE bei CHF 75’000: 3’800–22’900 statt CAP 7’400–22’200. Summarisch 30–60%; Rechtsmittel mit gleichem Anwalt 30–50%, bei Entscheid nur aufgrund der Akten ohne Verhandlung/neue Schriftsätze bis 20%.",
+        "Grundsatz CHF 270/Stunde gilt unter Vorbehalt von Art. 11/13 für vermögensrechtliche PKE; Auslagen effektiv und MWST zusätzlich. Der Zürcher Faktor 1.2 ist keine Umsetzung dieses Tarifs."
+      ],
+      "gaps": [
+        "Vollständige Versionshistorie, Spezialzuständigkeiten und Übergangsfälle nicht abschliessend geprüft.",
+        "Keine vollständige Referenzfallabdeckung sämtlicher Punktestufen."
+      ],
+      "recommendation": "Punktwertversion separat führen; Gerichtstyp und PKE-Stufen mit Rechtsmittelreduktionen eigenständig modellieren.",
+      "summary": {
+        "de": "Gerichtstarif, Honorartarif und der seit 2025 geltende Taxpunktwert von CHF 1.05 sind belegt. Der Zürcher Faktor bildet die kantonalen Rahmen, Spezialgerichte und Rechtsmittelreduktionen nicht ab; Auslagen und MWST sind beim Parteikostenersatz zusätzlich zu berücksichtigen.",
+        "fr": "Le tarif judiciaire, le tarif des honoraires et le point de CHF 1.05 applicable depuis 2025 sont documentés. Le facteur zurichois ne reproduit pas les cadres cantonaux, les juridictions spéciales ni les réductions des recours; débours et TVA s’ajoutent aux dépens.",
+        "it": "Sono documentati il tariffario giudiziario, quello degli onorari e il punto di CHF 1.05 applicabile dal 2025. Il fattore zurighese non riproduce le fasce cantonali, le giurisdizioni speciali e le riduzioni dei rimedi giuridici; spese e IVA si aggiungono alle ripetibili."
+      },
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 75000,
+          "officialMin": 4200,
+          "officialMax": 31500,
+          "provision": "DEJArt19(1);176.210.12Art1",
+          "sourceUrl": "https://rsju.jura.ch/fr/viewdocument.html?download=1&id=34172&idn=20021",
+          "classification": "range_mismatch",
+          "modelMin": 6040,
+          "modelMax": 12080,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 75000,
+          "officialMin": 3800,
+          "officialMax": 22900,
+          "provision": "OTarArt13(1)a",
+          "sourceUrl": "https://rsju.jura.ch/fr/viewdocument.html?detectnav=1&download=1&id=27021",
+          "classification": "range_mismatch",
+          "modelMin": 7400,
+          "modelMax": 22200,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        }
+      ],
+      "status": "partial_review",
+      "reviewedAt": "2026-09-23",
+      "repairs": []
+    },
+    {
+      "code": "LU",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "url": "https://srl.lu.ch/app/de/texts_of_law/265",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2026 (Beschlussdatum: 11.11.2025)",
+          "pdf": "https://srl.lu.ch/api/de/versions/4604/pdf_file",
+          "title": "Verordnung über die Kosten in Zivil-, Straf- und verwaltungsgerichtlichen Verfahren",
+          "kind": "courtAndPartyCompensation",
+          "provisions": "§§1–10,30–33"
+        },
+        {
+          "kind": "lawyer_reference",
+          "title": "Weisung vom 27. November 2025 betreffend Referenzwert",
+          "url": "https://gerichte.lu.ch/-/media/Gerichte/Dokumente/rechtsprechung/Weisungvom27November2025betreffenddenReferenzwertzurGebhrenbemessungbeiberufsmssigerVertretung.pdf?rev=86c29074dc3f4689b6afb0b8574f4cc7",
+          "version": "01.01.2026",
+          "provisions": "Ziff.1–3"
+        }
+      ],
+      "checkedScope": "Gerichtsrahmen ordentlich/vereinfacht/summarisch, Rechtsmittel und Verknüpfung der Anwaltsgebühr mit Gerichtsgebührenrahmen gelesen.",
+      "findings": [
+        "Ordentlich CHF100000: gesetzlicher Gerichtsrahmen2500–8000 (§5), Modell5000–8000. Vereinfachtes Verfahren bei gleichem Streitwert in einschlägigen Spezialmaterien2000–5000 (§6), im Tool nicht getrennt.",
+        "§31 Abs1 berufsmässige Vertretung75–150% des Gebührenrahmens nach§§4–8; bei ordentlichem CHF100000 daraus1875–12000, Modell3750–12000. ZweiteInstanz50–120% nach§31 Abs2.",
+        "§33 Auslagen3% möglich, aber höchstens500 vorerster und300 vorRechtsmittelinstanz; tatsächliche Auslagen alternativ. Pauschale ohne Deckel bildet dies nicht ab.",
+        "§2 Abs1bis mit Weisung27.11.2025: Referenz-Stundenwert ab01.01.2026 CHF250 zzgl.MWST statt230, bei Altleistungen230. Rahmenbemessung bleibt bestehen."
+      ],
+      "gaps": [
+        "Ordentlich/vereinfacht müssen auswählbar werden; konkrete Gebührenbemessung und Referenzwert berücksichtigen; MWST auf PKE fallbezogen weiter prüfen. Mittelspaltenanomalien der historischen Daten bleiben ungeklärt."
+      ],
+      "recommendation": "Kantonsspezifische Grundregeln mit getrennten Verfahrensarten, Instanzen und belegten Anpassungen implementieren; bis dahin als historisches Modell ausweisen. Musterfälle sind keine vollständige Tarifvalidierung.",
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "provision": "§5 Abs2 lit.b",
+          "sourceUrl": "https://srl.lu.ch/app/de/texts_of_law/265",
+          "classification": "range_mismatch",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "officialMin": 2500,
+          "officialMax": 8000,
+          "model": {
+            "min": 5000,
+            "max": 8000,
+            "computed": 6500
+          }
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "provision": "§31 Abs1 i.V.m.§5 Abs2 lit.b",
+          "sourceUrl": "https://srl.lu.ch/app/de/texts_of_law/265",
+          "classification": "range_mismatch",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "officialMin": 1875,
+          "officialMax": 12000,
+          "model": {
+            "min": 3750,
+            "max": 12000,
+            "computed": 7875
+          }
+        }
+      ],
+      "summary": {
+        "de": "Die Modelluntergrenze bei CHF 100’000 ist für Gericht und Anwalt höher als der ordentliche Tarifrahmen. Luzern unterscheidet ordentlich und vereinfacht; zusätzlich sind die Auslagenpauschalen je Instanz gedeckelt und seit 2026 gilt ein neuer Honorar-Referenzwert.",
+        "fr": "Pour CHF 100’000, les minima du modèle dépassent les minima ordinaires pour le tribunal et l’avocat. Lucerne distingue les procédures ordinaire et simplifiée; les forfaits de débours sont plafonnés par instance et une nouvelle valeur de référence des honoraires s’applique depuis 2026.",
+        "it": "Per CHF 100’000, i minimi del modello superano i minimi ordinari per tribunale e avvocato. Lucerna distingue le procedure ordinaria e semplificata; i forfait per le spese sono limitati per istanza e dal 2026 si applica un nuovo valore di riferimento per gli onorari."
+      },
+      "repairs": []
+    },
+    {
+      "code": "NE",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "LTFrais164.1",
+          "url": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf",
+          "version": "01.04.2023",
+          "provisions": "Art.6–13,34,56–57"
+        },
+        {
+          "kind": "lawyer",
+          "title": "LTFrais164.1",
+          "url": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf",
+          "version": "01.04.2023",
+          "provisions": "Art.58–65"
+        }
+      ],
+      "checkedScope": [
+        "Ordentlich/vereinfacht: Grundtarif und Stichprobe",
+        "Summarisch: Regelstruktur",
+        "Kantonale Rechtsmittel: Regelstruktur",
+        "Schlichtung: Grundregel",
+        "Parteientschädigung, Auslagen und MWST: Abgrenzung"
+      ],
+      "findings": [
+        "Bei CHF 100’000: ordentliche Grundformel 4’000 + 3% × 70’000 = 6’100, CAP 8’750; summarisch 2’000 + 1.5% × 70’000 = 3’050, CAP 2’625. Schlichtung 1’300 statt CAP 615.",
+        "PKE bei CHF 100’000: gewöhnliche Obergrenze 15’000 exkl. MWST; CAP-Maximum 21’800. Art. 61 erlaubt begründete Ausnahmen, nicht eine pauschale Überschreitung.",
+        "Auslagen: Reise effektiv; Porto, Kopien und Telefon effektiv oder 10% des Honorars. Die tatsächliche Honorarvereinbarung wird gemäss Art. 65 nicht durch diesen Tarif geregelt.",
+        "Art. 56 befreit Wohnraummietsachen von Gerichtskosten; Art. 57/115 ZPO bleibt vorbehalten. CAP unterscheidet Wohn- und Geschäftsmiete nicht."
+      ],
+      "gaps": [
+        "Die obere Stufenbeschriftung der Art.-13-PDF-Tabelle ist auffällig; vor Umsetzung anhand Originalbild und Rechtsauslegung klären.",
+        "Sonderregeln, Befreiungsvoraussetzungen und Ermessensabweichungen benötigen weitere Fallmerkmale."
+      ],
+      "recommendation": "Grundformeln und Obergrenzen eigenständig abbilden; Wohnmiete ergänzen; tatsächliches Honorar und Parteientschädigung trennen.",
+      "summary": {
+        "de": "Die aktuellen Grundformeln ergeben bei CHF 100’000 andere Gerichts- und Schlichtungskosten als das Modell; auch dessen Honorarmodellobergrenze übersteigt den gewöhnlichen Tarif. Wohnraummietverfahren sind kantonal kostenfrei; Auslagen und MWST benötigen eine eigene Behandlung.",
+        "fr": "À CHF 100’000, les formules actuelles donnent des frais judiciaires et de conciliation différents du modèle; son plafond d’honoraires dépasse aussi le tarif ordinaire. Les litiges de bail d’habitation sont gratuits selon le droit cantonal; débours et TVA demandent un traitement distinct.",
+        "it": "A CHF 100’000 le formule vigenti danno tasse giudiziarie e di conciliazione diverse dal modello; anche il suo massimo degli onorari supera il tariffario ordinario. Le controversie sulla locazione abitativa sono gratuite secondo il diritto cantonale; spese e IVA richiedono un trattamento separato."
+      },
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": null,
+          "officialMax": null,
+          "provision": "Art12",
+          "sourceUrl": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf",
+          "classification": "base_mismatch",
+          "expectedBase": 6100,
+          "modelActual": 8750,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "court",
+          "procedure": "summarisch",
+          "claim": 100000,
+          "officialMin": null,
+          "officialMax": null,
+          "provision": "Art13",
+          "sourceUrl": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf",
+          "classification": "base_mismatch",
+          "expectedBase": 3050,
+          "modelActual": 2625,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "conciliation",
+          "procedure": "conciliation",
+          "claim": 100000,
+          "officialMin": null,
+          "officialMax": null,
+          "provision": "Art11",
+          "sourceUrl": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf",
+          "classification": "base_mismatch",
+          "expectedBase": 1300,
+          "modelActual": 615,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": null,
+          "officialMax": 15000,
+          "provision": "Art59",
+          "sourceUrl": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/1641.pdf",
+          "classification": "model_max_above_base_max",
+          "modelMax": 21800,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        }
+      ],
+      "status": "partial_review",
+      "reviewedAt": "2026-09-23",
+      "repairs": []
+    },
+    {
+      "code": "NW",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "url": "https://gesetze.nw.ch/app/de/texts_of_law/261.2",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2016 (Beschlussdatum: 27.05.2015)",
+          "pdf": "https://gesetze.nw.ch/api/de/versions/1288/pdf_file",
+          "title": "Gesetz über die Kosten im Verfahren vor den Gerichten und den Justizbehörden",
+          "kind": "courtAndPartyCompensation",
+          "provisions": "Art.2–8,31–37,42–44,49–54"
+        }
+      ],
+      "checkedScope": "Schlichtung, Kantonsgericht, Berufung/Beschwerde, Anwaltshonorar, Auslagen/MWST gelesen.",
+      "findings": [
+        "CHF100000: Gericht Modell7000 vs Grundrahmen2500–6000 (Art7). Anwalt Modell11626.67 liegt im Grundrahmen4000–13000 (Art42), doch Modellspanne5813.33–17440 bildet die gesetzlichen Endpunkte nicht ab.",
+        "Gericht Berufung Erstinstanztarif um einDrittel reduziert mindestens500; Beschwerde300–4000 (Art8). Anwalt Berufung20–60% mindestens500 (Art43); Beschwerde eigene RegelArt44.",
+        "Art31 enthält notwendige Auslagen und MWST ausdrücklich als separate Bestandteile der Anwaltskosten. Art52–53 effektive Barauslagen/Kopien, Art54 ErsatzMWST; keine allgemeine3%-Pauschale.",
+        "Bei Missverhältnis zumAufwand Art34 Zeithonorar220–250/h statt blosser Streitwertkurve."
+      ],
+      "gaps": [
+        "Summarische Verfahrenszuordnung und sämtliche Stufen/Grenzen noch vollständig prüfen; Tarifwert innerhalbRahmen ist keine Validierung."
+      ],
+      "recommendation": "Kantonsspezifische Grundregeln mit getrennten Verfahrensarten, Instanzen und belegten Anpassungen implementieren; bis dahin als historisches Modell ausweisen. Musterfälle sind keine vollständige Tarifvalidierung.",
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "provision": "Art7 Abs1 Ziff5",
+          "sourceUrl": "https://gesetze.nw.ch/app/de/texts_of_law/261.2",
+          "classification": "mismatch",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "officialMin": 2500,
+          "officialMax": 6000,
+          "model": {
+            "min": 4666.666666,
+            "max": 9333.333334,
+            "computed": 7000
+          }
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "provision": "Art42 Abs1 Ziff5",
+          "sourceUrl": "https://gesetze.nw.ch/app/de/texts_of_law/261.2",
+          "classification": "range_mismatch",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "officialMin": 4000,
+          "officialMax": 13000,
+          "model": {
+            "min": 5813.333334,
+            "max": 17440,
+            "computed": 11626.666667000001
+          }
+        }
+      ],
+      "summary": {
+        "de": "Bei CHF 100’000 überschreitet die Modell-Gerichtsgebühr den ordentlichen Grundrahmen. Der einzelne Honorarwert liegt zwar im Rahmen, die Modellgrenzen stimmen aber nicht; Rechtsmittel, effektive Auslagen und MWST verlangen eigene Regeln.",
+        "fr": "Pour CHF 100’000, les frais judiciaires du modèle dépassent la fourchette ordinaire de base. Le montant d’honoraires se situe dans la fourchette, mais les bornes du modèle sont incorrectes; recours, débours effectifs et TVA nécessitent des règles distinctes.",
+        "it": "Per CHF 100’000, le spese giudiziarie del modello superano la fascia ordinaria di base. L’onorario rientra nella fascia, ma i limiti del modello non coincidono; impugnazioni, spese effettive e IVA richiedono regole distinte."
+      },
+      "repairs": []
+    },
+    {
+      "code": "OW",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "url": "https://gdb.ow.ch/app/de/texts_of_law/134.15",
+          "version": "Aktuelle Version in Kraft seit: 01.03.2015 (Beschlussdatum: 04.12.2014)",
+          "pdf": "https://gdb.ow.ch/api/de/versions/1793/pdf_file",
+          "title": "Gebührenordnung für die Rechtspflege",
+          "kind": "courtAndPartyCompensation",
+          "provisions": "Art.3–4a,8–14,31–36,41–42,45"
+        }
+      ],
+      "checkedScope": "Gerichtsinstanz/Präsidium und Rechtsmittelrahmen; ordentliche/summarische Anwaltsgebühr und Auslagen gelesen.",
+      "findings": [
+        "CHF100000: Kantonsgericht Grundrahmen2000–6000 (Art12), Modell7000; Anwalt Grundrahmen3000–11000 (Art35), Modell11626.67. Gesonderte Zuschläge bleiben vorbehalten.",
+        "Gerichtspräsidium Art9 anderer Rahmen (bei100000:300–4000); Zuständigkeit wird vom Modell nicht abgefragt. Berufung70–100% des einschlägigen Erstinstanztarifs, Beschwerde eigene Rahmen (Art14).",
+        "Anwalt summarisch400–5000, bei sehrhohemWert bis15000 (Art35a); Rechtsmittel20–100% mit Mindestbetrag500 (Art36).",
+        "Auslagen tatsächlich gemäss Art42; keine allgemeine3%-Regel im gelesenen Tarif."
+      ],
+      "gaps": [
+        "Gerichtszuständigkeit und summarische Unterarten vollständig zuordnen; MWST-Praxis zusätzlich verifizieren."
+      ],
+      "recommendation": "Kantonsspezifische Grundregeln mit getrennten Verfahrensarten, Instanzen und belegten Anpassungen implementieren; bis dahin als historisches Modell ausweisen. Musterfälle sind keine vollständige Tarifvalidierung.",
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "provision": "Art12 Abs1 Ziff2 (Kantonsgericht)",
+          "sourceUrl": "https://gdb.ow.ch/app/de/texts_of_law/134.15",
+          "classification": "mismatch",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "officialMin": 2000,
+          "officialMax": 6000,
+          "model": {
+            "min": 4666.666666,
+            "max": 9333.333334,
+            "computed": 7000
+          }
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "provision": "Art35 Abs1 Ziff3",
+          "sourceUrl": "https://gdb.ow.ch/app/de/texts_of_law/134.15",
+          "classification": "mismatch",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "officialMin": 3000,
+          "officialMax": 11000,
+          "model": {
+            "min": 5813.333334,
+            "max": 17440,
+            "computed": 11626.666667000001
+          }
+        }
+      ],
+      "summary": {
+        "de": "Bei CHF 100’000 liegen die Modellwerte für Gericht und Anwalt über den ordentlichen Grundrahmen. Der Kanton unterscheidet Gericht und Gerichtspräsidium sowie Berufung und Beschwerde; das Zürcher Faktormodell bildet diese Unterschiede nicht ab.",
+        "fr": "Pour CHF 100’000, les montants du modèle pour le tribunal et l’avocat dépassent les fourchettes ordinaires de base. Le canton distingue le tribunal de sa présidence, ainsi que l’appel du recours; le modèle dérivé de Zurich ne reproduit pas ces différences.",
+        "it": "Per CHF 100’000, gli importi del modello per tribunale e avvocato superano le fasce ordinarie di base. Il cantone distingue il tribunale dalla sua presidenza, nonché appello e reclamo; il modello derivato da Zurigo non riproduce queste differenze."
+      },
+      "repairs": []
+    },
+    {
+      "code": "SG",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "941.12 Gerichtskostenverordnung",
+          "url": "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/941.12",
+          "version": "Aktuelle Fassung in Vollzug seit: 01.07.2026 (Erlassdatum: 05.12.2025)",
+          "provisions": "Art. 6, 8–13",
+          "evidenceUrl": "https://www.gesetzessammlung.sg.ch/api/de/versions/3863/pdf_file"
+        },
+        {
+          "kind": "lawyer",
+          "title": "963.75 Honorarordnung",
+          "url": "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/963.75",
+          "version": "Aktuelle Fassung in Vollzug seit: 01.01.2019 (Erlassdatum: 28.11.2018)",
+          "provisions": "Art. 14–18, 25–29, 30bis",
+          "evidenceUrl": "https://www.gesetzessammlung.sg.ch/api/de/versions/2499/pdf_file"
+        }
+      ],
+      "checkedScope": [
+        "Amtliche Gerichtsgebühren: Schlichtung, erste Instanz, Summarverfahren, kantonale Rechtsmittel",
+        "Amtliche Grundlage der Parteientschädigung: Regelstruktur und ausgewählte Referenzwerte, Spesen/MWST soweit belegt"
+      ],
+      "findings": [
+        "Kreisgericht als Kollegialgericht: CHF 500–6’000 bei CHF 30’000 (Art. 10); CAP CHF 12’000. Streitwerterhöhung erst über CHF 50’000; aussergewöhnlicher Aufwand nach Art. 6 bleibt vorbehalten.",
+        "HonO Art. 14: mittleres Honorar CHF 6’200 bei CHF 30’000 (CAP CHF 5’540), CHF 12’500 bei CHF 100’000 (CAP CHF 12’400). Art. 17 erlaubt derzeit ±50%; Modellgrenzen entsprechen ±25%.",
+        "Summarhonorar 10–60%; Rechtsmittel schriftlich 20–50%, mündlich 40–75%. Spesenpauschale 4%, höchstens CHF 1’000. MWST nur soweit anfallend auf begründeten Antrag."
+      ],
+      "gaps": [
+        "Gerichtstyp, aussergewöhnlicher Aufwand, Auslagen und MWST-Antrag fehlen.",
+        "Übergangsrecht nach Art. 30bis separat berücksichtigen."
+      ],
+      "recommendation": "SG-Gerichts- und Honorarregeln einschliesslich Nebenpositionen eigenständig aktualisieren.",
+      "summary": {
+        "de": "Die aktuellen Gerichts- und Honorarvorschriften sind belegt. Ein Gerichtsgebühren-Referenzfall überschreitet den Grundrahmen; auch die historischen Honorarformeln, Spesen und Rechtsmittelansätze brauchen eine eigene Aktualisierung.",
+        "fr": "Les prescriptions judiciaires et les honoraires actuels sont documentés. Un cas de référence dépasse la fourchette judiciaire de base; les anciennes formules d’honoraires, les débours et les taux de recours doivent également être actualisés.",
+        "it": "Le disposizioni giudiziarie e gli onorari attuali sono documentati. Un caso di riferimento supera la fascia giudiziaria di base; anche le vecchie formule degli onorari, le spese e le aliquote d’impugnazione richiedono un aggiornamento specifico."
+      },
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 30000,
+          "officialMin": 500,
+          "officialMax": 6000,
+          "provision": "GKV Art.10 Ziff.121, Art.11",
+          "sourceUrl": "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/941.12",
+          "classification": "outside_base_range",
+          "modelValue": 12000,
+          "conditions": "Kreisgerichtkollegial;kein aussergewöhnlicher Aufwand"
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 30000,
+          "officialMin": 3100,
+          "officialMax": 9300,
+          "expectedBase": 6200,
+          "provision": "HonO Art.14 lit.b,Art.17",
+          "sourceUrl": "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/963.75",
+          "classification": "baseline_formula_differs",
+          "modelValue": 5540,
+          "modelMin": 4155,
+          "modelMax": 6925,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        }
+      ],
+      "repairs": []
+    },
+    {
+      "code": "SH",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "kind": "courtAndPartyCompensation",
+          "title": "173.200 Justizgesetz",
+          "url": "https://rechtsbuch.sh.ch/app/de/texts_of_law/173.200",
+          "version": "Aktuelle Version in Kraft seit: 01.05.2026 (Beschlussdatum: 15.12.2025)",
+          "provisions": "Art. 81–83; Art. 86",
+          "evidenceUrl": "https://rechtsbuch.sh.ch/api/de/versions/2100/pdf_file"
+        }
+      ],
+      "checkedScope": [
+        "Amtliche Gerichtsgebühren: Schlichtung, erste Instanz, Summarverfahren, kantonale Rechtsmittel",
+        "Amtliche Grundlage der Parteientschädigung: Regelstruktur und ausgewählte Referenzwerte, Spesen/MWST soweit belegt"
+      ],
+      "findings": [
+        "Gerichtsgebühr bei CHF 100’000: CHF 500–25’000 je Instanz. CAP CHF 7’875 liegt darin; kein Nachweis für Zürich × 0,90.",
+        "Summarisch höchstens halbe Gebühr; ohne schriftliche Begründung zwei Drittel (Art. 83).",
+        "Art. 86: PKE auf Basis eines üblichen vereinbarten Ansatzes, angemessenen notwendigen Aufwands und Bedeutung. Vollständige Honorarvereinbarung frühzeitig einreichen. CAP CHF 13’080 bei CHF 100’000 lässt sich daraus nicht ableiten."
+      ],
+      "gaps": [
+        "Keine verifizierte pauschale Spesen/MWST-Regel für gewöhnliche PKE.",
+        "Kantonale Praxis zu Stundenansätzen und konkrete Aufwandsszenarien fehlen."
+      ],
+      "recommendation": "PKE aufwandsbasiert modellieren; Gerichtsrahmen und Ermässigungen getrennt offenlegen.",
+      "summary": {
+        "de": "Die gesetzlichen Gerichtsrahmen sind bestätigt; ein Wert darin bestätigt die Zürcher Kurve nicht. Die Parteientschädigung beruht auf angemessener Rechnung und Honorarvereinbarung, nicht auf einem Zürcher Streitwertfaktor.",
+        "fr": "Les fourchettes judiciaires légales sont confirmées; un montant situé dedans ne valide pas la courbe zurichoise. Les dépens reposent sur une facture appropriée et la convention d’honoraires, pas sur un facteur zurichois de valeur litigieuse.",
+        "it": "Le fasce giudiziarie legali sono confermate; un importo al loro interno non convalida la curva zurighese. Le ripetibili si basano su una fattura adeguata e sull’accordo sugli onorari, non su un fattore zurighese del valore litigioso."
+      },
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 500,
+          "officialMax": 25000,
+          "provision": "JGArt83Abs1litc",
+          "sourceUrl": "https://rechtsbuch.sh.ch/app/de/texts_of_law/173.200",
+          "classification": "sample_within_range_not_validation",
+          "modelValue": 7875,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        }
+      ],
+      "repairs": []
+    },
+    {
+      "code": "SO",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "Gebührentarif BGS 615.11",
+          "url": "https://bgs.so.ch/app/de/texts_of_law/615.11",
+          "version": "01.03.2026",
+          "provisions": "§§ 3, 144–145"
+        },
+        {
+          "kind": "lawyer",
+          "title": "Parteientschädigung BGS 615.11",
+          "url": "https://bgs.so.ch/app/de/texts_of_law/615.11",
+          "version": "01.03.2026",
+          "provisions": "§ 160"
+        }
+      ],
+      "summary": {
+        "de": "Solothurn verwendet eigene Gerichtsgebührenrahmen und bemisst die Parteientschädigung nach notwendigem Aufwand. Der Zürcher Faktor 0,90 bildet diese Regeln nicht ab. Teuerungsweisungen für Stundenansätze müssen zusätzlich geprüft werden.",
+        "fr": "Soleure prévoit ses propres fourchettes judiciaires et fixe les dépens selon le travail nécessaire. Le facteur zurichois de 0,90 ne reproduit pas ces règles. Les directives d’indexation des taux horaires restent à vérifier.",
+        "it": "Soletta prevede fasce proprie per le spese processuali e ripetibili secondo il lavoro necessario. Il fattore zurighese 0,90 non riproduce queste regole. Restano da verificare le direttive di adeguamento delle tariffe orarie."
+      },
+      "checkedScope": "Amtliche Grundregeln und ausgewählte numerische Referenzfälle; keine vollständige Prüfung aller Sonderfälle.",
+      "findings": [
+        "Bei CHF 100’000 liegt die Gerichtsgebühr grundsätzlich bei CHF 800–8’000 (§ 145). CAP verwendet 5’250–10’500, bei 50% CHF 7’875. Der Einzelwert liegt im Rahmen, die Modellgrenzen stimmen nicht.",
+        "§ 160 bemisst die Parteientschädigung nach erforderlichem Aufwand und Honorarnote. Gesetzlicher Basisansatz 230–330 CHF/h zuzüglich MWST; Abs. 4 verlangt Berücksichtigung der Teuerungsweisungen. Streitwertkurve CHF 13’080 ist kein Ersatz für diesen Nachweis."
+      ],
+      "gaps": [
+        "Aktuelle Teuerungsweisungen und tatsächliche Stunden fehlen; Sonderfälle, Auslagen und jede Streitwertgrenze noch nicht vollständig geprüft."
+      ],
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 800,
+          "officialMax": 8000,
+          "provision": "§ 145",
+          "sourceUrl": "https://bgs.so.ch/app/de/texts_of_law/615.11",
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        }
+      ],
+      "recommendation": "Eigenständige kantonale Tarifregeln und benötigte Eingaben implementieren; historische Modellkurve bis dahin nicht als geltenden Tarif behandeln.",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "repairs": []
+    },
+    {
+      "code": "SZ",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "Gebührenordnung SRSZ 173.111",
+          "url": "https://www.sz.ch/public/upload/assets/32452/173_111.pdf",
+          "version": "Sammlung 01.02.2026",
+          "provisions": "§§ 31–35"
+        },
+        {
+          "kind": "lawyer",
+          "title": "Gebührentarif für Rechtsanwälte SRSZ 280.411",
+          "url": "https://www.sz.ch/public/upload/assets/5862/280_411.pdf",
+          "version": "PDF Sammlung 01.01.2015; Aktualität nicht abschliessend bestätigt",
+          "provisions": "§§ 1–2, 8–12, 16–17"
+        }
+      ],
+      "summary": {
+        "de": "Schwyz unterscheidet Einzelrichter, Bezirksgericht und Rechtsmittel sowie eigene Anwaltstarife. Das gefundene Anwaltstarif-PDF trägt den Stand 2015; seine Aktualität ist noch zu bestätigen. Pauschale Parteientschädigungen enthalten laut § 2 die MWST.",
+        "fr": "Schwyz distingue juge unique, tribunal de district et voies de recours, avec un tarif d’avocat propre. Le PDF trouvé porte la date de 2015; son actualité reste à confirmer. Selon le § 2, les dépens forfaitaires incluent la TVA.",
+        "it": "Svitto distingue giudice unico, tribunale distrettuale e impugnazioni, con una propria tariffa degli avvocati. Il PDF reperito è del 2015; l’attualità va confermata. Secondo il § 2, le ripetibili forfettarie includono l’IVA."
+      },
+      "checkedScope": "Amtliche Grundregeln und ausgewählte numerische Referenzfälle; keine vollständige Prüfung aller Sonderfälle.",
+      "findings": [
+        "Gefundener Anwaltstarif § 8: CHF 100’000 Grundhonorar 3’300–9’250; CAP 6’540–19’620, bei 50% CHF 13’080. Wegen offener Aktualitätsbestätigung nur historisch belegter Vergleich.",
+        "§ 10 summarisch 300–4’800; CAP bei CHF 100’000 CHF 7’187.46. §§ 11/12 unterscheiden Berufung (20–60%) und Beschwerde (180–2’400). Ausnahmen nach § 16 separat. Gerichtsgebühren enthalten zusätzliche Kanzleipositionen (§ 32)."
+      ],
+      "gaps": [
+        "Aktualität des Anwaltstarifs, genaue Gerichtsbesetzung/Kanzleipositionen und besondere Verfahren offen."
+      ],
+      "cases": [],
+      "recommendation": "Eigenständige kantonale Tarifregeln und benötigte Eingaben implementieren; historische Modellkurve bis dahin nicht als geltenden Tarif behandeln.",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "repairs": []
+    },
+    {
+      "code": "TG",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "638.1 Verordnung des Grossen Rates über die Gebühren der Strafverfolgungs- und Gerichtsbehörden",
+          "url": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/638.1",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2022 (Beschlussdatum: 24.03.2021)",
+          "provisions": "§§ 3, 7, 8, 11, 13",
+          "evidenceUrl": "https://www.rechtsbuch.tg.ch/api/de/versions/2183/pdf_file"
+        },
+        {
+          "kind": "lawyer",
+          "title": "176.31 Anwaltstarif in Zivil- und Strafsachen",
+          "url": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/176.31",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2025 (Beschlussdatum: 11.12.2024)",
+          "provisions": "§§ 1–7, 11, 13–15, 17",
+          "evidenceUrl": "https://www.rechtsbuch.tg.ch/api/de/versions/2879/pdf_file"
+        }
+      ],
+      "checkedScope": [
+        "Amtliche Gerichtsgebühren: Schlichtung, erste Instanz, Summarverfahren, kantonale Rechtsmittel",
+        "Amtliche Grundlage der Parteientschädigung: Regelstruktur und ausgewählte Referenzwerte, Spesen/MWST soweit belegt"
+      ],
+      "findings": [
+        "Gerichtskosten bei CHF 100’000: CHF 1’000–4’000 (§ 11); CAP CHF 4’375 überschreitet den Grundrahmen ohne besonderen Aufwand.",
+        "Neuer AnwT ab 01.01.2025: Grundhonorar CHF 10’000 bei CHF 100’000 nach gesetzlicher Interpolation (§ 5); CAP CHF 7’266.67. Summarisch 10–60%; Berufung 1/2 oder 2/3, Beschwerde 1/3–1/2; bei neuer Vertretung in zweiter Instanz keine Reduktion.",
+        "Spesen 3%, höchstens CHF 800 (§ 15); allfällige MWST zusätzlich (§ 1). Nach § 17 gilt für bereits hängige Instanzen der bisherige Tarif. Berechnungsdatum allein genügt nicht."
+      ],
+      "gaps": [
+        "Instanzbeginn, Anwaltswechsel, Zahl der Schriftenwechsel und Zuschläge fehlen.",
+        "Übergangsrecht 2025 verhindert eine pauschale Neubewertung alter Fälle ohne weitere Angaben."
+      ],
+      "recommendation": "Neue TG-Formeln mit Verfahrensparametern und Übergangsrecht; Spesenobergrenze berücksichtigen.",
+      "summary": {
+        "de": "Seit 2025 gilt ein neuer Anwaltstarif mit gesetzlicher Streitwertinterpolation. Die Referenzfälle zeigen Abweichungen bei Gerichtsgebühr und Honorar; zudem fehlen die Spesenobergrenze und die Unterscheidung alter, bereits hängiger Instanzen.",
+        "fr": "Un nouveau tarif des avocats s’applique depuis 2025 avec interpolation légale selon la valeur litigieuse. Les cas de référence révèlent des écarts sur frais judiciaires et honoraires; le plafond des débours et les instances déjà pendantes ne sont pas distingués.",
+        "it": "Dal 2025 si applica una nuova tariffa degli avvocati con interpolazione legale del valore litigioso. I casi di riferimento mostrano scostamenti per spese giudiziarie e onorari; mancano inoltre il tetto delle spese e la distinzione delle istanze già pendenti."
+      },
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 1000,
+          "officialMax": 4000,
+          "provision": "VGG§11Ziff1.1",
+          "sourceUrl": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/638.1",
+          "classification": "outside_base_range",
+          "modelValue": 4375,
+          "conditions": "Ohne besonderen Aufwand"
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": null,
+          "officialMax": null,
+          "expectedBase": 10000,
+          "provision": "AnwT§5Abs1–2",
+          "sourceUrl": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/176.31",
+          "classification": "baseline_formula_differs",
+          "modelValue": 7266.666667,
+          "conditions": "Neue Instanz ab 01.01.2025, keine Zu-/Abschläge; § 2 Abs. 2 vorbehalten"
+        }
+      ],
+      "repairs": []
+    },
+    {
+      "code": "TI",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "LTG RL 178.200",
+          "url": "https://www3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge-piatta/num/137",
+          "version": "Amtliche Sammlung geltender Gesetze, Abruf 23.09.2026",
+          "provisions": "Art. 2, 5–14"
+        },
+        {
+          "kind": "lawyer",
+          "title": "RTar RL 178.310",
+          "url": "https://www3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge-piatta/num/141",
+          "version": "Amtliche Sammlung geltender Gesetze, Abruf 23.09.2026",
+          "provisions": "Art. 10–14"
+        }
+      ],
+      "summary": {
+        "de": "Tessin: Bei CHF 100’000 stimmt die ordentliche Honorarfassung des Modells mit dem Grundrahmen 8–15% überein. Die Gerichtsuntergrenze ist dagegen zu hoch; summarische Verfahren und Mietstreitigkeiten haben eigene Regeln. Die Parteientschädigung umfasst nach Art. 14 die MWST; das eigene Honorar bleibt vertraglich.",
+        "fr": "Tessin: à CHF 100’000, les honoraires ordinaires du modèle correspondent à la fourchette de base de 8–15%. Le minimum judiciaire est trop élevé; procédures sommaires et litiges locatifs suivent des règles propres. Les dépens incluent la TVA selon l’art. 14; les honoraires propres restent contractuels.",
+        "it": "Ticino: a CHF 100’000, gli onorari ordinari del modello corrispondono alla fascia di base dell’8–15%. Il minimo delle spese giudiziarie è troppo alto; procedure sommarie e locative hanno regole proprie. Le ripetibili includono l’IVA secondo l’art. 14; l’onorario proprio resta contrattuale."
+      },
+      "checkedScope": "Amtliche Grundregeln und ausgewählte numerische Referenzfälle; keine vollständige Prüfung aller Sonderfälle.",
+      "findings": [
+        "LTG Art. 7: CHF 100’000 Gericht 3’000–8’000, CAP 5’000–8’000. Art. 9 Abs. 1 summarisch grundsätzlich Hälfte des ordentlichen Rahmens, mit Ausnahmen Abs. 2/3 und Art. 10. CAP wendet eine andere Kurve an.",
+        "RTar Art. 11: CHF 100’000 ordentliche PKE 8’000–15’000 entspricht CAP. Rechtsmittel 30–60%, spezielle Zivil-/SchKG-Verfahren 20–70%; CAP pauschal50% summarisch. Art. 10 trennt Mandatsvertrag, Art. 14 Gesamtentschädigung inkl.MWST."
+      ],
+      "gaps": [
+        "Mietgegenstand, klarer Fall/vorsorgliche Massnahme, Berufung/Beschwerde und Auslagenzuordnung benötigen differenzierte Eingaben; vollständige Grenzwertprüfung offen."
+      ],
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 3000,
+          "officialMax": 8000,
+          "provision": "LTG Art. 7",
+          "sourceUrl": "https://www3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge-piatta/num/137",
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 8000,
+          "officialMax": 15000,
+          "provision": "RTar Art. 11 Abs. 1",
+          "sourceUrl": "https://www3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge-piatta/num/141",
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        }
+      ],
+      "recommendation": "Eigenständige kantonale Tarifregeln und benötigte Eingaben implementieren; historische Modellkurve bis dahin nicht als geltenden Tarif behandeln.",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "repairs": []
+    },
+    {
+      "code": "UR",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "GGebR RB 2.3232",
+          "url": "https://rechtsbuch.ur.ch/app/de/texts_of_law/2.3232",
+          "version": "01.10.2023",
+          "provisions": "Art. 2–9"
+        },
+        {
+          "kind": "lawyer",
+          "title": "GGebR RB 2.3232",
+          "url": "https://rechtsbuch.ur.ch/app/de/texts_of_law/2.3232",
+          "version": "01.10.2023",
+          "provisions": "Art. 28–29"
+        }
+      ],
+      "summary": {
+        "de": "Uri: Bei CHF 100’000 überschreiten die Modellwerte für Gericht und Parteientschädigung bereits die ordentlichen Grundrahmen. Vereinfachte, summarische und familienrechtliche Verfahren sind gesondert geregelt. Für die Entschädigung im Rechtsmittel ist auch relevant, ob derselbe Anwalt weiterführt.",
+        "fr": "Uri: à CHF 100’000, les montants du modèle pour le tribunal et les dépens dépassent déjà les fourchettes ordinaires de base. Les procédures simplifiées, sommaires et familiales ont leurs propres règles. En recours, la continuité du mandat d’avocat compte aussi.",
+        "it": "Uri: a CHF 100’000, gli importi del modello per tribunale e ripetibili superano già le fasce ordinarie di base. Procedure semplificate, sommarie e familiari hanno regole proprie. Per le impugnazioni conta anche la continuità del mandato dell’avvocato."
+      },
+      "checkedScope": "Amtliche Grundregeln und ausgewählte numerische Referenzfälle; keine vollständige Prüfung aller Sonderfälle.",
+      "findings": [
+        "CHF 100’000 ordentlich: Gericht 2’000–12’000 (Art. 5), CAP 13’125 bei50%; PKE 3’500–15’000 (Art. 28), CAP21’800. Sondererhöhungen sind keine pauschale Rechtfertigung der Kurve.",
+        "Art. 29 begrenzt PKE bei Rechtsmitteln desselben Anwalts auf bis60% der Erstinstanzansätze; Art. 28 Abs. 4 summarisch maximal50% des Maximalansatzes, mit separaten Familienregeln."
+      ],
+      "gaps": [
+        "Anwaltswechsel, besondere Umstände nach Gebührenverordnung2.3231, Auslagen/MWST und alle Grenzen offen."
+      ],
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 2000,
+          "officialMax": 12000,
+          "provision": "Art. 5 Abs. 2 lit. a",
+          "sourceUrl": "https://rechtsbuch.ur.ch/app/de/texts_of_law/2.3232",
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 3500,
+          "officialMax": 15000,
+          "provision": "Art. 28 Abs. 1 lit. d",
+          "sourceUrl": "https://rechtsbuch.ur.ch/app/de/texts_of_law/2.3232",
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        }
+      ],
+      "recommendation": "Eigenständige kantonale Tarifregeln und benötigte Eingaben implementieren; historische Modellkurve bis dahin nicht als geltenden Tarif behandeln.",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "repairs": []
+    },
+    {
+      "code": "VD",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "TFJC270.11.5 (amtlichesPDF viaLexFind)",
+          "url": "https://www.lexfind.ch/tolv/249849/fr",
+          "version": "01.01.2025",
+          "provisions": "Art.15,17–29,62ff"
+        },
+        {
+          "kind": "lawyer",
+          "title": "TDC270.11.6 (amtlichesPDF viaLexFind)",
+          "url": "https://www.lexfind.ch/tolv/183367/fr",
+          "version": "01.05.2019; PDFgeneriert22.02.2020, Aktualität nicht abschliessend bestätigt",
+          "provisions": "Art.2–8,16,19–21"
+        }
+      ],
+      "checkedScope": [
+        "Ordentlich/vereinfacht: Grundtarif und Stichprobe",
+        "Summarisch: Regelstruktur",
+        "Kantonale Rechtsmittel: Regelstruktur",
+        "Schlichtung: Grundregel",
+        "Parteientschädigung, Auslagen und MWST: Abgrenzung"
+      ],
+      "findings": [
+        "Bei CHF 100’000 stimmen ordentliche Gerichtsgebühr 7’000 und Schlichtung 900 als Einzelproben. Vereinfachtes Verfahren: 5’000, bislang nicht separat. Summarisch nach Gericht 150–800/300–1’600/900–3’000 statt pauschal 30% ordentlich.",
+        "TDC bei CHF 100’000: ordentlich 3’000–15’000 (CAP 6’000–15’000), summarisch 1’500–6’000 (CAP 3’000–7’500), Berufung 1’500–7’500 (CAP 3’000–7’500), Beschwerde 1’000–5’000 (nicht separat erfasst).",
+        "Auslagen nach Art. 19 TDC: 5% in erster und 2% in zweiter Instanz, nicht durchgehend 3%. Die MWST-Behandlung ist im gefundenen TDC nicht ausdrücklich abschliessend geregelt.",
+        "Art. 22 Abs. 9 TFJC halbiert die Gerichtsgebühr im Arbeitsrecht bis CHF 100’000. Mietsonderregeln und Ausnahmen nach Art. 16 TDC fehlen."
+      ],
+      "gaps": [
+        "TDC-Fassung vom 01.05.2019 gefunden; aktuelle Versionskette vor Zahlenfreigabe bestätigen.",
+        "Gerichtszuständigkeit, ordentlich/vereinfacht und Berufung/Beschwerde benötigen eigene Auswahl; MWST-Rechtsprechung abschliessend prüfen."
+      ],
+      "recommendation": "Vaud nach Verfahrens- und Gerichtstyp implementieren; 50%-Summarhonorarschätzung nach Versionsbestätigung durch TDC-Rahmen ersetzen.",
+      "summary": {
+        "de": "Ordentliche Gerichtsgebühr und Schlichtung bei CHF 100’000 stimmen als Einzelproben. Die gefundenen TDC-Honorarräume und Auslagen von 5%/2% werden jedoch nicht korrekt abgebildet; vereinfachte Verfahren, Beschwerden und kantonale Sonderregeln bleiben zu unterscheiden. Die aktuelle TDC-Version ist noch abschliessend zu bestätigen.",
+        "fr": "Les frais ordinaires et de conciliation à CHF 100’000 concordent dans ces cas témoins. Les cadres d’honoraires TDC trouvés et les débours de 5%/2% sont toutefois mal représentés; procédures simplifiées, recours et règles spéciales restent à distinguer. La version actuelle du TDC doit encore être confirmée.",
+        "it": "Le tasse ordinarie e di conciliazione a CHF 100’000 coincidono nei casi campione. Le fasce TDC reperite e le spese del 5%/2% non sono però riprodotte correttamente; vanno distinti procedimenti semplificati, reclami e regole speciali. La versione attuale del TDC resta da confermare."
+      },
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": null,
+          "officialMax": null,
+          "provision": "TFJCArt18",
+          "sourceUrl": "https://www.lexfind.ch/tolv/249849/fr",
+          "classification": "sample_matches",
+          "expectedBase": 7000,
+          "modelActual": 7000,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "court",
+          "procedure": "vereinfacht",
+          "claim": 100000,
+          "officialMin": null,
+          "officialMax": null,
+          "provision": "TFJCArt23",
+          "sourceUrl": "https://www.lexfind.ch/tolv/249849/fr",
+          "classification": "unsupported_procedure",
+          "expectedBase": 5000,
+          "conditions": "VereinfachtesVerfahrenbeiSachgebiets-Ausnahme"
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 3000,
+          "officialMax": 15000,
+          "provision": "TDCArt4",
+          "sourceUrl": "https://www.lexfind.ch/tolv/183367/fr",
+          "classification": "range_mismatch",
+          "modelMin": 6000,
+          "modelMax": 15000,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "summarisch",
+          "claim": 100000,
+          "officialMin": 1500,
+          "officialMax": 6000,
+          "provision": "TDCArt6",
+          "sourceUrl": "https://www.lexfind.ch/tolv/183367/fr",
+          "classification": "range_mismatch",
+          "modelMin": 3000,
+          "modelMax": 7500,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        }
+      ],
+      "status": "partial_review",
+      "reviewedAt": "2026-09-23",
+      "repairs": []
+    },
+    {
+      "code": "VS",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "GTar/LTar173.8",
+          "url": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
+          "version": "01.01.2025",
+          "provisions": "Art.13–19"
+        },
+        {
+          "kind": "lawyer",
+          "title": "GTar/LTar173.8",
+          "url": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
+          "version": "01.01.2025",
+          "provisions": "Art.27–35"
+        },
+        {
+          "kind": "interpretation",
+          "title": "BGer4A_281/2021",
+          "url": "https://search.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?highlight_docid=aza%3A%2F%2F01-09-2021-4A_281-2021&lang=de&type=show_document",
+          "version": "01.09.2021",
+          "provisions": "E.3.1.4:60%Reduktion=40%verbleibend"
+        }
+      ],
+      "checkedScope": [
+        "Ordentlich/vereinfacht: Grundtarif und Stichprobe",
+        "Summarisch: Regelstruktur",
+        "Kantonale Rechtsmittel: Regelstruktur",
+        "Schlichtung: Grundregel",
+        "Parteientschädigung, Auslagen und MWST: Abgrenzung"
+      ],
+      "findings": [
+        "Bei CHF 100’000: Gerichtsrahmen 2’700–9’600 statt CAP 4’500–8’000; Honorarrahmen 9’900–13’300 statt CAP 11’100–13’300.",
+        "Art. 16 Abs. 3 und Art. 32 Abs. 2: summarische vermögensrechtliche Endurteile unterliegen dem vollen Grundtarif; CAP rechnet pauschal 30% Gericht und 50% Honorar.",
+        "Berufungs-PKE nach Art. 35 Abs. 1: 60% Reduktion bedeutet 40% Rest, also 3’960–5’320 bei CHF 100’000. CAP 6’660–7’980 behält 60% des falschen Grundrahmens. Die gerichtliche Reduktion nach Art. 19 ist dagegen Ermessensregel.",
+        "Art. 27 Abs. 5: PKE inkl. MWST; eigene Honorarvereinbarung separat. Art. 35 Abs. 2 hat einen eigenen Beschwerderahmen; die deutsche Fassung nennt 8’880, die französische 8’800 als Obergrenze. Diese Sprachabweichung vor Automatisierung klären."
+      ],
+      "gaps": [
+        "Auslagen im Zusammenhang mit ZPO und kantonaler Praxis vollständig prüfen.",
+        "Nicht sämtliche Spezial- und Übergangsfälle validiert; gerichtliches Reduktionsermessen benötigt eigene Behandlung."
+      ],
+      "recommendation": "Tarifspannen und 60%-Reduktion korrigieren; summarischen Endentscheid separat erfassen; doppelte MWST-Addition bei PKE vermeiden.",
+      "summary": {
+        "de": "Die gefundenen Gerichts- und Honorarräume stimmen nicht mit den Modellgrenzen überein. Summarische Endurteile verwenden teilweise den vollen Tarif; bei Berufungshonoraren bedeutet die gesetzliche Reduktion um 60%, dass 40% verbleiben. Die Parteientschädigung versteht sich bereits inklusive MWST.",
+        "fr": "Les cadres judiciaires et d’honoraires trouvés ne correspondent pas aux limites du modèle. Certains jugements finaux en procédure sommaire suivent le tarif intégral; pour les honoraires d’appel, la réduction légale de 60% laisse 40%. Les dépens comprennent déjà la TVA.",
+        "it": "Le fasce giudiziarie e degli onorari reperite non coincidono con i limiti del modello. Alcune decisioni finali sommarie seguono il tariffario integrale; per gli onorari d’appello la riduzione legale del 60% lascia il 40%. Le ripetibili comprendono già l’IVA."
+      },
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 2700,
+          "officialMax": 9600,
+          "provision": "Art16",
+          "sourceUrl": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
+          "classification": "range_mismatch",
+          "modelMin": 4500,
+          "modelMax": 8000,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "officialMin": 9900,
+          "officialMax": 13300,
+          "provision": "Art32",
+          "sourceUrl": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
+          "classification": "range_mismatch",
+          "modelMin": 11100,
+          "modelMax": 13300,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "summarisch",
+          "claim": 100000,
+          "officialMin": 9900,
+          "officialMax": 13300,
+          "provision": "Art32(2)",
+          "sourceUrl": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
+          "classification": "model_below_base_min",
+          "modelActual": 6100,
+          "conditions": "VermögensrechtlicherEndentscheid"
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "berufung_2inst",
+          "claim": 100000,
+          "officialMin": 3960,
+          "officialMax": 5320,
+          "provision": "Art35(1) i.V.m.Art32;BGer4A_281/2021E3.1.4",
+          "sourceUrl": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
+          "classification": "model_above_base_max",
+          "modelActual": 7320,
+          "modelMin": 6660,
+          "modelMax": 7980,
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        }
+      ],
+      "status": "partial_review",
+      "reviewedAt": "2026-09-23",
+      "repairs": []
+    },
+    {
+      "code": "ZG",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "sources": [
+        {
+          "url": "https://bgs.zg.ch/app/de/texts_of_law/161.7",
+          "version": "Aktuelle Version in Kraft seit: 01.07.2026 (Beschlussdatum: 23.06.2026)",
+          "pdf": "https://bgs.zg.ch/api/de/versions/3033/pdf_file",
+          "title": "Verordnung über die Kosten in der Zivil- und Strafrechtspflege",
+          "kind": "court",
+          "provisions": "§§3–5,10–15"
+        },
+        {
+          "url": "https://bgs.zg.ch/app/de/texts_of_law/163.4",
+          "version": "Aktuelle Version in Kraft seit: 01.01.2026 (Beschlussdatum: 26.11.2025)",
+          "pdf": "https://bgs.zg.ch/api/de/versions/2964/pdf_file",
+          "title": "Verordnung über den Anwaltstarif",
+          "kind": "lawyer",
+          "provisions": "§§3–8,25–26"
+        }
+      ],
+      "checkedScope": "Amtliche Fassungen Gericht01.07.2026 und Anwalt01.01.2026; Grundformel, Verfahrensabschläge, Auslagen/MWST gelesen.",
+      "findings": [
+        "CHF100000: Gericht Modell10937.50 vs Grundrahmen4000–6000 (§11); Anwalt Modell18166.67 vs Grundhonorar10900 (§3:9700+6% über80000). Individuelle +/-einDrittel sowie Zuschläge/Abzüge sind gesondert zu begründen, nicht automatisch aus Modellslider ableitbar.",
+        "Schlichtung bei100000 Grundrahmen300–600 (§10); Modell768.75. Zuschlag für Entscheid/Vorschlag100–800 gesondert.",
+        "Gericht summarisch einDrittel bis dreiViertel (§12), RechtsmittelVorinstanzregel (§15). Anwalt summarisch grundsätzlich einFünftel bisHälfte (§6); Rechtsmittelein biszweiDrittel, besondereFällevoll (§8).",
+        "AnwT§25 Auslagenpauschale3% höchstens1000; §25a MWST aufAntrag zusätzlich. Modell3% ohneDeckel/PKEohneergänzteAuslagen entspricht demnicht.",
+        "AnwT§26 ZeitpunktTätigkeit fürgeänderteStundenansätze; Familienverfahren und weitereTatbestände2026revidiert."
+      ],
+      "gaps": [
+        "Kantonsspezifische Stufen samt prozentualen Gerichtskostenobergrenzen, Übergangsrecht und besondererAnpassungen vollimplementieren; nichtgenerellneue3%aufallePKEaufschlagen."
+      ],
+      "recommendation": "Kantonsspezifische Grundregeln mit getrennten Verfahrensarten, Instanzen und belegten Anpassungen implementieren; bis dahin als historisches Modell ausweisen. Musterfälle sind keine vollständige Tarifvalidierung.",
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "provision": "§11 Abs1",
+          "sourceUrl": "https://bgs.zg.ch/app/de/texts_of_law/161.7",
+          "classification": "mismatch",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "officialMin": 4000,
+          "officialMax": 6000,
+          "model": {
+            "min": 7291.666666,
+            "max": 14583.333334,
+            "computed": 10937.5
+          }
+        },
+        {
+          "kind": "lawyer",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "provision": "§3 Abs1",
+          "sourceUrl": "https://bgs.zg.ch/app/de/texts_of_law/163.4",
+          "classification": "base_mismatch",
+          "conditions": "Vermögensrechtlicher Grundfall ohne besondere Zuschläge, Abzüge, Auslagen oder MWST; Modell mit 50% Ausschöpfung. Ein Grundrahmen ist kein absolutes Maximum für Ausnahmefälle.",
+          "expectedBase": 10900,
+          "model": {
+            "min": 9083.333334,
+            "max": 27250,
+            "computed": 18166.666666999998
+          }
+        }
+      ],
+      "summary": {
+        "de": "Die aktuellen Fassungen von 2026 sind belegt. Bei CHF 100’000 weichen Gerichtsgebühr und Honorar deutlich vom kantonalen Grundtarif ab; die Auslagenpauschale ist auf CHF 1’000 begrenzt und MWST wird auf Antrag zusätzlich berücksichtigt.",
+        "fr": "Les versions actuelles de 2026 sont identifiées. Pour CHF 100’000, frais judiciaires et honoraires diffèrent nettement du tarif cantonal de base; le forfait de débours est plafonné à CHF 1’000 et la TVA est ajoutée sur demande.",
+        "it": "Le versioni vigenti del 2026 sono identificate. Per CHF 100’000, spese giudiziarie e onorari differiscono nettamente dalla tariffa cantonale di base; il forfait per le spese è limitato a CHF 1’000 e l’IVA è aggiunta su richiesta."
+      },
+      "repairs": []
+    },
+    {
+      "code": "ZH",
+      "sources": [
+        {
+          "kind": "court",
+          "title": "GebV OG LS 211.11",
+          "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-211_11-2010_09_08-2011_01_01-087.html",
+          "version": "Aktuelle Nachtragsnummer087, amtliche Detailseite bestätigt",
+          "provisions": "§§ 3–4, 8, 12"
+        },
+        {
+          "kind": "lawyer",
+          "title": "AnwGebV LS 215.3",
+          "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-215_3-2010_09_08-2011_01_01-087.html",
+          "version": "Aktuelle Nachtragsnummer087 (Publikation01.01.2015); Volltextabruf dieser Fassung offen",
+          "provisions": "§§ 4, 9, 11–12, 22"
+        }
+      ],
+      "summary": {
+        "de": "Zürich: Die ordentliche Gerichtsgrundgebühr bei CHF 100’000 beträgt CHF 8’750 und stimmt im Stichprobenfall mit dem Modellwert überein. Gesetzliche Grundgebühr und Ermessenszu-/abschläge sind jedoch nicht dasselbe wie eine lineare Ausschöpfung. Die aktuellen Nachtragsnummern beider Erlasse sind ermittelt; die vollständige Honorarprüfung bleibt offen.",
+        "fr": "Zurich: la taxe judiciaire ordinaire de base à CHF 100’000 est de CHF 8’750, comme dans le cas témoin du modèle. La taxe de base et les adaptations discrétionnaires ne correspondent toutefois pas à un pourcentage linéaire. Les versions actuelles des deux textes sont identifiées; la vérification complète des honoraires reste ouverte.",
+        "it": "Zurigo: la tassa giudiziaria ordinaria di base a CHF 100’000 è CHF 8’750, come nel caso campione del modello. Tassa di base e adeguamenti discrezionali non equivalgono però a una percentuale lineare. Sono state identificate le versioni attuali dei due atti; la verifica completa degli onorari resta aperta."
+      },
+      "checkedScope": "Amtliche Grundregeln und ausgewählte numerische Referenzfälle; keine vollständige Prüfung aller Sonderfälle.",
+      "findings": [
+        "Gerichtsgrundgebühr nach § 4: CHF 7’950 + 4% × (100’000 − 80’000) = CHF 8’750. CAP bei 50% = CHF 8’750. Diese Einzelübereinstimmung bestätigt weder alle Grenzen noch das Min/Max-Modell.",
+        "Die amtliche Detailseite bezeichnet AnwGebV Nachtrag 087 als aktuell; der zuvor beigezogene Nachtrag 071 ist seit 01.01.2015 ausser Kraft. Die alte Fassung ergibt nach § 4 eine Grundgebühr von CHF 10’900 bei CHF 100’000, CAP dagegen CHF 14’533.33. Gegen den aktuellen Volltext noch zu verifizieren; daher kein aktueller Sollwert für die Honorare."
+      ],
+      "gaps": [
+        "Aktueller AnwGebV-Volltext, Zuschläge für Verhandlungen/Schriftsätze, Auslagen und MWST sowie sämtliche Grenzfälle bleiben offen."
+      ],
+      "cases": [
+        {
+          "kind": "court",
+          "procedure": "ordentlich_1inst",
+          "claim": 100000,
+          "expectedBase": 8750,
+          "provision": "§4 Abs.1; ohne Zu-/Abschläge",
+          "sourceUrl": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-211_11-2010_09_08-2011_01_01-087.html",
+          "conditions": "Vermögensrechtlicher Referenzfall; Grundtarif ohne Sonderzu- oder Abschläge. Modell mit 50% Ausschöpfung; keine Aussage über den Ermessensentscheid im Einzelfall."
+        }
+      ],
+      "recommendation": "Eigenständige kantonale Tarifregeln und benötigte Eingaben implementieren; historische Modellkurve bis dahin nicht als geltenden Tarif behandeln.",
+      "reviewedAt": "2026-09-23",
+      "status": "partial_review",
+      "repairs": []
+    }
+  ]
+}

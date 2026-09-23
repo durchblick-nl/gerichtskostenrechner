@@ -6,12 +6,21 @@ if (typeof module !== 'undefined' && module.exports) {
 const CAPProvenance = {
     status(lang = 'de') {
         return CAPLocale.pick(lang,
-            'Teilkorrektur vom 23.09.2026 umgesetzt: Eingabe- und Bereichsprüfung, Ausschluss der summarischen Schlichtung und Gerichtskostenbefreiungen nach Art. 114 ZPO für die auswählbaren Sachgebiete. Offen bleiben die vollständige Prüfung und Korrektur der kantonalen und bundesgerichtlichen Tarife sowie der Honorar- und Szenarioannahmen. Die historischen CAP-Kurven sind weiterhin Schätzgrundlagen, keine bestätigten aktuellen Tarife.',
-            'Correction partielle du 23.09.2026: validation des saisies et limites, exclusion de la conciliation en procédure sommaire et exonérations selon l’art. 114 CPC pour les domaines proposés. La vérification et la correction complètes des tarifs cantonaux et fédéraux, des honoraires et des scénarios restent ouvertes. Les courbes CAP historiques restent des bases d’estimation, pas des tarifs actuels validés.',
-            'Correzione parziale del 23.09.2026: verifica dei dati e dei limiti, esclusione della conciliazione nella procedura sommaria ed esenzioni secondo l’art. 114 CPC per i settori proposti. Restano aperte la verifica e la correzione complete delle tariffe cantonali e federali, degli onorari e degli scenari. Le curve CAP storiche rimangono basi di stima, non tariffe attuali convalidate.');
+            'Prüfstand 23.09.2026: Alle 26 Kantone sind mit Grundregeln und Referenzfällen erfasst; dies ist keine vollständige Tarifvalidierung. Umgesetzt: Glarner Parteikostenregel im Arbeitsrecht sowie ausgewählte Grundrahmen für allgemeine vermögensrechtliche Zivilsachen: VS Gericht 1. Instanz und Parteientschädigung 1. Instanz (ordentlich/vereinfacht), BE Parteientschädigung 1. Instanz bis CHF 2 Mio., TI Parteientschädigung ordentlich/vereinfacht und kantonales Rechtsmittel. Quelle und verbleibende Grenzen stehen bei jeder Position. Frühere Teilkorrekturen: Eingabe- und Bereichsprüfung, Ausschluss der summarischen Schlichtung und Gerichtskostenbefreiungen nach Art. 114 ZPO für die auswählbaren Sachgebiete. Offen bleiben die vollständige Prüfung und Korrektur der kantonalen und bundesgerichtlichen Tarife sowie der Honorar- und Szenarioannahmen. Die historischen CAP-Kurven sind weiterhin Schätzgrundlagen, keine bestätigten aktuellen Tarife.',
+            'État au 23.09.2026: les 26 cantons sont documentés avec règles de base et cas de référence; les tarifs ne sont pas entièrement validés. Appliqués: règle glaronnaise en droit du travail et certains cadres de base des affaires civiles patrimoniales générales: VS frais et dépens de première instance ordinaire/simplifiée; BE dépens de première instance jusqu’à CHF 2 millions; TI dépens ordinaires/simplifiés et recours cantonal. Sources et limites figurent pour chaque poste. Corrections précédentes: validation des saisies et limites, exclusion de la conciliation en procédure sommaire et exonérations selon l’art. 114 CPC pour les domaines proposés. La vérification et la correction complètes des tarifs cantonaux et fédéraux, des honoraires et des scénarios restent ouvertes. Les courbes CAP historiques restent des bases d’estimation, pas des tarifs actuels validés.',
+            'Stato al 23.09.2026: documentati tutti i 26 cantoni con regole di base e casi di riferimento; le tariffe non sono interamente convalidate. Applicati: regola glaronese nel diritto del lavoro e alcune fasce di base delle cause civili patrimoniali generali: VS spese e ripetibili di prima istanza ordinaria/semplificata; BE ripetibili di prima istanza fino a CHF 2 milioni; TI ripetibili ordinarie/semplificate e impugnazione cantonale. Fonti e limiti indicati per ogni voce. Correzioni precedenti: verifica dei dati e dei limiti, esclusione della conciliazione nella procedura sommaria ed esenzioni secondo l’art. 114 CPC per i settori proposti. Restano aperte la verifica e la correzione complete delle tariffe cantonali e federali, degli onorari e degli scenari. Le curve CAP storiche rimangono basi di stima, non tariffe attuali convalidate.');
     },
 
-    origin(code, kind, tableKey, lang = 'de') {
+    origin(code, kind, tableKey, lang = 'de', trace = null) {
+        if (trace?.methode === 'honorar_eingabe') return CAPLocale.pick(lang,
+            'Eingegebenes eigenes Nettohonorar; ersetzt die CAP-Schätzung. Kein gesetzlicher Tarif.',
+            'Honoraires propres nets saisis; remplacent l’estimation CAP. Aucun tarif légal.',
+            'Onorario proprio netto inserito; sostituisce la stima CAP. Non è una tariffa legale.');
+        if (trace?.methode === 'gesetzlicher_grundrahmen') return [
+            trace.source.title, trace.source.provisions, trace.source.version,
+            trace.scope[lang] || trace.scope.de
+        ].join(' · ');
+
         const fr = lang === 'fr';
         if (tableKey === 'bundesgericht') {
             return CAPLocale.pick(lang, 'Bundesgerichtskurve aus der CAP-Excel-Datei 2016. Tarifrahmen und Sonderregeln werden nicht vollständig abgebildet. Die Kantonsauswahl verändert diese Kurve nicht.', 'Courbe fédérale reprise du fichier Excel CAP 2016. Les fourchettes et les règles spéciales ne sont pas entièrement reproduites. Le canton sélectionné ne modifie pas cette courbe.', "Curva federale tratta dal file Excel CAP 2016. Le fasce tariffarie e le regole speciali non sono riprodotte integralmente. Il cantone selezionato non modifica questa curva.");
@@ -30,6 +39,11 @@ const CAPProvenance = {
     method(trace, lang = 'de') {
         if (!trace) return CAPLocale.pick(lang, 'Keine Tarifberechnung.', 'Aucun calcul tarifaire.', "Nessun calcolo tariffario.");
         const fr = lang === 'fr';
+        if (trace.methode === 'honorar_eingabe') return CAPLocale.pick(lang, 'Eigenes Honorar: Eingabe', 'Honoraires propres: saisie', 'Onorario proprio: inserimento');
+        if (trace.methode === 'gesetzlicher_grundrahmen') return CAPLocale.pick(lang,
+            'Gesetzlicher Grundrahmen; Auswahl innerhalb der Spanne modelliert.',
+            'Cadre légal de base; choix dans la fourchette modélisé.',
+            'Fascia legale di base; scelta nella fascia modellizzata.');
         if (trace.methode === 'gesetzliche_befreiung') return CAPLocale.pick(lang, `Gerichtskostenbefreiung: Art. ${trace.artikel} ZPO (Art. 115 vorbehalten).`, `Exonération: art. ${trace.artikel} CPC (art. 115 réservé).`, `Esenzione: art. ${trace.artikel} CPC (riservato l’art. 115).`);
         if (trace.methode === 'exakter_tabellenwert') return CAPLocale.pick(lang, 'Exakter Modelltabellenwert (keine rechtliche Validierung).', 'Palier exact du modèle (pas une validation légale).', "Valore esatto della tabella del modello (nessuna convalida giuridica).");
         if (trace.methode === 'lineare_interpolation') return CAPLocale.pick(lang, 'Lineare Interpolation zwischen zwei Modellstützpunkten.', 'Interpolation linéaire entre deux paliers du modèle.', "Interpolazione lineare tra due soglie del modello.");
@@ -46,6 +60,13 @@ const CAPProvenance = {
         const add = (title, text) => items.push({ title, text });
         const exempt = CAPCalculator.courtExemption(params);
         const active = params.instanz1Aktiv || params.instanz2Aktiv || params.instanz3Aktiv;
+        if (CAPCalculator.partyCompensationExemption(params) && (params.instanz1Aktiv || params.instanz2Aktiv)) add(
+            CAPLocale.pick(lang, 'Behoben: Parteikosten in Glarus', 'Corrigé: dépens à Glaris', 'Corretto: ripetibili a Glarona'),
+            CAPLocale.pick(lang,
+                'GL EG ZPO Art. 20 Abs. 3: Bei arbeitsrechtlichen Streitigkeiten bis CHF 30’000 tragen die Parteien ihre eigenen Parteikosten. Deshalb keine gegnerische Parteientschädigung in den kantonalen Instanzen. Eigene Anwaltskosten bleiben enthalten. Annahmen: ursprünglicher Streitwert massgebend; keine mutwillige Prozessführung. Gilt nicht vor Bundesgericht.',
+                'GL EG ZPO art. 20 al. 3: pour les litiges de travail jusqu’à CHF 30’000, chaque partie supporte ses propres dépens. Aucun dépens adverse dans les instances cantonales; les honoraires propres restent inclus. Hypothèses: valeur litigieuse initiale déterminante et absence de procédure téméraire. Ne s’applique pas au Tribunal fédéral.',
+                'GL EG ZPO art. 20 cpv. 3: nelle controversie di lavoro fino a CHF 30’000 ciascuna parte sostiene le proprie spese. Nessuna ripetibile alla controparte nelle istanze cantonali; gli onorari propri restano inclusi. Ipotesi: valore litigioso iniziale determinante e assenza di temerarietà. Non si applica al Tribunale federale.'));
+
         if (exempt && (params.instanz1Aktiv || params.instanz2Aktiv)) add(CAPLocale.pick(lang, 'Behoben: Gerichtskostenbefreiung', 'Corrigé: exonération', 'Corretto: esenzione'), CAPLocale.pick(lang,
             `Kantonale Gerichtskosten auf CHF 0 nach Art. ${exempt} ZPO. Im Arbeitsrecht zählt auch für kantonale Rechtsmittel der ursprüngliche Streitwert (1. Instanz). Voraussetzung: Die gewählte ZPO-Sachmaterie trifft zu; keine bös- oder mutwillige Prozessführung nach Art. 115. Anwaltskosten und Parteientschädigungen bleiben separat; diese Befreiung gilt nicht vor Bundesgericht.`,
             `Frais judiciaires cantonaux fixés à CHF 0 selon l’art. ${exempt} CPC. En droit du travail, la valeur initiale (1re instance) compte aussi pour le recours cantonal. Hypothèses: matière CPC correctement choisie et absence de procédure téméraire ou de mauvaise foi (art. 115). Honoraires et dépens restent distincts; cette exonération ne s’applique pas au Tribunal fédéral.`,
@@ -60,25 +81,25 @@ const CAPProvenance = {
             : ['Bemessungskriterien', 'Eigenes Anwaltshonorar', 'Spesen und MWST', 'Gegnerische Parteientschädigung', 'Szenarien', 'Verfahrensarten', 'Datum und Genauigkeit'];
         const generalNotes = lang === 'it' ? [
             "I tre criteri danno (tempo + importanza + difficoltà) / 24. La percentuale è un’ipotesi di calcolo, non una formula legale universale. La colonna media del file Excel non determina il risultato.",
-            "L’onorario proprio è stimato con lo stesso modello delle ripetibili. Prevale l’accordo effettivo con l’avvocato; il supplemento inserito si aggiunge al modello e non lo sostituisce.",
-            "Spese accessorie proprie: forfait del 3%, non verificato uniformemente per tutti i 26 cantoni. IVA: aliquota normale dell’8,1% su onorari e spese, senza verifica dell’assoggettamento o della deduzione dell’imposta precedente.",
-            "Ripetibili alla controparte: il modello riprende l’onorario senza aggiungere separatamente spese accessorie o IVA. Il trattamento va verificato per cantone; al Tribunale federale l’IVA è compresa nell’importo complessivo (art. 12 del regolamento).",
+            "L’onorario proprio netto inserito per istanza (anche CHF 0) sostituisce la stima CAP e, in prima istanza, il supplemento. Senza inserimento: CAP 2016 più eventuale supplemento. Le ripetibili alla controparte sono calcolate indipendentemente.",
+            "Spese proprie: forfait del modello del 3%, senza convalida legale uniforme. IVA su onorari e spese proprie secondo selezione: 8,1% oppure 0%. Assoggettamento e deduzione da valutare separatamente.",
+            "Ripetibili alla controparte: fascia di base verificata se indicata nel calcolo, altrimenti stima CAP storica. Spese e IVA supplementari non interamente convalidate per cantone e non aggiunte separatamente: rischio di sottostima. Al Tribunale federale IVA compresa nel totale (art. 12 del regolamento).",
             "Ottimistico: transazione ipotizzata con il 50% delle spese processuali e senza ripetibili alla controparte. Neutro e pessimistico danno lo stesso totale. La vittoria non deduce le ripetibili ricevute. Gli scenari non sono probabilità calcolate.",
             "Le procedure ordinaria e semplificata condividono una curva; appello e reclamo non sono distinti. Eccezioni, spese probatorie e riduzioni specifiche della procedura vanno verificate separatamente.",
             "La data inserita documenta il calcolo; non seleziona una versione storica della legge. Due decimali visualizzati non implicano una precisione equivalente della stima."
 ] : fr ? [
             'Les trois critères donnent (temps + importance + difficulté) / 24. Ce pourcentage est une hypothèse de calcul, pas une formule légale universelle. La colonne moyenne du fichier Excel ne détermine pas le résultat.',
-            'Les honoraires propres sont estimés à partir du même modèle que les dépens. La convention réelle avec l’avocat prévaut; le supplément saisi s’ajoute au modèle et ne le remplace pas.',
-            'Débours propres: forfait de 3%, non validé uniformément pour les 26 cantons. TVA: taux normal de 8,1% appliqué aux honoraires et débours, sans contrôle de l’assujettissement ni de la déduction de l’impôt préalable.',
-            'Dépens adverses: le modèle reprend les honoraires, sans supplément distinct pour débours ou TVA. Leur traitement doit être contrôlé selon le canton; au Tribunal fédéral, la TVA est comprise dans le montant global (art. 12 du règlement).',
+            'Les honoraires propres nets saisis par instance (même CHF 0) remplacent l’estimation CAP et, en première instance, le supplément. Sans saisie: CAP 2016 plus éventuel supplément. Les dépens adverses sont calculés indépendamment.',
+            'Débours propres: forfait du modèle de 3%, sans validation légale uniforme. TVA sur honoraires et débours propres selon sélection: 8,1% ou 0%. Assujettissement et déduction doivent être appréciés séparément.',
+            'Dépens adverses: cadre de base vérifié si indiqué au calcul, sinon estimation CAP historique. Débours et TVA supplémentaires non entièrement validés par canton, donc non ajoutés séparément: le risque peut être sous-estimé. Au Tribunal fédéral, TVA comprise dans le total (art. 12 du règlement).',
             'Optimiste: transaction supposée avec 50% des frais judiciaires et sans dépens adverses. Neutre et pessimiste donnent le même total. Le gain du procès ne déduit pas les dépens reçus. Aucun de ces scénarios n’est une probabilité calculée.',
             'Procédures ordinaire et simplifiée partagent une courbe; appel et recours ne sont pas distingués. Les exceptions, les frais de preuve et les réductions propres à chaque procédure restent à vérifier.',
             'La date saisie documente le calcul; elle ne sélectionne aucune version historique de la loi. Les montants affichés avec deux décimales ne sont pas plus précis que les hypothèses qui les produisent.'
         ] : [
             'Die drei Kriterien ergeben (Zeitaufwand + Bedeutung + Schwierigkeit) / 24. Dieser Prozentsatz ist eine Rechenannahme, keine allgemeingültige gesetzliche Formel. Die Excel-Spalte «Mittel» bestimmt das Ergebnis nicht.',
-            'Das eigene Honorar wird mit demselben Modell wie die Parteientschädigung geschätzt. Massgeblich bleibt die tatsächliche Honorarvereinbarung; der eingegebene Zusatz wird zum Modell addiert und ersetzt es nicht.',
-            'Eigene Spesen: pauschal 3%, nicht für alle 26 Kantone einheitlich rechtlich validiert. MWST: Normalsatz 8,1% auf Honorar und Spesen, ohne Prüfung der Steuerpflicht oder des Vorsteuerabzugs.',
-            'Gegnerische Parteientschädigung: Das Modell übernimmt das Honorar ohne separate Spesen- oder MWST-Ergänzung. Die Behandlung ist kantonal zu prüfen; beim Bundesgericht ist die MWST im Gesamtbetrag enthalten (Art. 12 des Reglements).',
+            'Das eigene Nettohonorar kann je Instanz eingegeben werden (auch CHF 0). Es ersetzt dort die historische CAP-Schätzung; in der 1. Instanz entfällt dann auch der Zusatz. Ohne Eingabe bleibt CAP 2016 plus allfälliger Zusatz. Gegnerische Parteientschädigung und eigenes Honorar werden unabhängig berechnet.',
+            'Eigene Spesen: Modellpauschale 3%, keine kantonsübergreifend bestätigte Rechtsregel. MWST auf eigene Honorare und Spesen gemäss Auswahl: 8,1% oder 0%. Steuerpflicht und Vorsteuerabzug sind selbst zu beurteilen.',
+            'Gegnerische Parteientschädigung: geprüfter Grundrahmen, soweit beim Rechenschritt ausgewiesen, sonst historische CAP-Schätzung. Zusätzliche Spesen und MWST sind kantonal nicht vollständig validiert und werden nicht separat addiert; das Risiko kann deshalb zu tief ausfallen. Beim Bundesgericht ist die MWST im Gesamtbetrag enthalten (Art. 12 des Reglements).',
             'Optimistisch: angenommener Vergleich mit 50% der Gerichtskosten und ohne gegnerische Parteientschädigung. Neutral und pessimistisch ergeben denselben Gesamtbetrag. Beim Obsiegen wird keine erhaltene Parteientschädigung abgezogen. Die Szenarien sind keine berechneten Wahrscheinlichkeiten.',
             'Ordentliches und vereinfachtes Verfahren teilen eine Kurve; Berufung und Beschwerde werden nicht unterschieden. Ausnahmen, Beweiskosten und verfahrensspezifische Ermässigungen sind gesondert zu prüfen.',
             'Das eingegebene Datum dokumentiert die Berechnung; es wählt keine historische Gesetzesfassung aus. Zwei angezeigte Dezimalstellen bedeuten keine entsprechende Genauigkeit der Schätzung.'

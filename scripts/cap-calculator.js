@@ -3,7 +3,32 @@
  * Berechnet Prozesskosten basierend auf kantonalen Gebührentabellen
  */
 
+if (typeof module !== 'undefined' && module.exports) {
+    global.CAPTariffCorrections = require('./cap-tariff-corrections.js');
+}
 const CAPCalculator = {
+    // Only the general pecuniary civil base frame can be selected from this form.
+    // Ambiguous jurisdictions, remedies and special summary procedures stay on
+    // the explicitly labelled historical model; no missing selector is inferred.
+    currentQuote(params, instance, kind) {
+        if (params.rechtsgebiet !== 'standard' || instance === 3) return null;
+        return CAPTariffCorrections.quote({
+            canton: params.kanton, kind, claim: params['streitwert' + instance],
+            procedure: params.verfahrensart, instance
+        });
+    },
+
+    quotedTariff(quote, claim, exhaustion) {
+        const fraction = exhaustion / 100;
+        return {
+            min: quote.min, max: quote.max, mittel: (quote.min + quote.max) / 2,
+            berechnet: quote.min + fraction * (quote.max - quote.min),
+            nachweis: { ...quote, methode: 'gesetzlicher_grundrahmen',
+                streitwert: claim, ausschoepfung: fraction,
+                formel: 'min + ausschoepfung * (max - min)' }
+        };
+    },
+
     /** Federal exemptions for the supported civil disputes. Art. 115 exceptions
      * and additional cantonal exemptions require a separate assessment. The original
      * claim value controls the labour exemption on cantonal appeal as well. */
@@ -12,6 +37,15 @@ const CAPCalculator = {
         const letter = params.rechtsgebiet === 'arbeitsrecht' && params.streitwert1 > 0 && params.streitwert1 <= 30000
             ? 'c' : letters[params.rechtsgebiet];
         return letter ? `114 ${letter}` : null;
+    },
+
+    // GL EG ZPO Art. 20(3): each party bears its own costs in labour cases
+    // up to CHF 30,000; assumes no vexatious litigation. Original claim controls
+    // the supported cantonal appeal path, as for the federal court exemption.
+    partyCompensationExemption(params) {
+        return params.kanton === 'GL' && params.rechtsgebiet === 'arbeitsrecht' &&
+            params.streitwert1 > 0 && params.streitwert1 <= 30000
+            ? 'GL EG ZPO Art. 20 Abs. 3' : null;
     },
 
     conciliationRule(params) {
@@ -24,7 +58,7 @@ const CAPCalculator = {
         const errors = [];
         const add = (code, field, extra = {}) => errors.push({ code, field, ...extra });
         if (!CAP_DATA.kantone[params.kanton]) add('selection', 'kanton');
-        if (!['ordentlich', 'summarisch'].includes(params.verfahrensart)) add('selection', 'verfahrensart');
+        if (!['ordentlich', 'vereinfacht', 'summarisch'].includes(params.verfahrensart)) add('selection', 'verfahrensart');
         if (!['standard', 'arbeitsrecht', 'mietrecht', 'gleichstellung', 'behinderten', 'mitwirkung', 'zusatzversicherung', 'datenschutz'].includes(params.rechtsgebiet)) add('selection', 'rechtsgebiet');
         if (!['optimistisch', 'neutral', 'pessimistisch'].includes(params.erfolgsaussichten)) add('selection', 'erfolgsaussichten');
         for (const field of ['zeitaufwand', 'bedeutung', 'schwierigkeit']) {
@@ -33,7 +67,8 @@ const CAPCalculator = {
         const outside = params.aussergerichtlichAktiv !== false;
         const fields = [
             ...(outside ? ['stundenAnwalt', 'stundenansatz', 'expertisen', 'betreibung', 'weitereKosten'] : []),
-            ...(params.instanz1Aktiv ? ['honorarVereinbarung'] : [])
+            ...(params.instanz1Aktiv && params.honorarEigen1 == null ? ['honorarVereinbarung'] : []),
+            ...[1, 2, 3].filter(i => params['instanz' + i + 'Aktiv'] && params['honorarEigen' + i] != null).map(i => 'honorarEigen' + i)
         ];
         for (const field of fields) {
             if (!Number.isFinite(params[field]) || params[field] < 0) add('number', field);
@@ -49,7 +84,11 @@ const CAPCalculator = {
             if (!active || errors.some(e => e.field === 'kanton' || e.field === 'verfahrensart')) continue;
             const key = i === 3 ? 'bundesgericht' : i === 2 ? 'berufung_2inst' : params.verfahrensart === 'summarisch' ? 'summarisch' : 'ordentlich_1inst';
             for (const kind of ['gerichtskosten', 'anwaltshonorare']) {
-                if (kind === 'gerichtskosten' && i < 3 && this.courtExemption(params)) continue;
+                if (kind === 'gerichtskosten' && ((i < 3 && this.courtExemption(params)) || this.currentQuote(params, i, 'court'))) continue;
+                // Own fee and opposing compensation are independent. A manual
+                // own fee only removes the legacy bound if PKE has another basis.
+                if (kind === 'anwaltshonorare' && params['honorarEigen' + i] != null &&
+                    (this.currentQuote(params, i, 'party') || (i < 3 && this.partyCompensationExemption(params)))) continue;
                 const table = i === 3 ? CAP_DATA.bundesgericht[kind] : CAP_DATA.kantone[params.kanton][kind][key];
                 if (!table?.length) { add('unsupported', field, { kind }); continue; }
                 const min = table[0].streitwert;
@@ -266,7 +305,7 @@ const CAPCalculator = {
             honorarVereinbarung
         } = params;
 
-        const meta = CAP_DATA.meta;
+        const meta = { ...CAP_DATA.meta, mwst: params.mwstAnwenden === false ? 0 : CAP_DATA.meta.mwst };
         const ausschoepfung = this.berechneAusschoepfung(zeitaufwand, bedeutung, schwierigkeit);
         const erfolg = CAP_DATA.erfolgsaussichten.find(e => e.wert === erfolgsaussichten);
         const erfolgsFaktor = erfolg ? erfolg.faktor : 1;
@@ -280,7 +319,7 @@ const CAPCalculator = {
             kanton,
             kantonName: CAP_DATA.kantone[kanton]?.name || { de: kanton, fr: kanton },
             datenqualitaet: CAP_DATA.kantone[kanton]?.datenqualitaet || 'unbekannt',
-            methodik: CAP_DATA.kantone[kanton]?.methodik || { de: '', fr: '' },
+            methodik: {"de": "Die Herkunft steht je Kostenposition im Rechennachweis: eigene Eingabe, gesetzlicher Grundrahmen mit Quelle oder historische CAP-Schätzung. Die zehn ursprünglichen CAP-Kantone enthalten Excel-Kurven, die übrigen 16 eine Zürcher Kurve mit kantonalem Modellfaktor. Geprüfte Grundrahmen ersetzen nur ausdrücklich bezeichnete Positionen; sie machen die übrigen Kurven nicht zu geltendem Recht.", "fr": "Chaque poste du détail indique sa provenance: saisie propre, cadre légal avec source ou estimation CAP historique. Dix cantons utilisent des courbes Excel et seize une courbe zurichoise avec facteur cantonal du modèle. Les cadres vérifiés remplacent uniquement les postes expressément indiqués; ils ne valident pas les autres courbes.", "it": "Ogni voce del dettaglio indica la provenienza: inserimento proprio, fascia legale con fonte o stima CAP storica. Dieci cantoni utilizzano curve Excel e sedici una curva zurighese con fattore cantonale del modello. Le fasce verificate sostituiscono solo le voci indicate espressamente; non convalidano le altre curve."},
             quelle: CAP_DATA.kantone[kanton]?.quelle || null,
             ausschoepfung,
             erfolgsFaktor,
@@ -354,6 +393,9 @@ const CAPCalculator = {
                     schlichtung: inkludiereSchlichtung, schlichtungKostenfrei: !!conciliation,
                     gerichtskostenbefreiung: exemption, schlichtungsregel: conciliation,
                     aussergerichtlichAktiv: aussergerichtlichIstAktiv,
+                    honorarEigen1: params.honorarEigen1 ?? null, honorarEigen2: params.honorarEigen2 ?? null, honorarEigen3: params.honorarEigen3 ?? null,
+                    mwstAnwenden: params.mwstAnwenden !== false,
+                    expertisen, betreibung, weitereKosten, honorarVereinbarung,
                     stundenAnwalt: stundenAnwalt || 0,
                     stundenansatz: stundenansatz ?? meta.stundensatz_anwalt_default
                 },
@@ -408,78 +450,42 @@ const CAPCalculator = {
         const gerichtskostenFaktor = istOptimistisch ? 0.5 : 1.0;
         const pkeAktiv = !istOptimistisch;
 
-        // === 1. INSTANZ ===
-        if (instanz1Aktiv && streitwert1 > 0) {
-            const instanzTyp = verfahrensart === 'summarisch' ? 'summarisch' : 'ordentlich_1inst';
-
-            result.instanz1.gerichtskosten = exemption
+        // Each component chooses its own source. Changing the user's own
+        // contractual fee cannot alter the opposing-party compensation.
+        for (let i = 1; i <= 3; i++) {
+            const instance = result['instanz' + i];
+            if (!instance.aktiv) continue;
+            const claim = params['streitwert' + i];
+            const key = i === 3 ? 'bundesgericht' : i === 2 ? 'berufung_2inst' :
+                verfahrensart === 'summarisch' ? 'summarisch' : 'ordentlich_1inst';
+            const courtQuote = this.currentQuote(params, i, 'court');
+            const partyQuote = this.currentQuote(params, i, 'party');
+            const legacyFee = this.getAnwaltshonorar(claim, kanton, key, ausschoepfung);
+            instance.gerichtskosten = i < 3 && exemption
                 ? { min: 0, mittel: 0, max: 0, berechnet: 0, nachweis: { methode: 'gesetzliche_befreiung', artikel: exemption } }
-                : this.getGerichtskosten(streitwert1, kanton, instanzTyp, ausschoepfung);
-            result.instanz1.anwaltshonorar = this.getAnwaltshonorar(streitwert1, kanton, instanzTyp, ausschoepfung);
-
-            const honorarTotal = result.instanz1.anwaltshonorar.berechnet + (honorarVereinbarung || 0);
-            result.instanz1.spesen = honorarTotal * meta.spesen_prozent;
-            result.instanz1.mwst = (honorarTotal + result.instanz1.spesen) * meta.mwst;
-
-            // Parteikostenentschädigung (bei Verlust zu zahlen)
-            result.instanz1.pke = result.instanz1.anwaltshonorar.berechnet;
-
-            // Gerichtskosten mit Faktor (50% bei Optimistisch/Vergleich)
-            result.instanz1.gerichtskostenEffektiv = result.instanz1.gerichtskosten.berechnet * gerichtskostenFaktor;
-            result.instanz1.gerichtskostenFaktor = gerichtskostenFaktor;
-
-            result.instanz1.total =
-                result.instanz1.gerichtskostenEffektiv +
-                honorarTotal +
-                result.instanz1.spesen +
-                result.instanz1.mwst +
-                (pkeAktiv ? result.instanz1.pke : 0);
-        }
-
-        // === 2. INSTANZ ===
-        if (instanz2Aktiv && streitwert2 > 0) {
-            result.instanz2.gerichtskosten = exemption
-                ? { min: 0, mittel: 0, max: 0, berechnet: 0, nachweis: { methode: 'gesetzliche_befreiung', artikel: exemption } }
-                : this.getGerichtskosten(streitwert2, kanton, 'berufung_2inst', ausschoepfung);
-            result.instanz2.anwaltshonorar = this.getAnwaltshonorar(streitwert2, kanton, 'berufung_2inst', ausschoepfung);
-
-            const honorarTotal = result.instanz2.anwaltshonorar.berechnet;
-            result.instanz2.spesen = honorarTotal * meta.spesen_prozent;
-            result.instanz2.mwst = (honorarTotal + result.instanz2.spesen) * meta.mwst;
-            result.instanz2.pke = result.instanz2.anwaltshonorar.berechnet;
-
-            // Gerichtskosten mit Faktor (50% bei Optimistisch/Vergleich)
-            result.instanz2.gerichtskostenEffektiv = result.instanz2.gerichtskosten.berechnet * gerichtskostenFaktor;
-            result.instanz2.gerichtskostenFaktor = gerichtskostenFaktor;
-
-            result.instanz2.total =
-                result.instanz2.gerichtskostenEffektiv +
-                honorarTotal +
-                result.instanz2.spesen +
-                result.instanz2.mwst +
-                (pkeAktiv ? result.instanz2.pke : 0);
-        }
-
-        // === 3. INSTANZ (Bundesgericht) ===
-        if (instanz3Aktiv && streitwert3 > 0) {
-            result.instanz3.gerichtskosten = this.getGerichtskosten(streitwert3, kanton, 'bundesgericht', ausschoepfung);
-            result.instanz3.anwaltshonorar = this.getAnwaltshonorar(streitwert3, kanton, 'bundesgericht', ausschoepfung);
-
-            const honorarTotal = result.instanz3.anwaltshonorar.berechnet;
-            result.instanz3.spesen = honorarTotal * meta.spesen_prozent;
-            result.instanz3.mwst = (honorarTotal + result.instanz3.spesen) * meta.mwst;
-            result.instanz3.pke = result.instanz3.anwaltshonorar.berechnet;
-
-            // Gerichtskosten mit Faktor (50% bei Optimistisch/Vergleich)
-            result.instanz3.gerichtskostenEffektiv = result.instanz3.gerichtskosten.berechnet * gerichtskostenFaktor;
-            result.instanz3.gerichtskostenFaktor = gerichtskostenFaktor;
-
-            result.instanz3.total =
-                result.instanz3.gerichtskostenEffektiv +
-                honorarTotal +
-                result.instanz3.spesen +
-                result.instanz3.mwst +
-                (pkeAktiv ? result.instanz3.pke : 0);
+                : courtQuote ? this.quotedTariff(courtQuote, claim, ausschoepfung)
+                : this.getGerichtskosten(claim, kanton, key, ausschoepfung);
+            const ownInput = params['honorarEigen' + i];
+            instance.anwaltshonorar = ownInput != null
+                ? { min: ownInput, mittel: ownInput, max: ownInput, berechnet: ownInput,
+                    nachweis: { methode: 'honorar_eingabe', streitwert: claim } }
+                : legacyFee;
+            if (i === 1) instance.honorarVereinbarung = ownInput != null ? 0 : honorarVereinbarung || 0;
+            const ownFee = instance.anwaltshonorar.berechnet + (instance.honorarVereinbarung || 0);
+            instance.spesen = ownFee * meta.spesen_prozent;
+            instance.mwst = (ownFee + instance.spesen) * meta.mwst;
+            const pkeExempt = i < 3 && this.partyCompensationExemption(params);
+            instance.pkeTarif = pkeExempt ? null : partyQuote
+                ? this.quotedTariff(partyQuote, claim, ausschoepfung) : legacyFee;
+            instance.pke = pkeExempt ? 0 : instance.pkeTarif.berechnet;
+            // Ancillary treatment of new base frames remains explicitly open;
+            // do not silently treat own-counsel's 3%/VAT as an opposing tariff.
+            instance.pkeSpesen = 0;
+            instance.pkeMwst = 0;
+            instance.gerichtskostenFaktor = gerichtskostenFaktor;
+            instance.gerichtskostenEffektiv = instance.gerichtskosten.berechnet * gerichtskostenFaktor;
+            instance.total = instance.gerichtskostenEffektiv + ownFee + instance.spesen +
+                instance.mwst + (pkeAktiv ? instance.pke : 0);
         }
 
         // === GESAMTTOTALE ===
@@ -524,7 +530,7 @@ const CAPCalculator = {
             formel: 'eigene Kosten + effektive Gerichtskosten + gegebenenfalls PKE'
         };
 
-        if (!Number.isFinite(result.gesamtTotal)) {
+        if (![result.gesamtTotal, ...Object.values(result.szenarien)].every(Number.isFinite)) {
             const error = new RangeError('CAP calculation overflow');
             error.issues = [{ code: 'overflow', field: 'stundenansatz' }];
             throw error;

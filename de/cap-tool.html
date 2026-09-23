@@ -674,7 +674,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="../css/cap-tool.css?v=20260923-1">
+    <link rel="stylesheet" href="../css/cap-tool.css?v=20260923-3">
 </head>
 <body>
     <div class="cap-container">
@@ -724,7 +724,8 @@
                 <div class="form-group">
                     <label for="verfahrensart">Verfahrensart</label>
                     <select id="verfahrensart">
-                        <option value="ordentlich">Ordentliches / Vereinfachtes Verfahren</option>
+                        <option value="ordentlich">Ordentliches Verfahren</option>
+                        <option value="vereinfacht">Vereinfachtes Verfahren</option>
                         <option value="summarisch">Summarisches Verfahren</option>
                     </select>
                 </div>
@@ -774,6 +775,12 @@
                     <input type="number" id="streitwert3" value="50000" min="0" step="any">
                 </div>
             </div>
+
+<div class="form-grid"><div class="form-group"><label for="honorar-eigen-1">Eigenes Nettohonorar · 1 (CHF)</label><input type="number" id="honorar-eigen-1" min="0" step="any" aria-describedby="honorar-eigen-help"></div>
+<div class="form-group"><label for="honorar-eigen-2">Eigenes Nettohonorar · 2 (CHF)</label><input type="number" id="honorar-eigen-2" min="0" step="any" aria-describedby="honorar-eigen-help"></div>
+<div class="form-group"><label for="honorar-eigen-3">Eigenes Nettohonorar · 3 (CHF)</label><input type="number" id="honorar-eigen-3" min="0" step="any" aria-describedby="honorar-eigen-help"></div></div>
+<p class="help-text" id="honorar-eigen-help">Leer: historische CAP-Schätzung. Ein Betrag (auch 0) ersetzt diese Schätzung und den Honorarzusatz der 1. Instanz. Spesen von 3% und gewählte MWST kommen hinzu. Die gegnerische Parteientschädigung bleibt unabhängig.</p>
+<div class="form-group"><label><input type="checkbox" id="mwst-anwenden" checked> 8,1% MWST auf eigene Anwaltskosten anwenden</label><p class="help-text">Bei fehlender Steuerpflicht oder vollständigem Vorsteuerabzug deaktivieren; keine automatische steuerliche Prüfung.</p></div>
 
             <div class="warning-box" id="streitwert-warning">
                 <strong>Hinweis Art. 199 ZPO:</strong> Bei Streitwert von mindestens CHF 100'000 können die Parteien gemeinsam auf das Schlichtungsverfahren verzichten (Opt-out). Dies kann Zeit und Kosten sparen.
@@ -987,13 +994,15 @@
                         <span class="result-amount" id="r-ag-spesen">CHF 0.00</span>
                     </div>
                     <div class="result-row">
-                        <span>MwSt (8.1%)</span>
+                        <span>MwSt (gemäss Auswahl)</span>
                         <span class="result-amount" id="r-ag-mwst">CHF 0.00</span>
                     </div>
                     <div class="result-row">
                         <span>Schlichtung</span>
                         <span class="result-amount" id="r-ag-schlichtung">CHF 0.00</span>
                     </div>
+<div class="result-row"><span>Expertisen</span><span class="result-amount" id="r-ag-expertisen">CHF 0.00</span></div>
+<div class="result-row"><span>Betreibung</span><span class="result-amount" id="r-ag-betreibung">CHF 0.00</span></div>
                     <div class="result-row total">
                         <span>Total</span>
                         <span class="result-amount" id="r-ag-total">CHF 0.00</span>
@@ -1008,7 +1017,7 @@
                         <span class="result-amount" id="r-i1-gericht">CHF 0.00</span>
                     </div>
                     <div class="result-row">
-                        <span>Anwaltshonorar (Modell)</span>
+                        <span>Eigenes Anwaltshonorar</span>
                         <span class="result-amount" id="r-i1-honorar">CHF 0.00</span>
                     </div>
                     <div class="result-row">
@@ -1040,6 +1049,7 @@
                         <span>Spesen + MwSt</span>
                         <span class="result-amount" id="r-i2-nebenkosten">CHF 0.00</span>
                     </div>
+<div class="result-row"><span>PKE (im gewählten Szenario)</span><span class="result-amount" id="r-i2-pke">CHF 0.00</span></div>
                     <div class="result-row total">
                         <span>Total</span>
                         <span class="result-amount" id="r-i2-total">CHF 0.00</span>
@@ -1061,6 +1071,7 @@
                         <span>Spesen + MwSt</span>
                         <span class="result-amount" id="r-i3-nebenkosten">CHF 0.00</span>
                     </div>
+<div class="result-row"><span>PKE (im gewählten Szenario)</span><span class="result-amount" id="r-i3-pke">CHF 0.00</span></div>
                     <div class="result-row total">
                         <span>Total</span>
                         <span class="result-amount" id="r-i3-total">CHF 0.00</span>
@@ -1118,7 +1129,7 @@
 
             <!-- Kostenaufschlüsselung Balken -->
             <h4 style="margin: 25px 0 10px; color: var(--primary);">Kostenaufschlüsselung</h4>
-            <div class="cost-bars">
+            <div class="cost-bars"><div class="cost-bar-row"><span class="cost-bar-label">Weitere Kosten</span><div class="cost-bar-container"><div class="cost-bar-fill spesen" id="bar-weitere" style="width:0%"></div><span class="cost-bar-value" id="bar-weitere-val">CHF 0.00</span></div></div>
                 <div class="cost-bar-row">
                     <span class="cost-bar-label">Gerichtskosten</span>
                     <div class="cost-bar-container">
@@ -1181,17 +1192,17 @@
             <p class="source-intro" id="source-hint">Die Berechnung verbindet die ursprünglichen CAP-Excel-Tarifkurven mit aktuellen gesetzlichen Parametern und klar gekennzeichneten kantonalen Orientierungsmodellen. Sämtliche Links führen zu offiziellen Rechtsquellen.</p>
             <div class="method-overview">
                 <div><strong>Was wird berechnet?</strong><span>Gerichtskosten, eigene Anwaltskosten, Spesen, MWST und eine mögliche Parteikostenentschädigung über die gewählten Instanzen.</span></div>
-                <div><strong>Wie entsteht der Betrag?</strong><span>Streitwert und Verfahrensart wählen eine historische Modellkurve. Zwischen Stützpunkten wird linear interpoliert. Die drei Kriterien wählen den Betrag innerhalb der Modellspanne; diese ist kein bestätigter gesetzlicher Tarifrahmen.</span></div>
+                <div><strong>Wie entsteht der Betrag?</strong><span>Streitwert und Verfahren wählen entweder einen einzeln geprüften gesetzlichen Grundrahmen oder eine historische CAP-Kurve. Nur historische Kurven werden zwischen Stützpunkten interpoliert. Die drei Kriterien bestimmen die Wahl innerhalb der Spanne als Modellannahme. Ein eingegebenes eigenes Nettohonorar ersetzt die eigene CAP-Schätzung.</span></div>
                 <div><strong>Welche Datenbasis gilt?</strong><span>Excel-basierte Tarife, ergänzte Excel-Tarife und Orientierungsmodelle werden beim ausgewählten Kanton ausdrücklich unterschieden.</span></div>
-                <div><strong>Wie aktuell ist die Berechnung?</strong><span>Teilkorrektur vom 23.09.2026: Eingabe- und Bereichsprüfung, keine summarische Schlichtung und kantonale Gerichtskostenbefreiungen für die auswählbaren Sachgebiete. Die vollständige Prüfung der historischen CAP-Tarife bleibt offen. MWST: 8,1%.</span></div>
+                <div><strong>Wie aktuell ist die Berechnung?</strong><span>Stand 23.09.2026: Alle 26 Kantone sind im Prüfregister erfasst, jedoch nicht vollständig rechtlich validiert. Einzelne Grundrahmen in BE, TI und VS sowie Kostenbefreiungen sind umgesetzt. Jede Kostenposition zeigt ihre tatsächliche Herkunft; übrige Tarife und Sonderregeln bleiben offen. Eigene MWST gemäss Auswahl: 8,1% oder 0%.</span></div>
             </div>
             <h3 class="source-subtitle">Bundesrecht</h3>
             <ul class="federal-sources" id="federal-sources"></ul>
             <h3 class="source-subtitle">Alle 26 Kantone</h3>
             <ul class="canton-sources" id="canton-sources"></ul>
-            <div class="method-note" id="source-method"><strong>Methodik:</strong> Die zehn ursprünglichen CAP-Kantone verwenden aus dem Excel-Modell extrahierte Tarifkurven. TI, VD und VS enthalten eine gekennzeichnete Ergänzung für summarische Anwaltshonorare. Die übrigen 16 Kantone sind transparente Orientierungsmodelle auf Basis der Zürcher CAP-Kurve und eines dokumentierten Kantonsfaktors. Es handelt sich nicht um verbindliche Kostenvoranschläge eines Gerichts.</div>
+            <div class="method-note" id="source-method"><strong>Methodik:</strong> Die Herkunft steht je Kostenposition im Rechennachweis: eigene Eingabe, gesetzlicher Grundrahmen mit Quelle oder historische CAP-Schätzung. Die zehn ursprünglichen CAP-Kantone enthalten Excel-Kurven, die übrigen 16 eine Zürcher Kurve mit kantonalem Modellfaktor. Geprüfte Grundrahmen ersetzen nur ausdrücklich bezeichnete Positionen; sie machen die übrigen Kurven nicht zu geltendem Recht.</div>
             <div class="method-note">
-                <strong>Wichtige Grenzen:</strong> Nicht enthalten sind insbesondere Beweisführung, Übersetzungen, Gutachten des Gerichts, Reisekosten, besondere Zuschläge, unentgeltliche Rechtspflege sowie abweichende richterliche Ermessensentscheide. Seit 1. Januar 2025 darf der Kostenvorschuss nach Art. 98 ZPO grundsätzlich höchstens die Hälfte der mutmasslichen Gerichtskosten betragen; das ändert nicht die endgültige Kostenhöhe. Anwaltsleistungen werden mit dem aktuellen MWST-Normalsatz von 8,1% modelliert.
+                <strong>Wichtige Grenzen:</strong> Nicht enthalten sind insbesondere Beweisführung, Übersetzungen, Gutachten des Gerichts, Reisekosten, besondere Zuschläge, unentgeltliche Rechtspflege sowie abweichende richterliche Ermessensentscheide. Seit 1. Januar 2025 darf der Kostenvorschuss nach Art. 98 ZPO grundsätzlich höchstens die Hälfte der mutmasslichen Gerichtskosten betragen; das ändert nicht die endgültige Kostenhöhe. Eigene Anwaltsleistungen werden gemäss Auswahl mit 8,1% oder 0% MWST modelliert.
             </div>
         </section>
 
@@ -1214,13 +1225,15 @@
     <!-- jsPDF für PDF-Export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
     <script src="../scripts/utils.js"></script>
-    <script src="../scripts/cap-data.js?v=20260923-1"></script>
-    <script src="../scripts/cap-i18n.js?v=20260923-1"></script>
-    <script src="../scripts/cap-provenance.js?v=20260923-1"></script>
-    <script src="../scripts/cap-ui.js?v=20260923-1"></script>
-    <script src="../scripts/cap-calculator.js?v=20260923-1"></script>
+    <script src="../scripts/cap-data.js?v=20260923-3"></script>
+    <script src="../scripts/cap-i18n.js?v=20260923-3"></script>
+    <script src="../scripts/cap-tariff-corrections.js?v=20260923-3"></script>
+    <script src="../scripts/cap-tariff-review.js?v=20260923-3"></script>
+    <script src="../scripts/cap-provenance.js?v=20260923-3"></script>
+    <script src="../scripts/cap-ui.js?v=20260923-3"></script>
+    <script src="../scripts/cap-calculator.js?v=20260923-3"></script>
     <script src="../scripts/cap-fonts.js?v=20260814-4"></script>
-    <script src="../scripts/cap-pdf.js?v=20260923-1"></script>
-    <script src="../scripts/cap-app.js?v=20260923-1"></script>
+    <script src="../scripts/cap-pdf.js?v=20260923-3"></script>
+    <script src="../scripts/cap-app.js?v=20260923-3"></script>
 </body>
 </html>

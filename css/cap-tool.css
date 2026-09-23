@@ -620,3 +620,9 @@ input[aria-invalid="true"] { border: 2px solid #b42318; }
     .cap-header .header-row > div { min-width: 0; }
     .cap-header .header-actions { flex-wrap: wrap; }
 }
+
+/* Review sources remain readable at narrow widths and in both colour themes. */
+.cap-tariff-review { margin-top: 12px; padding: 12px; border: 1px solid var(--cap-border); border-radius: 8px; }
+.cap-tariff-review summary { cursor: pointer; font-weight: 700; }
+.cap-tariff-review p { margin: 10px 0 0; overflow-wrap: anywhere; }
+.cap-tariff-review small { display: block; color: var(--cap-muted); }

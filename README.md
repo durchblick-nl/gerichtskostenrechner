@@ -244,3 +244,16 @@ MIT
 ---
 
 [Durchblick Consultancy BV](https://durchblick.nl) • [Source Code](https://github.com/durchblick-nl/gerichtskostenrechner)
+
+### Kantonale CAP-Tarifprüfung vom 23.09.2026
+
+Alle 26 Kantone sind mit amtlichen Rechtsquellen, Prüfbedingungen, Befunden und verbleibenden Lücken im [Prüfbericht](docs/reviews/2026-09-23-kantonale-tarifpruefung.md) erfasst. 54 Referenzvergleiche sind reproduzierbar; dies ist keine vollständige Validierung sämtlicher Tarifpositionen. Die historischen Kurven wurden nicht pauschal als geltende Tarife freigegeben. Die Glarner Parteikostenregel für arbeitsrechtliche Streitigkeiten bis ursprünglich CHF 30’000 wird in beiden kantonalen Instanzen berücksichtigt (keine mutwillige Prozessführung angenommen).
+
+Die kantonalen Kurzbefunde und Gerichts-/Parteientschädigungsquellen erscheinen in DE/FR/IT auf der Seite und im PDF, auch offline. Nach Änderungen am Prüfregister erzeugt `node docs/reviews/cap-tariff-audit-2026-09-23.cjs` den Bericht, den Vergleichsdatensatz und `scripts/cap-tariff-review.js` neu. Danach die CAP-Offlinepakete neu erstellen.
+
+
+### Durchgehender Prozessreview und Teilkorrekturen
+
+Der [Prozessreview](docs/reviews/2026-09-23-prozessreview.md) dokumentiert behobene Fehler und die verbleibenden fachlichen Grenzen. Eigene Nettohonorare können je Instanz eingegeben werden; ein Betrag einschliesslich 0 ersetzt die historische eigene Schätzung, ohne die gegnerische Entschädigung zu verändern. Die eigene MWST kann deaktiviert werden. Ausgewählte gesetzliche Grundrahmen in BE, TI und VS sind separat implementiert; jede Position zeigt ihre Herkunft. **Dies ist keine vollständige kantonale Tarifvalidierung.**
+
+Zusätzliche Prüfungen: `node test-cap-tariff-corrections.cjs`, `node test-cap-integration.cjs`, `node test-cap-pdf-consistency.cjs`. Browserabläufe: `node test-cap-inputs.cjs` mit installiertem Playwright/Chrome und lokalem Server (Standardport 8766; `CAP_TEST_BASE_URL` und `CAP_PLAYWRIGHT_MODULE` sind konfigurierbar).
