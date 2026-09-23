@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Strumento sinistri - Calcolatore delle spese processuali</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        :root {
+            --primary: #3f606f;
+            --primary-light: #5a8a9d;
+            --accent: #cc5c53;
+            --success: #28a745;
+            --warning: #ffc107;
+            --bg-light: #f8f9fa;
+            --border: #dee2e6;
+        }
+
+        .cap-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .cap-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .cap-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .cap-header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .section-number {
+            background: var(--primary);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .section-toggle {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #ccc;
+            border-radius: 26px;
+            transition: 0.3s;
+        }
+
+        .toggle-slider:before {
+            content: "";
+            position: absolute;
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background: var(--success);
+        }
+
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(63, 96, 111, 0.15);
+        }
+
+        .form-group .help-text {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid var(--primary-light);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .info-box.warning {
+            background: #fff3cd;
+            border-color: var(--warning);
+        }
+
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slider-value {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #ddd;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .results-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px solid var(--primary);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .result-card h4 {
+            margin: 0 0 15px 0;
+            color: var(--primary);
+            font-size: 1rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-row.total {
+            font-weight: bold;
+            background: var(--bg-light);
+            margin: 10px -10px -10px;
+            padding: 12px 10px;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .result-amount {
+            font-weight: 500;
+            font-family: 'Courier New', monospace;
+        }
+
+        .total-box {
+            background: var(--primary);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .total-box h3 {
+            margin: 0 0 10px 0;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .total-amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background: #b54a42;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .ausschoepfung-display {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .ausschoepfung-meter {
+            height: 12px;
+            background: #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .ausschoepfung-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success) 0%, var(--warning) 50%, var(--accent) 100%);
+            transition: width 0.3s;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .section-content.collapsed {
+            display: none;
+        }
+
+        .gebuhrenrahmen {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .gebuhrenrahmen span {
+            background: var(--bg-light);
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .gebuhrenrahmen .label {
+            font-weight: 500;
+            color: #666;
+        }
+
+        .btn-small {
+            padding: 8px 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+
+        .btn-small:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-estimate {
+            background: var(--bg-light);
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-estimate:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Tooltips */
+        [data-tooltip] {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dotted #999;
+        }
+
+        [data-tooltip]:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            background: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: normal;
+            white-space: nowrap;
+            max-width: 300px;
+            white-space: normal;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Gebührenrahmen */
+        .fee-range {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 12px 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .warning-box.visible {
+            display: block;
+        }
+
+        .info-box-art114 {
+            background: #d4edda;
+            border-color: var(--success);
+        }
+
+        .info-box-art114-arbeitsrecht {
+            background: #fff3cd;
+            border-color: var(--warning);
+        }
+
+        /* Summary Box */
+        .summary-box {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4e8ed 100%);
+            border: 1px solid var(--primary-light);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Scenario Comparison */
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .scenario-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .scenario-card.best {
+            border-top: 3px solid var(--success);
+        }
+
+        .scenario-card.likely {
+            border-top: 3px solid var(--warning);
+        }
+
+        .scenario-card.worst {
+            border-top: 3px solid var(--accent);
+        }
+
+        .scenario-card h5 {
+            margin: 0 0 10px 0;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .scenario-amount {
+            font-size: 1.3rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Cost Visualization */
+        .cost-bars {
+            margin-top: 20px;
+        }
+
+        .cost-bar-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .cost-bar-label {
+            width: 120px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .cost-bar-container {
+            flex: 1;
+            height: 24px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cost-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .cost-bar-fill.gerichtskosten {
+            background: var(--primary);
+        }
+
+        .cost-bar-fill.anwaltskosten {
+            background: var(--primary-light);
+        }
+
+        .cost-bar-fill.pke {
+            background: var(--accent);
+        }
+
+        .cost-bar-value {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* Timeline */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 50%, var(--accent) 100%);
+            z-index: 0;
+        }
+
+        .timeline-point {
+            text-align: center;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .timeline-dot {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .timeline-dot.inactive {
+            background: #ccc;
+        }
+
+        .timeline-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .timeline-amount {
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .timeline-cumulative {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 3px;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            .section { break-inside: avoid; page-break-inside: avoid; }
+            body { font-size: 10pt; }
+            .cap-container { max-width: 100%; padding: 0; }
+            .cap-header { background: var(--primary) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .results-section { border: 1px solid #333; }
+            .result-card { box-shadow: none; border: 1px solid #ddd; }
+            .total-box { background: var(--primary) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .scenario-card { border: 1px solid #ddd; }
+            .timeline-dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .cost-bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .summary-box { background: #f5f5f5 !important; border: 1px solid #ccc; }
+            h1, h2, h3 { page-break-after: avoid; }
+            @page { margin: 1.5cm; }
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../css/cap-tool.css?v=20260923-1">
+</head>
+<body>
+    <div class="cap-container">
+        <header class="cap-header no-print">
+            <div class="header-row">
+                <div>
+                    <h1>Strumento sinistri - Calcolatore delle spese processuali</h1>
+                    <p>Stima dei costi delle procedure civili</p>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="dark-mode-toggle" aria-label="Attiva/disattiva la modalità scura" onclick="DarkMode.toggle()"><i aria-hidden="true"></i></button>
+                    <a href="../de/cap-tool.html" class="lang-switch" lang="de" aria-label="Deutsch">DE</a><a href="../fr/cap-tool.html" class="lang-switch" lang="fr" aria-label="Français">FR</a><a href="../it/cap-tool.html" class="lang-switch" lang="it" aria-label="Italiano" aria-current="page">IT</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- BASISDATEN -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">1</span>
+                <h2 class="section-title">Dati di base</h2>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fallnummer">Numero pratica</label>
+                    <input type="text" id="fallnummer" placeholder="ad es. 2025-12345">
+                </div>
+                <div class="form-group">
+                    <label for="datum">Data</label>
+                    <input type="date" id="datum">
+                </div>
+                <div class="form-group">
+                    <label for="kanton">Foro (cantone)</label>
+                    <select id="kanton">
+                        <option value="AG">Argovia</option>
+                        <option value="BE">Berna</option>
+                        <option value="BS">Basilea Città</option>
+                        <option value="GE">Ginevra</option>
+                        <option value="LU">Lucerna</option>
+                        <option value="SG">San Gallo</option>
+                        <option value="TI" selected>Ticino</option>
+                        <option value="VD">Vaud</option>
+                        <option value="VS">Vallese</option>
+                        <option value="ZH">Zurigo</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="verfahrensart">Tipo di procedura</label>
+                    <select id="verfahrensart">
+                        <option value="ordentlich">Procedura ordinaria / semplificata</option>
+                        <option value="summarisch">Procedura sommaria</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rechtsgebiet"><span data-tooltip="Art. 113/114 CPC: alcuni settori prevedono esenzioni dalle spese processuali">Settore giuridico</span></label>
+                    <select id="rechtsgebiet">
+                        <option value="standard">Standard (soggetto a spese)</option>
+                        <option value="arbeitsrecht">Diritto del lavoro (esenzione cantonale fino a CHF 30’000)</option>
+                        <option value="mietrecht">Locazione di abitazioni/locali commerciali (conciliazione gratuita)</option>
+                        <option value="gleichstellung">Legge sulla parità dei sessi (esenzione cantonale)</option>
+                        <option value="behinderten">Legge sui disabili (esenzione cantonale)</option>
+                        <option value="mitwirkung">Legge sulla partecipazione (esenzione cantonale)</option>
+                        <option value="zusatzversicherung">Assicurazione complementare malattia (esenzione cantonale)</option>
+                        <option value="datenschutz">Legge sulla protezione dei dati (esenzione cantonale)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="data-basis" id="canton-data-basis" aria-live="polite"></div>
+
+            <div class="info-box info-box-art114" id="art114-info" style="display: none;">
+                <strong>Art. 113 CPC - Conciliazione gratuita:</strong> Per questo settore non vengono addebitate spese processuali nella conciliazione.
+            </div>
+
+            <div class="info-box info-box-art114-arbeitsrecht" id="art114-arbeitsrecht-warning" style="display: none;">
+                <strong>Avvertenza sul diritto del lavoro:</strong> Oltre CHF 30’000 di valore iniziale della causa, l’esenzione secondo gli art. 113/114 CPC non si applica. Ciò vale anche se il valore si riduce nell’impugnazione cantonale. Restano riservate ulteriori esenzioni cantonali.
+            </div>
+
+            <div class="info-box">
+                <strong>Valore litigioso:</strong> Il valore litigioso determina le spese processuali e gli onorari. Corrisponde al valore dell’oggetto controverso (ad es. la pretesa fatta valere). Nell’appello/reclamo può cambiare se viene impugnata solo una parte della decisione.
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="streitwert1"><span data-tooltip="Valore della pretesa o dell’oggetto controverso">Valore litigioso prima istanza (CHF)</span></label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="number" id="streitwert1" value="50000" min="0" step="any" style="flex: 1;">
+                        <button type="button" class="btn-small" onclick="syncStreitwert()" title="Usa lo stesso valore per tutte le istanze">&#x21BB; Sincronizza</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="streitwert2"><span data-tooltip="Può cambiare se si impugna solo una parte della decisione">Valore litigioso seconda istanza (CHF)</span></label>
+                    <input type="number" id="streitwert2" value="50000" min="0" step="any" tabindex="5">
+                </div>
+                <div class="form-group">
+                    <label for="streitwert3"><span data-tooltip="Tribunale federale: verificare separatamente ammissibilità e soglie secondo la LTF">Valore litigioso terza istanza (CHF)</span></label>
+                    <input type="number" id="streitwert3" value="50000" min="0" step="any">
+                </div>
+            </div>
+
+            <div class="warning-box" id="streitwert-warning">
+                <strong>Avvertenza art. 199 CPC:</strong> Per un valore litigioso di almeno CHF 100’000, le parti possono rinunciare di comune accordo alla conciliazione. Ciò può ridurre tempi e costi.
+            </div>
+
+            <div class="warning-box" id="streitwert-instanz-warning">
+                <strong>Avvertenza sul valore litigioso:</strong> Il valore litigioso della seconda/terza istanza supera quello della prima. Verificare che i valori inseriti corrispondano alle conclusioni effettivamente controverse.
+            </div>
+        </section>
+
+        <!-- BEMESSUNGSKRITERIEN -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">2</span>
+                <h2 class="section-title">Criteri di calcolo</h2>
+            </div>
+
+            <div class="info-box">
+                <strong>Posizione nella fascia:</strong> I criteri determinano la posizione del costo nella fascia del modello. 0 = minimo, 8 = massimo per criterio. Non si tratta di una formula legale universale.
+            </div>
+
+            <div class="form-grid">
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label>Tempo necessario</label>
+                        <span class="slider-value" id="zeitaufwand-label">medio</span>
+                    </div>
+                    <input type="range" id="zeitaufwand" min="0" max="8" step="2" value="4">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label>Importanza della causa</label>
+                        <span class="slider-value" id="bedeutung-label">medio</span>
+                    </div>
+                    <input type="range" id="bedeutung" min="0" max="8" step="2" value="4">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label>Difficoltà del caso</label>
+                        <span class="slider-value" id="schwierigkeit-label">medio</span>
+                    </div>
+                    <input type="range" id="schwierigkeit" min="0" max="8" step="2" value="4">
+                </div>
+            </div>
+
+            <div class="ausschoepfung-display">
+                <strong>Posizione nella fascia del modello:</strong>
+                <div class="ausschoepfung-meter">
+                    <div class="ausschoepfung-fill" id="ausschoepfung-fill" style="width: 50%"></div>
+                </div>
+                <span id="ausschoepfung-prozent">50%</span>
+            </div>
+
+            <div class="form-grid" style="margin-top: 20px;">
+                <div class="form-group">
+                    <label for="erfolgsaussichten">Prospettive di successo</label>
+                    <select id="erfolgsaussichten">
+                        <option value="optimistisch">Ottimistico (transazione)</option>
+                        <option value="neutral">Neutro</option>
+                        <option value="pessimistisch" selected>Pessimistico (soccombenza totale)</option>
+                    </select>
+                    <span class="help-text">Influisce sul calcolo delle ripetibili alla controparte</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- AUSSERGERICHTLICH -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">3</span>
+                <h2 class="section-title">Composizione stragiudiziale</h2>
+                <div class="section-toggle">
+                    <span>Attiva</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="aussergerichtlich-aktiv" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="aussergerichtlich-content" class="section-content">
+                <div class="info-box">
+                    <strong>Fase stragiudiziale:</strong> Comprende corrispondenza, trattative, solleciti e discussioni transattive prima dell’introduzione della causa. Può consentire di evitare un processo.
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="stunden-anwalt">Ore dell’avvocato</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="number" id="stunden-anwalt" value="0" min="0" style="flex: 1;" step="any">
+                            <button type="button" class="btn-small btn-estimate" onclick="estimateHours()" title="Stima basata sul valore litigioso">Stima</button>
+                        </div>
+                        <span class="help-text" id="stunden-help">Fare clic su «Stima» per un valore indicativo</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="stundenansatz">Tariffa oraria (CHF)</label>
+                        <input type="number" id="stundenansatz" value="250" min="0" step="any">
+                        <span class="help-text">Indicazione del modello: CHF 200-400/h secondo l’esperienza</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="expertisen">Perizie (CHF)</label>
+                        <input type="number" id="expertisen" value="0" min="0" step="any">
+                        <span class="help-text">Accertamenti, valutazioni e perizie private</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="betreibung">Spese di esecuzione/rigetto dell’opposizione (CHF)</label>
+                        <input type="number" id="betreibung" value="0" min="0" step="any">
+                        <span class="help-text">Se è già stata avviata un’esecuzione</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="schlichtung-aktiv" checked>
+                        <span>Includi la procedura di conciliazione</span>
+                    </label>
+                    <span class="help-text" style="margin-left: 30px;">Di regola prima della causa civile; considerare eccezioni e rinuncia secondo gli art. 198/199 CPC.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. INSTANZ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">4</span>
+                <h2 class="section-title">Prima istanza - Procedura giudiziaria</h2>
+                <div class="section-toggle">
+                    <span>Attiva</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="instanz1-aktiv" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="instanz1-content" class="section-content">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="honorar-vereinbarung">Onorario supplementare concordato (CHF)</label>
+                        <input type="number" id="honorar-vereinbarung" value="0" min="0" step="any">
+                        <span class="help-text">Importo aggiunto all’onorario stimato dal modello</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>Onorario secondo il modello:</strong> L’onorario è stimato con le curve storiche CAP. Non è una tariffa cantonale interamente verificata. L’accordo effettivo con il proprio avvocato può differire.
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. INSTANZ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">5</span>
+                <h2 class="section-title">Seconda istanza - Appello / reclamo</h2>
+                <div class="section-toggle">
+                    <span>Attiva</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="instanz2-aktiv">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+            <div id="instanz2-content" class="section-content collapsed">
+                <div class="info-box">
+                    Il modello stima i costi in base al valore litigioso della seconda istanza e ai criteri selezionati. Non distingue tutte le regole di appello e reclamo.
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. INSTANZ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">6</span>
+                <h2 class="section-title">Terza istanza - Tribunale federale</h2>
+                <div class="section-toggle">
+                    <span>Attiva</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="instanz3-aktiv">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+            <div id="instanz3-content" class="section-content collapsed">
+                <div class="info-box">
+                    Il modello usa curve storiche per il Tribunale federale. Le tariffe e le regole speciali della LTF restano da verificare integralmente.
+                </div>
+            </div>
+        </section>
+
+        <!-- ERGEBNISSE -->
+        <div id="calculation-error" class="cap-model-status" role="alert" hidden></div>
+        <section class="section results-section" id="results-section">
+            <div class="section-header">
+                <span class="section-number">&#10003;</span>
+                <h2 class="section-title">Riepilogo dei costi</h2>
+            </div>
+
+            <div class="results-grid">
+                <!-- Aussergerichtlich -->
+                <div class="result-card" id="result-aussergerichtlich">
+                    <h4>Fase stragiudiziale</h4>
+                    <div class="result-row">
+                        <span>Onorario dell’avvocato</span>
+                        <span class="result-amount" id="r-ag-honorar">CHF 0.00</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Spese accessorie (3%)</span>
+                        <span class="result-amount" id="r-ag-spesen">CHF 0.00</span>
+                    </div>
+                    <div class="result-row">
+                        <span>IVA (8.1%)</span>
+                        <span class="result-amount" id="r-ag-mwst">CHF 0.00</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Conciliazione</span>
+                        <span class="result-amount" id="r-ag-schlichtung">CHF 0.00</span>
+                    </div>
+                    <div class="result-row total">
+                        <span>Totale</span>
+                        <span class="result-amount" id="r-ag-total">CHF 0.00</span>
+                    </div>
+                </div>
+
+                <!-- 1. Instanz -->
+                <div class="result-card" id="result-instanz1">
+                    <h4>Prima istanza</h4>
+                    <div class="result-row">
+                        <span>Spese processuali</span>
+                        <span class="result-amount" id="r-i1-gericht">CHF 0.00</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Onorario (modello)</span>
+                        <span class="result-amount" id="r-i1-honorar">CHF 0.00</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Spese accessorie + IVA</span>
+                        <span class="result-amount" id="r-i1-nebenkosten">CHF 0.00</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Ripetibili (soccombenza)</span>
+                        <span class="result-amount" id="r-i1-pke">CHF 0.00</span>
+                    </div>
+                    <div class="result-row total">
+                        <span>Totale</span>
+                        <span class="result-amount" id="r-i1-total">CHF 0.00</span>
+                    </div>
+                </div>
+
+                <!-- 2. Instanz -->
+                <div class="result-card hidden" id="result-instanz2">
+                    <h4>Seconda istanza</h4>
+                    <div class="result-row">
+                        <span>Spese processuali</span>
+                        <span class="result-amount" id="r-i2-gericht">CHF 0.00</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Onorario dell’avvocato</span>
+                        <span class="result-amount" id="r-i2-honorar">CHF 0.00</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Spese accessorie + IVA</span>
+                        <span class="result-amount" id="r-i2-nebenkosten">CHF 0.00</span>
+                    </div>
+                    <div class="result-row total">
+                        <span>Totale</span>
+                        <span class="result-amount" id="r-i2-total">CHF 0.00</span>
+                    </div>
+                </div>
+
+                <!-- 3. Instanz -->
+                <div class="result-card hidden" id="result-instanz3">
+                    <h4>Terza istanza (TF)</h4>
+                    <div class="result-row">
+                        <span>Spese processuali</span>
+                        <span class="result-amount" id="r-i3-gericht">CHF 0.00</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Onorario dell’avvocato</span>
+                        <span class="result-amount" id="r-i3-honorar">CHF 0.00</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Spese accessorie + IVA</span>
+                        <span class="result-amount" id="r-i3-nebenkosten">CHF 0.00</span>
+                    </div>
+                    <div class="result-row total">
+                        <span>Totale</span>
+                        <span class="result-amount" id="r-i3-total">CHF 0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Visualisierung -->
+            <div class="timeline" id="cost-timeline">
+                <div class="timeline-point">
+                    <div class="timeline-dot" id="tl-dot-ag">SG</div>
+                    <div class="timeline-label">Fase stragiudiziale</div>
+                    <div class="timeline-amount" id="tl-ag">CHF 0</div>
+                    <div class="timeline-cumulative" id="tl-ag-cum">Cumulato: CHF 0</div>
+                </div>
+                <div class="timeline-point">
+                    <div class="timeline-dot" id="tl-dot-i1">1</div>
+                    <div class="timeline-label">Prima istanza</div>
+                    <div class="timeline-amount" id="tl-i1">CHF 0</div>
+                    <div class="timeline-cumulative" id="tl-i1-cum">Cumulato: CHF 0</div>
+                </div>
+                <div class="timeline-point">
+                    <div class="timeline-dot inactive" id="tl-dot-i2">2</div>
+                    <div class="timeline-label">Seconda istanza</div>
+                    <div class="timeline-amount" id="tl-i2">-</div>
+                    <div class="timeline-cumulative" id="tl-i2-cum"></div>
+                </div>
+                <div class="timeline-point">
+                    <div class="timeline-dot inactive" id="tl-dot-i3">3</div>
+                    <div class="timeline-label">Tribunale federale</div>
+                    <div class="timeline-amount" id="tl-i3">-</div>
+                    <div class="timeline-cumulative" id="tl-i3-cum"></div>
+                </div>
+            </div>
+
+            <!-- Szenario-Vergleich -->
+            <h4 style="margin: 25px 0 10px; color: var(--primary);">Confronto degli scenari</h4>
+            <div class="scenario-grid">
+                <div class="scenario-card best">
+                    <h5>Vittoria (modello)</h5>
+                    <div class="scenario-amount" id="scenario-best">CHF 0</div>
+                    <div class="fee-range">Spese proprie prima delle ripetibili ricevute</div>
+                </div>
+                <div class="scenario-card likely">
+                    <h5>Modello di transazione</h5>
+                    <div class="scenario-amount" id="scenario-likely">CHF 0</div>
+                    <div class="fee-range">50% delle spese processuali</div>
+                </div>
+                <div class="scenario-card worst">
+                    <h5>Rischio di costo completo</h5>
+                    <div class="scenario-amount" id="scenario-worst">CHF 0</div>
+                    <div class="fee-range">Compresa la controparte</div>
+                </div>
+            </div>
+
+            <!-- Kostenaufschlüsselung Balken -->
+            <h4 style="margin: 25px 0 10px; color: var(--primary);">Composizione dei costi</h4>
+            <div class="cost-bars">
+                <div class="cost-bar-row">
+                    <span class="cost-bar-label">Spese processuali</span>
+                    <div class="cost-bar-container">
+                        <div class="cost-bar-fill gerichtskosten" id="bar-gericht" style="width: 0%"></div>
+                        <span class="cost-bar-value" id="bar-gericht-val">CHF 0</span>
+                    </div>
+                </div>
+                <div class="cost-bar-row">
+                    <span class="cost-bar-label">Costi legali</span>
+                    <div class="cost-bar-container">
+                        <div class="cost-bar-fill anwaltskosten" id="bar-anwalt" style="width: 0%"></div>
+                        <span class="cost-bar-value" id="bar-anwalt-val">CHF 0</span>
+                    </div>
+                </div>
+                <div class="cost-bar-row">
+                    <span class="cost-bar-label">Ripetibili (soccombenza)</span>
+                    <div class="cost-bar-container">
+                        <div class="cost-bar-fill pke" id="bar-pke" style="width: 0%"></div>
+                        <span class="cost-bar-value" id="bar-pke-val">CHF 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="total-box">
+                <h3>Spesa totale prevista</h3>
+                <div class="total-amount" id="r-gesamt">CHF 0.00</div>
+            </div>
+
+            <!-- Zusammenfassung -->
+            <div class="summary-box" id="summary-box">
+                <strong>Sintesi:</strong> <span id="summary-text">La sintesi del calcolo apparirà qui.</span>
+            </div>
+
+            <div class="calculation-proof" id="calculation-proof"></div>
+
+            <div class="action-buttons no-print">
+                <button class="btn btn-accent" onclick="exportPDF()">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                        <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                    </svg>
+                    Salva come PDF
+                </button>
+                <button class="btn btn-outline" onclick="printPDF()" title="Crea il PDF Allianz e apre la finestra di stampa">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/>
+                        <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/>
+                    </svg>
+                    Stampa
+                </button>
+                <button class="btn btn-outline" onclick="resetForm()">Reimposta</button>
+            </div>
+        </section>
+
+        <section class="section source-section no-print" id="sources">
+            <div class="section-header">
+                <span class="section-number">i</span>
+                <h2 class="section-title">Metodo, testi di legge e fonti</h2>
+            </div>
+            <p class="source-intro" id="source-hint">Il calcolo unisce le curve storiche CAP a parametri legali e modelli cantonali indicativi chiaramente segnalati. I collegamenti rimandano a fonti giuridiche ufficiali.</p>
+            <div class="method-overview">
+                <div><strong>Che cosa viene calcolato?</strong><span>Spese processuali, propri costi legali, spese accessorie, IVA ed eventuali ripetibili per le istanze selezionate.</span></div>
+                <div><strong>Come viene determinato l’importo?</strong><span>Valore litigioso e procedura selezionano una curva storica. Tra le soglie si interpola linearmente. I tre criteri determinano l’importo nella fascia del modello, che non è una fascia tariffaria legale convalidata.</span></div>
+                <div><strong>Quale base di dati si applica?</strong><span>Le curve Excel, le curve integrate e i modelli indicativi sono distinti esplicitamente per il cantone selezionato.</span></div>
+                <div><strong>Quanto è aggiornato il calcolo?</strong><span>Correzione parziale del 23.09.2026: verifica dei dati e dei limiti, nessuna conciliazione sommaria ed esenzioni cantonali per i settori proposti. La verifica completa delle tariffe storiche CAP resta aperta. IVA: 8,1%.</span></div>
+            </div>
+            <h3 class="source-subtitle">Diritto federale</h3>
+            <ul class="federal-sources" id="federal-sources"></ul>
+            <h3 class="source-subtitle">Tutti i 26 cantoni</h3>
+            <ul class="canton-sources" id="canton-sources"></ul>
+            <div class="method-note" id="source-method"><strong>Metodo:</strong> I dieci cantoni CAP originari usano curve estratte dal file Excel. TI, VD e VS contengono una stima supplementare segnalata per gli onorari nella procedura sommaria. Gli altri sedici cantoni sono modelli indicativi basati sulla curva CAP zurighese e su un fattore documentato. Non sono preventivi vincolanti di un tribunale.</div>
+            <div class="method-note">
+                <strong>Limiti importanti:</strong> Non sono compresi in particolare prove, traduzioni, perizie giudiziarie, trasferte, supplementi particolari, gratuito patrocinio e decisioni discrezionali divergenti. Dal 1° gennaio 2025 l’anticipo secondo l’art. 98 CPC è di norma limitato alla metà delle spese processuali presumibili; ciò non modifica le spese definitive. Le prestazioni legali sono stimate con IVA dell’8,1%.
+            </div>
+        </section>
+
+        <div class="offline-download" style="max-width: 800px; margin: 2rem auto;">
+            <h3>Scarica la versione offline</h3>
+            <p class="ironic">Il calcolo avviene nel browser. Gli ultimi dati vengono salvati localmente per sette giorni. La versione offline funziona anche senza Internet.</p>
+            <a href="../downloads/cap-tool-offline-it.zip" class="download-btn" download>
+                <i class="fas fa-download"></i> Scarica la versione offline
+            </a>
+            <p class="file-info">File ZIP · Funziona senza Internet</p>
+        </div>
+
+        <footer style="text-align: center; padding: 30px; color: #666; font-size: 0.85rem;" class="no-print">
+            <p><a href="https://durchblick.nl/tools.html" target="_blank" rel="noopener" style="color: #3f606f;">Durchblick Consultancy BV - Strumenti giuridici gratuiti per la Svizzera</a></p>
+            <p>Questo strumento fornisce soltanto una stima orientativa. Le spese effettive possono differire.</p>
+            <p style="margin-top: 10px;">I calcoli avvengono nel browser. I dati del modulo vengono salvati localmente per sette giorni e non inviati a un server.</p>
+        </footer>
+    </div>
+
+    <!-- jsPDF für PDF-Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
+    <script src="../scripts/utils.js"></script>
+    <script src="../scripts/cap-data.js?v=20260923-1"></script>
+    <script src="../scripts/cap-i18n.js?v=20260923-1"></script>
+    <script src="../scripts/cap-provenance.js?v=20260923-1"></script>
+    <script src="../scripts/cap-ui.js?v=20260923-1"></script>
+    <script src="../scripts/cap-calculator.js?v=20260923-1"></script>
+    <script src="../scripts/cap-fonts.js?v=20260814-4"></script>
+    <script src="../scripts/cap-pdf.js?v=20260923-1"></script>
+    <script src="../scripts/cap-app.js?v=20260923-1"></script>
+</body>
+</html>

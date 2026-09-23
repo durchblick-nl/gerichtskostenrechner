@@ -609,3 +609,14 @@ input[type="range"]:focus-visible { outline: 2px solid var(--cap-focus); outline
     .cap-header { border-top-color: #003781; }
     .source-section { display: none; }
 }
+
+[hidden] { display: none !important; }
+input[aria-invalid="true"] { border: 2px solid #b42318; }
+.lang-switch[aria-current="page"] { background: var(--primary); color: white; font-weight: 700; }
+#calculation-error { margin: 1rem 0; }
+
+@media (max-width: 600px) {
+    .cap-header .header-row { flex-wrap: wrap; }
+    .cap-header .header-row > div { min-width: 0; }
+    .cap-header .header-actions { flex-wrap: wrap; }
+}

@@ -4,6 +4,71 @@
  */
 
 const CAPCalculator = {
+    /** Federal exemptions for the supported civil disputes. Art. 115 exceptions
+     * and additional cantonal exemptions require a separate assessment. The original
+     * claim value controls the labour exemption on cantonal appeal as well. */
+    courtExemption(params) {
+        const letters = { gleichstellung: 'a', behinderten: 'b', mitwirkung: 'd', zusatzversicherung: 'e', datenschutz: 'g' };
+        const letter = params.rechtsgebiet === 'arbeitsrecht' && params.streitwert1 > 0 && params.streitwert1 <= 30000
+            ? 'c' : letters[params.rechtsgebiet];
+        return letter ? `114 ${letter}` : null;
+    },
+
+    conciliationRule(params) {
+        if (params.verfahrensart === 'summarisch') return '198 a';
+        if (params.rechtsgebiet === 'mietrecht' || this.courtExemption(params)) return '113';
+        return null;
+    },
+
+    validate(params) {
+        const errors = [];
+        const add = (code, field, extra = {}) => errors.push({ code, field, ...extra });
+        if (!CAP_DATA.kantone[params.kanton]) add('selection', 'kanton');
+        if (!['ordentlich', 'summarisch'].includes(params.verfahrensart)) add('selection', 'verfahrensart');
+        if (!['standard', 'arbeitsrecht', 'mietrecht', 'gleichstellung', 'behinderten', 'mitwirkung', 'zusatzversicherung', 'datenschutz'].includes(params.rechtsgebiet)) add('selection', 'rechtsgebiet');
+        if (!['optimistisch', 'neutral', 'pessimistisch'].includes(params.erfolgsaussichten)) add('selection', 'erfolgsaussichten');
+        for (const field of ['zeitaufwand', 'bedeutung', 'schwierigkeit']) {
+            if (!Number.isFinite(params[field]) || params[field] < 0 || params[field] > 8) add('criterion', field);
+        }
+        const outside = params.aussergerichtlichAktiv !== false;
+        const fields = [
+            ...(outside ? ['stundenAnwalt', 'stundenansatz', 'expertisen', 'betreibung', 'weitereKosten'] : []),
+            ...(params.instanz1Aktiv ? ['honorarVereinbarung'] : [])
+        ];
+        for (const field of fields) {
+            if (!Number.isFinite(params[field]) || params[field] < 0) add('number', field);
+        }
+        const claimNeeded = params.instanz1Aktiv || (outside && params.schlichtung && params.verfahrensart !== 'summarisch') ||
+            (params.instanz2Aktiv && params.rechtsgebiet === 'arbeitsrecht');
+        for (let i = 1; i <= 3; i++) {
+            const active = params[`instanz${i}Aktiv`];
+            const field = `streitwert${i}`;
+            const value = params[field];
+            if (!(active || (i === 1 && claimNeeded))) continue;
+            if (!Number.isFinite(value) || value <= 0) { add('dispute', field); continue; }
+            if (!active || errors.some(e => e.field === 'kanton' || e.field === 'verfahrensart')) continue;
+            const key = i === 3 ? 'bundesgericht' : i === 2 ? 'berufung_2inst' : params.verfahrensart === 'summarisch' ? 'summarisch' : 'ordentlich_1inst';
+            for (const kind of ['gerichtskosten', 'anwaltshonorare']) {
+                if (kind === 'gerichtskosten' && i < 3 && this.courtExemption(params)) continue;
+                const table = i === 3 ? CAP_DATA.bundesgericht[kind] : CAP_DATA.kantone[params.kanton][kind][key];
+                if (!table?.length) { add('unsupported', field, { kind }); continue; }
+                const min = table[0].streitwert;
+                const max = table[table.length - 1].streitwert;
+                if (value < min || value > max) add('range', field, { min, max, kind });
+            }
+        }
+        return errors;
+    },
+
+    assertValid(params) {
+        const errors = this.validate(params);
+        if (errors.length) {
+            const error = new RangeError('CAP calculation cannot be performed for these inputs.');
+            error.issues = errors;
+            throw error;
+        }
+    },
+
     /**
      * Interpoliert einen Wert zwischen zwei Streitwert-Stufen
      */
@@ -172,6 +237,7 @@ const CAPCalculator = {
      * Hauptberechnung - alle Kosten
      */
     berechneAlles(params) {
+        this.assertValid(params);
         const {
             kanton,
             streitwert1,
@@ -179,7 +245,7 @@ const CAPCalculator = {
             streitwert3,
             verfahrensart,
             rechtsgebiet,
-            schlichtungKostenfrei, // Art. 114 ZPO
+            schlichtungKostenfrei, // Legacy input; exemption is derived centrally below.
             zeitaufwand,
             bedeutung,
             schwierigkeit,
@@ -207,7 +273,10 @@ const CAPCalculator = {
         const istOptimistisch = erfolgsaussichten === 'optimistisch';
         const aussergerichtlichIstAktiv = aussergerichtlichAktiv !== false;
 
+        const exemption = this.courtExemption(params);
+        const conciliation = this.conciliationRule(params);
         const result = {
+            regeln: { gerichtskostenbefreiung: exemption, schlichtung: conciliation },
             kanton,
             kantonName: CAP_DATA.kantone[kanton]?.name || { de: kanton, fr: kanton },
             datenqualitaet: CAP_DATA.kantone[kanton]?.datenqualitaet || 'unbekannt',
@@ -280,12 +349,13 @@ const CAPCalculator = {
             szenarien: { obsiegen: 0, vergleich: 0, unterliegen: 0 },
             nachweis: {
                 eingaben: {
-                    verfahrensart, rechtsgebiet, streitwert1, streitwert2, streitwert3,
+                    kanton, verfahrensart, rechtsgebiet, streitwert1, streitwert2, streitwert3,
                     instanz1Aktiv, instanz2Aktiv, instanz3Aktiv,
-                    schlichtung: inkludiereSchlichtung, schlichtungKostenfrei,
+                    schlichtung: inkludiereSchlichtung, schlichtungKostenfrei: !!conciliation,
+                    gerichtskostenbefreiung: exemption, schlichtungsregel: conciliation,
                     aussergerichtlichAktiv: aussergerichtlichIstAktiv,
                     stundenAnwalt: stundenAnwalt || 0,
-                    stundenansatz: stundenansatz || meta.stundensatz_anwalt_default
+                    stundenansatz: stundenansatz ?? meta.stundensatz_anwalt_default
                 },
                 bemessung: {
                     zeitaufwand: zeitaufwand || 0,
@@ -309,14 +379,14 @@ const CAPCalculator = {
 
         // === AUSSERGERICHTLICH ===
         if (aussergerichtlichIstAktiv && stundenAnwalt > 0) {
-            result.aussergerichtlich.honorarAnwalt = stundenAnwalt * (stundenansatz || meta.stundensatz_anwalt_default);
+            result.aussergerichtlich.honorarAnwalt = stundenAnwalt * (stundenansatz ?? meta.stundensatz_anwalt_default);
             result.aussergerichtlich.spesen = result.aussergerichtlich.honorarAnwalt * meta.spesen_prozent;
             result.aussergerichtlich.mwst = (result.aussergerichtlich.honorarAnwalt + result.aussergerichtlich.spesen) * meta.mwst;
         }
 
         if (aussergerichtlichIstAktiv && inkludiereSchlichtung) {
-            // Art. 114 ZPO: Kostenfreies Schlichtungsverfahren bei bestimmten Rechtsgebieten
-            if (schlichtungKostenfrei) {
+            // Art. 113 / 198 ZPO; caller-supplied flags cannot override the rule.
+            if (conciliation) {
                 result.aussergerichtlich.schlichtung = 0;
             } else {
                 result.aussergerichtlich.schlichtung = this.getSchlichtungsgebuehr(streitwert1, kanton);
@@ -342,7 +412,9 @@ const CAPCalculator = {
         if (instanz1Aktiv && streitwert1 > 0) {
             const instanzTyp = verfahrensart === 'summarisch' ? 'summarisch' : 'ordentlich_1inst';
 
-            result.instanz1.gerichtskosten = this.getGerichtskosten(streitwert1, kanton, instanzTyp, ausschoepfung);
+            result.instanz1.gerichtskosten = exemption
+                ? { min: 0, mittel: 0, max: 0, berechnet: 0, nachweis: { methode: 'gesetzliche_befreiung', artikel: exemption } }
+                : this.getGerichtskosten(streitwert1, kanton, instanzTyp, ausschoepfung);
             result.instanz1.anwaltshonorar = this.getAnwaltshonorar(streitwert1, kanton, instanzTyp, ausschoepfung);
 
             const honorarTotal = result.instanz1.anwaltshonorar.berechnet + (honorarVereinbarung || 0);
@@ -366,7 +438,9 @@ const CAPCalculator = {
 
         // === 2. INSTANZ ===
         if (instanz2Aktiv && streitwert2 > 0) {
-            result.instanz2.gerichtskosten = this.getGerichtskosten(streitwert2, kanton, 'berufung_2inst', ausschoepfung);
+            result.instanz2.gerichtskosten = exemption
+                ? { min: 0, mittel: 0, max: 0, berechnet: 0, nachweis: { methode: 'gesetzliche_befreiung', artikel: exemption } }
+                : this.getGerichtskosten(streitwert2, kanton, 'berufung_2inst', ausschoepfung);
             result.instanz2.anwaltshonorar = this.getAnwaltshonorar(streitwert2, kanton, 'berufung_2inst', ausschoepfung);
 
             const honorarTotal = result.instanz2.anwaltshonorar.berechnet;
@@ -450,6 +524,11 @@ const CAPCalculator = {
             formel: 'eigene Kosten + effektive Gerichtskosten + gegebenenfalls PKE'
         };
 
+        if (!Number.isFinite(result.gesamtTotal)) {
+            const error = new RangeError('CAP calculation overflow');
+            error.issues = [{ code: 'overflow', field: 'stundenansatz' }];
+            throw error;
+        }
         return result;
     },
 

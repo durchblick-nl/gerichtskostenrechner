@@ -1,45 +1,39 @@
+if (typeof module !== 'undefined' && module.exports) {
+    global.CAPLocale = require('./cap-i18n.js');
+    global.CAPCalculator = require('./cap-calculator.js');
+}
 /** Describes the actual CAP model; it does not certify or change its prices. */
 const CAPProvenance = {
     status(lang = 'de') {
-        return lang === 'fr'
-            ? 'Modèle historique, tarifs non entièrement validés. Les courbes proviennent du fichier CAP v032016_2 (version désignée 2016). La date technique du 14.08.2026 ne constitue pas une validation des tarifs en vigueur. Le contrôle du 22.09.2026 a relevé des écarts et des règles manquantes.'
-            : 'Historisches Modell, Tarife nicht vollständig validiert. Die Kurven stammen aus der CAP-Datei v032016_2 (Versionsbezeichnung 2016). Der technische Datenstand 14.08.2026 ist keine Bestätigung der geltenden Tarife. Die Prüfung vom 22.09.2026 hat Abweichungen und fehlende Regeln festgestellt.';
+        return CAPLocale.pick(lang,
+            'Teilkorrektur vom 23.09.2026 umgesetzt: Eingabe- und Bereichsprüfung, Ausschluss der summarischen Schlichtung und Gerichtskostenbefreiungen nach Art. 114 ZPO für die auswählbaren Sachgebiete. Offen bleiben die vollständige Prüfung und Korrektur der kantonalen und bundesgerichtlichen Tarife sowie der Honorar- und Szenarioannahmen. Die historischen CAP-Kurven sind weiterhin Schätzgrundlagen, keine bestätigten aktuellen Tarife.',
+            'Correction partielle du 23.09.2026: validation des saisies et limites, exclusion de la conciliation en procédure sommaire et exonérations selon l’art. 114 CPC pour les domaines proposés. La vérification et la correction complètes des tarifs cantonaux et fédéraux, des honoraires et des scénarios restent ouvertes. Les courbes CAP historiques restent des bases d’estimation, pas des tarifs actuels validés.',
+            'Correzione parziale del 23.09.2026: verifica dei dati e dei limiti, esclusione della conciliazione nella procedura sommaria ed esenzioni secondo l’art. 114 CPC per i settori proposti. Restano aperte la verifica e la correzione complete delle tariffe cantonali e federali, degli onorari e degli scenari. Le curve CAP storiche rimangono basi di stima, non tariffe attuali convalidate.');
     },
 
     origin(code, kind, tableKey, lang = 'de') {
         const fr = lang === 'fr';
         if (tableKey === 'bundesgericht') {
-            return fr
-                ? 'Courbe fédérale reprise du fichier Excel CAP 2016. Les fourchettes et les règles spéciales ne sont pas entièrement reproduites. Le canton sélectionné ne modifie pas cette courbe.'
-                : 'Bundesgerichtskurve aus der CAP-Excel-Datei 2016. Tarifrahmen und Sonderregeln werden nicht vollständig abgebildet. Die Kantonsauswahl verändert diese Kurve nicht.';
+            return CAPLocale.pick(lang, 'Bundesgerichtskurve aus der CAP-Excel-Datei 2016. Tarifrahmen und Sonderregeln werden nicht vollständig abgebildet. Die Kantonsauswahl verändert diese Kurve nicht.', 'Courbe fédérale reprise du fichier Excel CAP 2016. Les fourchettes et les règles spéciales ne sont pas entièrement reproduites. Le canton sélectionné ne modifie pas cette courbe.', "Curva federale tratta dal file Excel CAP 2016. Le fasce tariffarie e le regole speciali non sono riprodotte integralmente. Il cantone selezionato non modifica questa curva.");
         }
         const canton = CAP_DATA.kantone[code];
         if (canton?.datenqualitaet === 'orientierungsmodell') {
-            return fr
-                ? `Estimation: courbe CAP de Zurich (2016) × ${canton.faktor}. Ce facteur est une hypothèse du modèle, pas un coefficient prescrit par le droit de ${code}. Il s’applique aussi aux honoraires et à la conciliation.`
-                : `Schätzung: Zürcher CAP-Kurve (2016) × ${canton.faktor}. Dieser Faktor ist eine Modellannahme, kein gesetzlich vorgeschriebener Faktor für ${code}. Er gilt auch für Anwaltshonorare und Schlichtung.`;
+            return CAPLocale.pick(lang, `Schätzung: Zürcher CAP-Kurve (2016) × ${canton.faktor}. Dieser Faktor ist eine Modellannahme, kein gesetzlich vorgeschriebener Faktor für ${code}. Er gilt auch für Anwaltshonorare und Schlichtung.`, `Estimation: courbe CAP de Zurich (2016) × ${canton.faktor}. Ce facteur est une hypothèse du modèle, pas un coefficient prescrit par le droit de ${code}. Il s’applique aussi aux honoraires et à la conciliation.`, `Stima: curva CAP zurighese (2016) × ${canton.faktor}. Il fattore è un’ipotesi del modello, non un coefficiente prescritto dal diritto di ${code}. Si applica anche agli onorari e alla conciliazione.`);
         }
-        if (kind === 'schlichtung') return fr
-            ? 'Paliers de conciliation du modèle CAP: saisis dans le générateur (BS: repris du fichier). Le lien vers la loi ne valide pas ces montants. La sélection utilise un palier ou un pourcentage, sans interpolation.'
-            : 'Schlichtungsstufen des CAP-Modells: im Generator hinterlegt (BS: aus der Datei übernommen). Der Gesetzeslink validiert diese Beträge nicht. Auswahl einer Stufe oder eines Prozentsatzes, ohne Interpolation.';
+        if (kind === 'schlichtung') return CAPLocale.pick(lang, 'Schlichtungsstufen des CAP-Modells: im Generator hinterlegt (BS: aus der Datei übernommen). Der Gesetzeslink validiert diese Beträge nicht. Auswahl einer Stufe oder eines Prozentsatzes, ohne Interpolation.', 'Paliers de conciliation du modèle CAP: saisis dans le générateur (BS: repris du fichier). Le lien vers la loi ne valide pas ces montants. La sélection utilise un palier ou un pourcentage, sans interpolation.', "Soglie di conciliazione del modello CAP: inserite nel generatore (BS: riprese dal file). Il collegamento alla legge non convalida gli importi. Selezione di una soglia o di una percentuale, senza interpolazione.");
         if (kind === 'anwaltshonorare' && tableKey === 'summarisch' && ['TI', 'VD', 'VS'].includes(code)) {
-            return fr
-                ? 'Estimation complémentaire: 50% des honoraires ordinaires du fichier CAP 2016. Le fichier ne contient pas de barème sommaire distinct pour ce canton; ce taux n’est pas validé comme règle légale.'
-                : 'Ergänzende Schätzung: 50% des ordentlichen CAP-Honorars von 2016. Eine eigene summarische Honorartabelle fehlt in der Datei für diesen Kanton; der Abschlag ist nicht als gesetzliche Regel validiert.';
+            return CAPLocale.pick(lang, 'Ergänzende Schätzung: 50% des ordentlichen CAP-Honorars von 2016. Eine eigene summarische Honorartabelle fehlt in der Datei für diesen Kanton; der Abschlag ist nicht als gesetzliche Regel validiert.', 'Estimation complémentaire: 50% des honoraires ordinaires du fichier CAP 2016. Le fichier ne contient pas de barème sommaire distinct pour ce canton; ce taux n’est pas validé comme règle légale.', "Stima supplementare: 50% dell’onorario ordinario CAP 2016. Il file non contiene una tabella distinta per gli onorari nella procedura sommaria di questo cantone; la riduzione non è verificata come regola legale.");
         }
-        return fr
-            ? `Courbe ${code} extraite du fichier CAP v032016_2 (version désignée 2016). Un montant repris exactement du tableau n’est pas pour autant un montant légal vérifié. Le lien vers la loi sert au contrôle; il ne prouve pas l’origine de chaque valeur.`
-            : `Kurve ${code} aus der CAP-Datei v032016_2 (Versionsbezeichnung 2016). Ein exakt übernommener Tabellenwert ist deshalb noch kein geprüfter gesetzlicher Betrag. Der Gesetzeslink dient zum Abgleich; er belegt nicht die Herkunft jeder Zahl.`;
+        return CAPLocale.pick(lang, `Kurve ${code} aus der CAP-Datei v032016_2 (Versionsbezeichnung 2016). Ein exakt übernommener Tabellenwert ist deshalb noch kein geprüfter gesetzlicher Betrag. Der Gesetzeslink dient zum Abgleich; er belegt nicht die Herkunft jeder Zahl.`, `Courbe ${code} extraite du fichier CAP v032016_2 (version désignée 2016). Un montant repris exactement du tableau n’est pas pour autant un montant légal vérifié. Le lien vers la loi sert au contrôle; il ne prouve pas l’origine de chaque valeur.`, `Curva ${code} tratta dal file CAP v032016_2 (versione denominata 2016). Un valore ripreso esattamente dalla tabella non è necessariamente un importo legale verificato. Il collegamento alla legge serve al confronto, non prova l’origine di ogni valore.`);
     },
 
     method(trace, lang = 'de') {
-        if (!trace) return lang === 'fr' ? 'Aucun calcul tarifaire.' : 'Keine Tarifberechnung.';
+        if (!trace) return CAPLocale.pick(lang, 'Keine Tarifberechnung.', 'Aucun calcul tarifaire.', "Nessun calcolo tariffario.");
         const fr = lang === 'fr';
-        if (trace.methode === 'exakter_tabellenwert') return fr ? 'Palier exact du modèle (pas une validation légale).' : 'Exakter Modelltabellenwert (keine rechtliche Validierung).';
-        if (trace.methode === 'lineare_interpolation') return fr ? 'Interpolation linéaire entre deux paliers du modèle.' : 'Lineare Interpolation zwischen zwei Modellstützpunkten.';
-        return fr
-            ? 'Hors des paliers disponibles: le montant du palier limite est conservé. Aucune extrapolation; résultat non fiable pour cette valeur litigieuse.'
-            : 'Ausserhalb der vorhandenen Stützpunkte: Der Randwert wird festgehalten. Keine Hochrechnung; Ergebnis für diesen Streitwert nicht belastbar.';
+        if (trace.methode === 'gesetzliche_befreiung') return CAPLocale.pick(lang, `Gerichtskostenbefreiung: Art. ${trace.artikel} ZPO (Art. 115 vorbehalten).`, `Exonération: art. ${trace.artikel} CPC (art. 115 réservé).`, `Esenzione: art. ${trace.artikel} CPC (riservato l’art. 115).`);
+        if (trace.methode === 'exakter_tabellenwert') return CAPLocale.pick(lang, 'Exakter Modelltabellenwert (keine rechtliche Validierung).', 'Palier exact du modèle (pas une validation légale).', "Valore esatto della tabella del modello (nessuna convalida giuridica).");
+        if (trace.methode === 'lineare_interpolation') return CAPLocale.pick(lang, 'Lineare Interpolation zwischen zwei Modellstützpunkten.', 'Interpolation linéaire entre deux paliers du modèle.', "Interpolazione lineare tra due soglie del modello.");
+        return CAPLocale.pick(lang, 'Ausserhalb der vorhandenen Stützpunkte: Berechnung nicht unterstützt. Keine Hochrechnung.', 'Hors des paliers disponibles: calcul non pris en charge. Aucune extrapolation.', "Al di fuori delle soglie disponibili: il calcolo non è supportato. Nessuna estrapolazione.");
     },
 
     limitations(params = {}, lang = 'de') {
@@ -50,26 +44,29 @@ const CAPProvenance = {
         const fr = lang === 'fr';
         const items = [];
         const add = (title, text) => items.push({ title, text });
-        const exempt = ['gleichstellung', 'behinderten', 'mitwirkung', 'zusatzversicherung', 'datenschutz'].includes(params.rechtsgebiet) ||
-            (params.rechtsgebiet === 'arbeitsrecht' && params.streitwert1 <= 30000);
-        if (exempt) add(fr ? 'Exonération des frais judiciaires' : 'Gerichtskostenbefreiung', fr
-            ? 'Domaine avec exonération possible selon l’art. 114 CPC: le modèle calcule néanmoins des frais de décision cantonaux. Vérifier les conditions et corriger la réserve avant utilisation. Les règles du Tribunal fédéral sont distinctes.'
-            : 'Rechtsgebiet mit möglicher Gerichtskostenbefreiung nach Art. 114 ZPO: Das Modell berechnet trotzdem kantonale Entscheidgebühren. Voraussetzungen prüfen und Reserve vor Verwendung korrigieren. Für das Bundesgericht gelten eigene Regeln.');
-        if (params.verfahrensart === 'summarisch' && params.schlichtung && params.aussergerichtlichAktiv !== false) add(fr ? 'Conciliation et procédure sommaire' : 'Schlichtung im summarischen Verfahren', fr
-            ? 'Conciliation activée en procédure sommaire: elle est exclue par l’art. 198 let. a CPC. Le modèle conserve actuellement la sélection; désactiver la conciliation pour ce scénario.'
-            : 'Schlichtung im summarischen Verfahren aktiviert: Sie entfällt nach Art. 198 lit. a ZPO. Das Modell übernimmt die Auswahl derzeit trotzdem; Schlichtung für dieses Szenario ausschalten.');
-        if (params.instanz3Aktiv) add(fr ? 'Tribunal fédéral' : 'Bundesgericht', fr
-            ? 'Tribunal fédéral: recevabilité, seuil de valeur litigieuse et frais réduits selon l’art. 65 al. 4 LTF ne sont pas contrôlés automatiquement.'
-            : 'Bundesgericht: Zulässigkeit, Streitwertgrenze und reduzierte Gebühren nach Art. 65 Abs. 4 BGG werden nicht automatisch geprüft.');
-        for (let i = 1; i <= 3; i++) {
-            if (params[`instanz${i}Aktiv`] && !(params[`streitwert${i}`] > 0)) add(fr ? `Valeur litigieuse – instance ${i}` : `Fehlender Streitwert – Instanz ${i}`, fr
-                ? `Instance ${i}: sans valeur litigieuse positive, le modèle affiche zéro. Cela ne signifie pas que la procédure est gratuite; les affaires non patrimoniales ne sont pas modélisées.`
-                : `Instanz ${i}: Ohne positiven Streitwert zeigt das Modell null an. Das bedeutet keine Kostenfreiheit; nicht vermögensrechtliche Verfahren sind nicht modelliert.`);
-        }
-        const titles = fr
+        const exempt = CAPCalculator.courtExemption(params);
+        const active = params.instanz1Aktiv || params.instanz2Aktiv || params.instanz3Aktiv;
+        if (exempt && (params.instanz1Aktiv || params.instanz2Aktiv)) add(CAPLocale.pick(lang, 'Behoben: Gerichtskostenbefreiung', 'Corrigé: exonération', 'Corretto: esenzione'), CAPLocale.pick(lang,
+            `Kantonale Gerichtskosten auf CHF 0 nach Art. ${exempt} ZPO. Im Arbeitsrecht zählt auch für kantonale Rechtsmittel der ursprüngliche Streitwert (1. Instanz). Voraussetzung: Die gewählte ZPO-Sachmaterie trifft zu; keine bös- oder mutwillige Prozessführung nach Art. 115. Anwaltskosten und Parteientschädigungen bleiben separat; diese Befreiung gilt nicht vor Bundesgericht.`,
+            `Frais judiciaires cantonaux fixés à CHF 0 selon l’art. ${exempt} CPC. En droit du travail, la valeur initiale (1re instance) compte aussi pour le recours cantonal. Hypothèses: matière CPC correctement choisie et absence de procédure téméraire ou de mauvaise foi (art. 115). Honoraires et dépens restent distincts; cette exonération ne s’applique pas au Tribunal fédéral.`,
+            `Spese processuali cantonali fissate a CHF 0 secondo l’art. ${exempt} CPC. Nel diritto del lavoro conta il valore iniziale (prima istanza) anche per l’impugnazione cantonale. Ipotesi: settore CPC selezionato correttamente e assenza di temerarietà o malafede (art. 115). Onorari e ripetibili restano distinti; l’esenzione non si applica al Tribunale federale.`));
+        if (params.verfahrensart === 'summarisch' && params.aussergerichtlichAktiv !== false) add(CAPLocale.pick(lang, 'Behoben: keine summarische Schlichtung', 'Corrigé: pas de conciliation sommaire', 'Corretto: nessuna conciliazione sommaria'), CAPLocale.pick(lang,
+            'Die Schlichtung wird nach Art. 198 lit. a ZPO automatisch ausgeschlossen. Es wird keine Schlichtungsgebühr berechnet.',
+            'La conciliation est automatiquement exclue selon l’art. 198 let. a CPC. Aucun émolument de conciliation n’est calculé.',
+            'La conciliazione è esclusa automaticamente secondo l’art. 198 lett. a CPC. Non viene calcolata alcuna tassa di conciliazione.'));
+        if (params.instanz3Aktiv) add(CAPLocale.pick(lang, 'Bundesgericht', 'Tribunal fédéral', "Tribunale federale"), CAPLocale.pick(lang, 'Bundesgericht: Zulässigkeit, Streitwertgrenze und reduzierte Gebühren nach Art. 65 Abs. 4 BGG werden nicht automatisch geprüft.', 'Tribunal fédéral: recevabilité, seuil de valeur litigieuse et frais réduits selon l’art. 65 al. 4 LTF ne sont pas contrôlés automatiquement.', "Tribunale federale: ammissibilità, soglie del valore litigioso e spese ridotte secondo l’art. 65 cpv. 4 LTF non sono verificati automaticamente."));
+        const titles = lang === 'it' ? ['Criteri di calcolo', 'Onorario proprio', 'Spese accessorie e IVA', 'Ripetibili alla controparte', 'Scenari', 'Tipi di procedura', 'Data e precisione'] : fr
             ? ['Critères de calcul', 'Honoraires propres', 'Débours et TVA', 'Dépens adverses', 'Scénarios', 'Types de procédure', 'Date et précision']
             : ['Bemessungskriterien', 'Eigenes Anwaltshonorar', 'Spesen und MWST', 'Gegnerische Parteientschädigung', 'Szenarien', 'Verfahrensarten', 'Datum und Genauigkeit'];
-        const generalNotes = fr ? [
+        const generalNotes = lang === 'it' ? [
+            "I tre criteri danno (tempo + importanza + difficoltà) / 24. La percentuale è un’ipotesi di calcolo, non una formula legale universale. La colonna media del file Excel non determina il risultato.",
+            "L’onorario proprio è stimato con lo stesso modello delle ripetibili. Prevale l’accordo effettivo con l’avvocato; il supplemento inserito si aggiunge al modello e non lo sostituisce.",
+            "Spese accessorie proprie: forfait del 3%, non verificato uniformemente per tutti i 26 cantoni. IVA: aliquota normale dell’8,1% su onorari e spese, senza verifica dell’assoggettamento o della deduzione dell’imposta precedente.",
+            "Ripetibili alla controparte: il modello riprende l’onorario senza aggiungere separatamente spese accessorie o IVA. Il trattamento va verificato per cantone; al Tribunale federale l’IVA è compresa nell’importo complessivo (art. 12 del regolamento).",
+            "Ottimistico: transazione ipotizzata con il 50% delle spese processuali e senza ripetibili alla controparte. Neutro e pessimistico danno lo stesso totale. La vittoria non deduce le ripetibili ricevute. Gli scenari non sono probabilità calcolate.",
+            "Le procedure ordinaria e semplificata condividono una curva; appello e reclamo non sono distinti. Eccezioni, spese probatorie e riduzioni specifiche della procedura vanno verificate separatamente.",
+            "La data inserita documenta il calcolo; non seleziona una versione storica della legge. Due decimali visualizzati non implicano una precisione equivalente della stima."
+] : fr ? [
             'Les trois critères donnent (temps + importance + difficulté) / 24. Ce pourcentage est une hypothèse de calcul, pas une formule légale universelle. La colonne moyenne du fichier Excel ne détermine pas le résultat.',
             'Les honoraires propres sont estimés à partir du même modèle que les dépens. La convention réelle avec l’avocat prévaut; le supplément saisi s’ajoute au modèle et ne le remplace pas.',
             'Débours propres: forfait de 3%, non validé uniformément pour les 26 cantons. TVA: taux normal de 8,1% appliqué aux honoraires et débours, sans contrôle de l’assujettissement ni de la déduction de l’impôt préalable.',
@@ -86,7 +83,12 @@ const CAPProvenance = {
             'Ordentliches und vereinfachtes Verfahren teilen eine Kurve; Berufung und Beschwerde werden nicht unterschieden. Ausnahmen, Beweiskosten und verfahrensspezifische Ermässigungen sind gesondert zu prüfen.',
             'Das eingegebene Datum dokumentiert die Berechnung; es wählt keine historische Gesetzesfassung aus. Zwei angezeigte Dezimalstellen bedeuten keine entsprechende Genauigkeit der Schätzung.'
         ];
-        generalNotes.forEach((text, index) => add(titles[index], text));
+        generalNotes.forEach((text, index) => {
+            // Only show assumptions used by the selected calculation.
+            if ([0, 1, 3, 4, 5].includes(index) && !active) return;
+            if (index === 2 && !active && !(params.aussergerichtlichAktiv !== false && params.stundenAnwalt > 0)) return;
+            add(titles[index], text);
+        });
         return items;
     }
 };

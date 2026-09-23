@@ -17,7 +17,7 @@ Berechne Gerichtskosten und Betreibungsgebühren für die Schweiz.
 |------|--------------|------|
 | **Gerichtskostenrechner** | Gerichtskosten für Zivilverfahren (26 Kantone) | [/de/](https://gerichtskostenrechner.ch/de/) |
 | **Betreibungsrechner** | Betreibungskosten nach GebV SchKG | [/de/betreibung.html](https://gerichtskostenrechner.ch/de/betreibung.html) |
-| **CAP-Tool** | Prozesskosten-Analyse inkl. Gewinnwahrscheinlichkeit | [/de/cap-tool.html](https://gerichtskostenrechner.ch/de/cap-tool.html) |
+| **CAP-Tool** | Prozesskosten-Schätzung mit transparenten Modellannahmen | [/de/cap-tool.html](https://gerichtskostenrechner.ch/de/cap-tool.html) |
 
 ### Was sind Prozesskosten?
 
@@ -75,7 +75,7 @@ Calculez les frais de justice et de poursuite pour la Suisse.
 |-------|-------------|------|
 | **Frais de justice** | Frais de procédure civile (26 cantons) | [/fr/](https://gerichtskostenrechner.ch/fr/) |
 | **Calculateur de poursuite** | Frais de poursuite selon GebV LP | [/fr/betreibung.html](https://gerichtskostenrechner.ch/fr/betreibung.html) |
-| **Outil CAP** | Analyse des frais de procès incl. probabilité de gain | [/fr/cap-tool.html](https://gerichtskostenrechner.ch/fr/cap-tool.html) |
+| **Outil CAP** | Estimation des frais avec hypothèses transparentes | [/fr/cap-tool.html](https://gerichtskostenrechner.ch/fr/cap-tool.html) |
 
 ### Que sont les frais de procédure?
 
@@ -175,6 +175,31 @@ MWST-Normalsatz von 8,1%. Die Datenbasis wird im Tool je Kanton ausgewiesen:
 Die DE/FR-Oberfläche zeigt die Methodik, offizielle Quellen und fachliche
 Tooltips direkt im Rechner. Nur das CAP-Tool verwendet das kompakte,
 Allianz-One-inspirierte Light-/Dark-Design.
+
+Das CAP-Schadenformular ist in **Deutsch, Französisch und Italienisch** verfügbar:
+`/de/cap-tool.html`, `/fr/cap-tool.html`, `/it/cap-tool.html`. PDF-Ausgaben und
+Offline-ZIPs sind in allen drei Sprachen verfügbar. `cap-app.js` steuert alle
+Formulare; `cap-i18n.js` enthält gemeinsame Oberflächen- und PDF-Texte. Die
+Formulardaten werden sprachübergreifend lokal für sieben Tage gespeichert.
+
+Seit **23.09.2026** prüft die zentrale Berechnung aktive Eingaben und die Grenzen
+jeder verwendeten Tabelle. Ungültige oder nicht unterstützte Fälle liefern kein
+Total und kein PDF. Summarische Verfahren enthalten keine Schlichtungsgebühr
+(Art. 198 lit. a ZPO). Für die angebotenen Sachgebiete werden kantonale
+Gerichtskostenbefreiungen nach Art. 114 ZPO berücksichtigt; im Arbeitsrecht zählt
+auch bei kantonalen Rechtsmitteln der ursprüngliche Streitwert (bis einschliesslich
+CHF 30’000). Anwaltskosten und Parteientschädigungen bleiben separat. Art. 115,
+zusätzliche kantonale Befreiungen und die eigenen BGG-Regeln bleiben vorbehalten.
+
+Die historischen kantonalen/föderalen Tarifkurven und Honorar-/Szenarioannahmen
+sind damit **nicht vollständig validiert oder ersetzt**. Die Oberfläche und PDFs
+unterscheiden umgesetzte Regeln und offene Tarifprüfungen.
+
+Nur die drei CAP-Offline-Ausgaben neu bauen:
+
+```bash
+node offline-bundle/build-all-offline.js cap-tool
+```
 
 CAP-Daten neu aus der lokalen Excel-Referenz erzeugen:
 

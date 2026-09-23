@@ -4,6 +4,36 @@ Prüfdatum: **22. September 2026**. Ausgangsstand: `master`, `337e6c6b695ad2883a
 
 Betroffene Anwendung: [DE](https://gerichtskostenrechner.ch/de/cap-tool.html), [FR](https://gerichtskostenrechner.ch/fr/cap-tool.html), zugehörige PDF- und Offline-Ausgaben. Der öffentliche Gerichtskostenrechner besitzt eine andere Berechnungslogik; seine Ergebnisse sind kein Nachweis für die Richtigkeit des CAP-Tools.
 
+## Fortschreibung vom 23. September 2026
+
+Die nachfolgenden Befunde dokumentieren den **Ausgangsstand vom 22.09.2026**.
+Das erste Korrekturpaket behebt inzwischen:
+
+- Gerichtskostenbefreiungen für die angebotenen Sachgebiete gemäss Art. 114
+  lit. a–e/g ZPO in den kantonalen Instanzen, getrennt von Anwaltskosten/PKE
+  und Bundesgericht. Art. 115 wird ausdrücklich vorbehalten. Nicht angebotene
+  Sachverhalte (insbesondere Art. 114 lit. f) sind nicht Teil dieser Umsetzung.
+- Arbeitsrecht: einschliesslich CHF 30’000; massgebend bleibt der ursprüngliche
+  Streitwert auch beim kantonalen Rechtsmittel. Quelle für diese Abgrenzung:
+  [OGer ZH LA220006](https://www.gerichte-zh.ch/fileadmin/user_upload/entscheide/oeffentlich/LA220006-O5.pdf).
+  Zur Kostenfreiheit kantonaler Rechtsmittel:
+  [BGer 4A_332/2015](https://www.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?highlight_docid=aza%3A%2F%2F10-02-2016-4A_332-2015&lang=de&type=show_document&zoom=).
+  Zur DSG-Befreiung: [EDÖB FAQ](https://www.edoeb.admin.ch/de/faq-datenschutz).
+- Ausschluss der Schlichtung im summarischen Verfahren nach Art. 198 lit. a ZPO,
+  auch bei direktem Berechnungsaufruf. Oberfläche deaktiviert die Auswahl.
+- Zentrale Validierung: aktive manuelle Kosten müssen endliche, nicht negative
+  Zahlen sein; aktive Instanzen brauchen einen positiven Streitwert. Fälle
+  ausserhalb einer benötigten Gerichts-/Honorartabelle liefern kein Total und
+  keinen PDF-Export. Es gibt keine stillschweigende Fortschreibung des Randwerts.
+- Prüfstatus nennt Teilkorrektur und offene Arbeiten getrennt. Fallbezogene
+  Hinweise erscheinen nur für die verwendeten Komponenten.
+
+DE, FR und IT verwenden denselben Formularcontroller und dieselbe Berechnung.
+Alle drei PDF-/Offline-Ausgaben verwenden dieselben Regeln. Die Zahlen der
+historischen Tarifkurven wurden in diesem Paket nicht geändert. Insbesondere
+bleiben die 16 Faktorkantone, Bundesgerichtstarife und Honorar-/Szenarioannahmen
+fachlich offen. Grenzfälle und Gegenbeispiele sind in `test-cap.js` hinterlegt.
+
 ## Ergebnis
 
 **Die derzeitigen CAP-Zahlen sind nicht als aktuelle, tarifgetreue Berechnung für alle 26 Kantone freizugeben.** Die Mathematik ist weitgehend nachvollziehbar, aber die Daten und die Auswahl der rechtlich anwendbaren Regeln sind teilweise falsch oder unvollständig.

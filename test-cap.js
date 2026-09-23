@@ -194,13 +194,13 @@ console.log('\n--- PDF-Export ---');
         !CAPProvenance.origin('TI', 'gerichtskosten', 'summarisch').includes('50%'));
     test('Bundesgericht übernimmt keine kantonale Faktorherkunft',
         !CAPProvenance.origin('ZG', 'gerichtskosten', 'bundesgericht').includes('1.25'));
-    for (const lang of ['de', 'fr']) {
+    for (const lang of ['de', 'fr', 'it']) {
         const ordinary = CAPProvenance.limitations(baseParams, lang);
         const summary = CAPProvenance.limitations({ ...baseParams, verfahrensart: 'summarisch', schlichtung: true }, lang);
         test(`${lang}: unzulässige summarische Schlichtung erzeugt einen Hinweis`,
             summary.some(text => text.includes('198')) && !ordinary.some(text => text.includes('198')));
         const employment = CAPProvenance.limitations({ ...baseParams, rechtsgebiet: 'arbeitsrecht', streitwert1: 20000 }, lang);
-        test(`${lang}: fehlende Kostenbefreiung wird bei passendem Rechtsgebiet angezeigt`,
+        test(`${lang}: angewendete Kostenbefreiung wird bei passendem Rechtsgebiet angezeigt`,
             employment.some(text => text.includes('114')) && !ordinary.some(text => text.includes('114')));
     }
 }
@@ -234,6 +234,75 @@ console.log('\n--- PDF-Export ---');
     test('Druck-PDF enthält den automatischen Druckbefehl', printDocument.output().includes('/OpenAction'));
 }
 
+
+console.log('\n--- Korrekturpaket 23.09.2026: unabhängige Referenzfälle ---');
+const calc = overrides => CAPCalculator.berechneAlles({ ...baseParams, ...overrides });
+const rejected = (overrides, code, field) => {
+    try { calc(overrides); return false; }
+    catch (error) { return error.issues?.some(issue => issue.code === code && (!field || issue.field === field)); }
+};
+// Art. 114(c) ZPO: inclusive threshold; original claim controls cantonal appeal.
+for (const sw of [20000, 30000]) {
+    const result = calc({ rechtsgebiet: 'arbeitsrecht', streitwert1: sw, schlichtung: true });
+    test(`Arbeitsrecht ${sw}: beide kantonalen Entscheide und Schlichtung gebührenfrei`, result.instanz1.gerichtskostenEffektiv === 0 && result.instanz2.gerichtskostenEffektiv === 0 && result.aussergerichtlich.schlichtung === 0);
+    test(`Arbeitsrecht ${sw}: eigene Honorare und gegnerische PKE bleiben erhalten`, result.instanz1.anwaltshonorar.berechnet > 0 && result.instanz1.pke > 0);
+    test(`Arbeitsrecht ${sw}: ZPO-Befreiung gilt nicht für das Bundesgericht`, result.instanz3.gerichtskostenEffektiv > 0);
+    test(`Arbeitsrecht ${sw}: Summennachweis bleibt korrekt`, approx(result.gesamtTotal, result.aussergerichtlich.total + result.instanz1.total + result.instanz2.total + result.instanz3.total));
+}
+{
+    const result = calc({ rechtsgebiet: 'arbeitsrecht', streitwert1: 30000.01, streitwert2: 10000 });
+    test('Arbeitsrecht über 30k ursprünglich: reduzierte Berufung bleibt kostenpflichtig', result.instanz1.gerichtskostenEffektiv > 0 && result.instanz2.gerichtskostenEffektiv > 0);
+    test('Ursprünglicher Streitwert nötig auch wenn nur die Berufung aktiviert ist', rejected({ rechtsgebiet: 'arbeitsrecht', streitwert1: 0, instanz1Aktiv: false }, 'dispute', 'streitwert1'));
+}
+for (const area of ['gleichstellung', 'behinderten', 'mitwirkung', 'zusatzversicherung', 'datenschutz']) {
+    const result = calc({ rechtsgebiet: area, schlichtung: true });
+    test(`${area}: Befreiung nur für kantonale Gerichtskosten`, result.instanz1.gerichtskostenEffektiv === 0 && result.instanz2.gerichtskostenEffektiv === 0 && result.instanz3.gerichtskostenEffektiv > 0 && result.instanz1.pke > 0 && result.aussergerichtlich.schlichtung === 0);
+}
+{
+    const result = calc({ rechtsgebiet: 'mietrecht', schlichtung: true });
+    test('Mietrecht: kostenlose Schlichtung ist keine pauschale Entscheidbefreiung', result.aussergerichtlich.schlichtung === 0 && result.instanz1.gerichtskostenEffektiv > 0);
+    const summary = calc({ verfahrensart: 'summarisch', schlichtung: true });
+    test('Art. 198(a): summarische Schlichtung wird auch bei direktem Aufruf ausgeschlossen', summary.aussergerichtlich.schlichtung === 0);
+    const ordinary = calc({ verfahrensart: 'ordentlich', schlichtung: true, schlichtungKostenfrei: true });
+    test('Übergebenes Kostenfrei-Flag kann gesetzliche Auswahl nicht überschreiben', ordinary.aussergerichtlich.schlichtung > 0);
+}
+for (const value of [-1, NaN, Infinity, -Infinity, null, '', '100']) {
+    test(`Ungültige manuelle Kosten (${String(value)}) werden abgewiesen`, rejected({ expertisen: value }, 'number', 'expertisen'));
+}
+for (const field of ['stundenAnwalt', 'stundenansatz', 'betreibung', 'weitereKosten', 'honorarVereinbarung']) test(`Negative Eingabe ${field} wird abgewiesen`, rejected({ [field]: -1 }, 'number', field));
+for (let i = 1; i <= 3; i++) {
+    test(`Aktive Instanz ${i} ohne Streitwert liefert keine Nullberechnung`, rejected({ [`streitwert${i}`]: 0 }, 'dispute', `streitwert${i}`));
+    test(`Aktive Instanz ${i} mit NaN liefert keine Nullberechnung`, rejected({ [`streitwert${i}`]: NaN }, 'dispute', `streitwert${i}`));
+}
+test('Inaktive Eingaben blockieren nicht die aktive Berechnung', Number.isFinite(calc({ instanz2Aktiv: false, instanz3Aktiv: false, streitwert2: NaN, streitwert3: 0 }).gesamtTotal));
+test('Aussergerichtlich ohne aktive Instanzen braucht keinen erfundenen Streitwert', Number.isFinite(calc({ instanz1Aktiv: false, instanz2Aktiv: false, instanz3Aktiv: false, streitwert1: 0, schlichtung: false }).gesamtTotal));
+test('Stundenansatz 0 wird nicht stillschweigend durch CHF 250 ersetzt', calc({ stundenansatz: 0 }).aussergerichtlich.honorarAnwalt === 0);
+test('Zahlenüberlauf führt zu Fehlermeldung statt unendlichem Total', rejected({ stundenAnwalt: 1e308, stundenansatz: 1e308 }, 'overflow'));
+test('Ungültiger Kanton wird nicht als CHF 0 behandelt', rejected({ kanton: 'XX' }, 'selection', 'kanton'));
+test('Ungültiges Verfahren wird nicht als ordentlich behandelt', rejected({ verfahrensart: 'unknown' }, 'selection', 'verfahrensart'));
+test('Ungültiger Bemessungswert wird abgewiesen', rejected({ bedeutung: 9 }, 'criterion', 'bedeutung'));
+// Bounds are checked against each actually used table, including lawyer-only limits.
+test('ZH oberhalb 13 Mio.: keine festgehaltene Gerichtsgebühr mehr', rejected({ kanton: 'ZH', streitwert1: 20000000 }, 'range', 'streitwert1'));
+test('Bundesgericht oberhalb 10 Mio.: Honorargrenze blockiert vollständiges Total', rejected({ streitwert3: 10000001 }, 'range', 'streitwert3'));
+test('Bundesgericht exakt bei 10 Mio. bleibt unterstützt', Number.isFinite(calc({ streitwert3: 10000000 }).gesamtTotal));
+for (const code of Object.keys(CAP_DATA.kantone)) {
+    const result = calc({ kanton: code, rechtsgebiet: 'arbeitsrecht' });
+    test(`${code}: zentrale Befreiung unabhängig von Kurve oder Kantonsfaktor`, result.instanz1.gerichtskostenEffektiv === 0 && result.instanz2.gerichtskostenEffektiv === 0);
+}
+{
+    const exporter = require('./scripts/cap-pdf.js');
+    for (const lang of ['de', 'fr', 'it']) {
+        const params = { ...baseParams, rechtsgebiet: 'arbeitsrecht', datum: new Date('2026-09-23T12:00:00') };
+        const doc = exporter.generatePDF(calc({}), params, lang, { save: false });
+        test(`${lang}: PDF mit Befreiung ist ohne NaN oder undefined`, !/NaN|undefined/.test(doc.output()));
+        test(`${lang}: PDF-Sprache ist explizit hinterlegt`, CAPLocale.pdf[lang].documentTitle.length > 0 && CAPLocale.ui[lang].proof.title.length > 0);
+        test(`${lang}: nur relevante Befreiungshinweise`, CAPProvenance.limitations({ ...params, instanz1Aktiv: false, instanz2Aktiv: false }, lang).every(note => !note.includes('114 c')));
+        let blocked = false;
+        try { exporter.generatePDF(calc({}), { ...params, expertisen: -1 }, lang, { save: false }); } catch (error) { blocked = !!error.issues; }
+        test(`${lang}: PDF prüft Eingaben erneut und kann kein altes Ergebnis exportieren`, blocked);
+    }
+    test('Italienische Kantonsnamen sind für alle 26 Kantone verfügbar', Object.values(CAP_DATA.kantone).every(c => c.name.it && c.methodik.it));
+}
 console.log('\n=== ERGEBNIS ===');
 console.log(`${passed} bestanden, ${failed} fehlgeschlagen`);
 

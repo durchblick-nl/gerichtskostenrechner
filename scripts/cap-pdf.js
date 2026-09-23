@@ -1,3 +1,7 @@
+if (typeof module !== 'undefined' && module.exports) {
+    global.CAPLocale = require('./cap-i18n.js');
+    global.CAPCalculator = require('./cap-calculator.js');
+}
 /**
  * CAP Prozesskostenrechner - PDF export in Allianz One Compact styling.
  */
@@ -17,6 +21,9 @@ const CAPPdfExport = {
     },
 
     generatePDF(result, params, lang = 'de', options = {}) {
+        CAPCalculator.assertValid(params);
+        // Recompute rather than exporting a stale or externally supplied result.
+        result = CAPCalculator.berechneAlles(params);
         if (typeof jspdf === 'undefined' && typeof jsPDF === 'undefined') {
             console.error('jsPDF nicht geladen');
             if (typeof window !== 'undefined') window.print();
@@ -54,7 +61,7 @@ const CAPPdfExport = {
         doc.text(texts.subtitle, 16, y + 6);
         y += 13;
 
-        y = this.addNote(doc, lang === 'fr' ? 'Modèle non entièrement validé' : 'Modell nicht vollständig validiert', CAPProvenance.status(lang), y, true);
+        y = this.addNote(doc, CAPLocale.pick(lang, 'Modell nicht vollständig validiert', 'Modèle non entièrement validé', "Modello non interamente verificato"), CAPProvenance.status(lang), y, true);
         y += 4;
         y = this.addSummary(doc, result, y, fmt, texts);
         y += 5;
@@ -114,20 +121,18 @@ const CAPPdfExport = {
         const method = result.methodik && (result.methodik[lang] || result.methodik.de);
         if (method) y = this.addNote(doc, texts.methodLabel, method, y);
         y = this.addLimitations(doc, CAPProvenance.limitationNotes(params, lang), y + 4, lang);
-        y = this.addSectionHeader(doc, lang === 'fr' ? 'Sources et cadre juridique' : 'Quellen und Rechtsrahmen', this.ensureSpace(doc, y + 6, 40));
+        y = this.addSectionHeader(doc, CAPLocale.pick(lang, 'Quellen und Rechtsrahmen', 'Sources et cadre juridique', "Fonti e quadro giuridico"), this.ensureSpace(doc, y + 6, 40));
         if (result.quelle && result.quelle.url) y = this.addSourceLink(doc, result.quelle.url, y);
         if (result.quelle?.source_checked_at) {
             const source = result.quelle;
-            const description = lang === 'fr'
-                ? `${source.provisions}. Version trouvée: ${source.law_version || 'date non confirmée'}. Consultée le ${source.source_checked_at}. Contrôle ponctuel des frais judiciaires; les honoraires ne sont pas entièrement validés.`
-                : `${source.provisions}. Gefundene Fassung: ${source.law_version || 'Datum nicht bestätigt'}. Abgerufen am ${source.source_checked_at}. Stichprobe der Gerichtsgebühren; Honorare nicht vollständig validiert.`;
+            const description = CAPLocale.pick(lang, `${source.provisions}. Gefundene Fassung: ${CAPLocale.sourceVersion(source, lang)}. Abgerufen am ${source.source_checked_at}. Stichprobe der Gerichtsgebühren; Honorare nicht vollständig validiert.`, `${source.provisions}. Version trouvée: ${CAPLocale.sourceVersion(source, lang)}. Consultée le ${source.source_checked_at}. Contrôle ponctuel des frais judiciaires; les honoraires ne sont pas entièrement validés.`, `${source.provisions}. Versione reperita: ${CAPLocale.sourceVersion(source, lang)}. Consultata il ${source.source_checked_at}. Controllo a campione delle spese processuali; onorari non interamente verificati.`);
             y = this.addNote(doc, texts.source, description, y);
         }
         y = this.addNote(doc, texts.legalBasisLabel, texts.legalBasis, y + 2);
         texts.federalSources.forEach(source => {
             y = this.addSourceLink(doc, source.url, y, source.label);
         });
-        this.addNote(doc, lang === 'fr' ? 'Portée de l’estimation' : 'Einordnung der Schätzung', texts.disclaimer, y + 2, true);
+        this.addNote(doc, CAPLocale.pick(lang, 'Einordnung der Schätzung', 'Portée de l’estimation', "Portata della stima"), texts.disclaimer, y + 2, true);
 
         this.addFooters(doc, texts);
 
@@ -269,7 +274,9 @@ const CAPPdfExport = {
             : fmt(instance.gerichtskostenEffektiv);
         const rows = [
             [texts.courtCosts, courtCosts],
-            [texts.courtCostsRange, `${fmt(instance.gerichtskosten.min)} - ${fmt(instance.gerichtskosten.max)}`],
+            instance.gerichtskosten.nachweis?.methode === 'gesetzliche_befreiung'
+                ? [texts.legalBasisLabel, `Art. ${instance.gerichtskosten.nachweis.artikel} ${this._lang === 'de' ? 'ZPO' : 'CPC'}`]
+                : [texts.courtCostsRange, `${fmt(instance.gerichtskosten.min)} - ${fmt(instance.gerichtskosten.max)}`],
             [texts.attorneyFeeTariff, fmt(instance.anwaltshonorar.berechnet)],
             [texts.attorneyRange, `${fmt(instance.anwaltshonorar.min)} - ${fmt(instance.anwaltshonorar.max)}`]
         ];
@@ -348,16 +355,16 @@ const CAPPdfExport = {
             const tableKey = instance === result.instanz3 ? 'bundesgericht' : instance === result.instanz2 ? 'berufung_2inst' : this._params.verfahrensart === 'summarisch' ? 'summarisch' : 'ordentlich_1inst';
             for (const [kind, label, tariff] of [['gerichtskosten', texts.courtCosts, instance.gerichtskosten], ['anwaltshonorare', texts.attorneyFees, instance.anwaltshonorar]]) {
                 const t = tariff.nachweis;
-                let detail = CAPProvenance.origin(result.kanton, kind, tableKey, this._lang) + ' ' + CAPProvenance.method(t, this._lang);
+                let detail = (t?.methode === 'gesetzliche_befreiung' ? '' : CAPProvenance.origin(result.kanton, kind, tableKey, this._lang) + ' ') + CAPProvenance.method(t, this._lang);
                 if (t?.untererEintrag) detail += ` ${texts.proofLevels}: ${fmt(t.untereStufe)} / ${fmt(t.obereStufe)}. Min/max: ${fmt(t.untererEintrag.min)} / ${fmt(t.untererEintrag.max)}; ${fmt(t.obererEintrag.min)} / ${fmt(t.obererEintrag.max)}. ${(t.interpolationsfaktor * 100).toFixed(2)}%. ${fmt(tariff.min)} + ${(t.ausschoepfung * 100).toFixed(2)}% × (${fmt(tariff.max)} - ${fmt(tariff.min)}) = ${fmt(tariff.berechnet)}.`;
                 y = this.addNote(doc, title + ' / ' + label, detail, y);
             }
             const trace = instance.gerichtskosten.nachweis;
-            const line = `${texts.proofLevels}: ${fmt(trace.untereStufe)} - ${fmt(trace.obereStufe)} ` +
+            const line = (trace.methode === 'gesetzliche_befreiung' ? CAPProvenance.method(trace, this._lang) + ' ' : `${texts.proofLevels}: ${fmt(trace.untereStufe)} - ${fmt(trace.obereStufe)} ` +
                 `(${(trace.interpolationsfaktor * 100).toFixed(1)}%). ` +
                 `${texts.courtCosts}: ${fmt(instance.gerichtskosten.min)} + ${(trace.ausschoepfung * 100).toFixed(1)}% × ` +
                 `(${fmt(instance.gerichtskosten.max)} - ${fmt(instance.gerichtskosten.min)}) = ${fmt(instance.gerichtskosten.berechnet)}; ` +
-                `${texts.proofScenarioFactor} ${(instance.gerichtskostenFaktor * 100).toFixed(0)}% = ${fmt(instance.gerichtskostenEffektiv)}. ` +
+                `${texts.proofScenarioFactor} ${(instance.gerichtskostenFaktor * 100).toFixed(0)}% = ${fmt(instance.gerichtskostenEffektiv)}. `) +
                 `${texts.attorneyFees}: ${fmt(instance.anwaltshonorar.berechnet)}; ${texts.expensesVat}: ${fmt(instance.spesen + instance.mwst)}; ` +
                 `${texts.partyCompensation}: ${fmt(instance.pke)} (${instance.gerichtskostenFaktor < 1 ? texts.proofExcluded : texts.proofIncluded}).`;
             y = this.addNote(doc, title, line, y);
@@ -370,7 +377,7 @@ const CAPPdfExport = {
     },
 
     addLimitations(doc, notes, y, lang) {
-        const heading = lang === 'fr' ? 'Hypothèses et limites' : 'Annahmen und Grenzen';
+        const heading = CAPLocale.pick(lang, 'Annahmen und Grenzen', 'Hypothèses et limites', "Ipotesi e limiti");
         y = this.addSectionHeader(doc, heading, this.ensureSpace(doc, y, 45));
         for (const note of notes) {
             doc.setFont(this._fontFamily, 'normal');
@@ -379,7 +386,7 @@ const CAPPdfExport = {
             const height = 8 + lines.length * 4;
             const nextY = this.ensureSpace(doc, y, height + 10);
             if (nextY !== y) {
-                y = this.addSectionHeader(doc, heading + (lang === 'fr' ? ' (suite)' : ' (Fortsetzung)'), nextY);
+                y = this.addSectionHeader(doc, heading + (CAPLocale.pick(lang, ' (Fortsetzung)', ' (suite)', " (seguito)")), nextY);
             }
             doc.setFont(this._fontFamily, 'bold');
             doc.setFontSize(9);
@@ -447,7 +454,7 @@ const CAPPdfExport = {
     formatDate(date, lang) {
         if (!date) date = new Date();
         if (typeof date === 'string') date = new Date(date);
-        return date.toLocaleDateString(lang === 'fr' ? 'fr-CH' : 'de-CH', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        return date.toLocaleDateString(CAPLocale.pick(lang, 'de-CH', 'fr-CH', "it-CH"), { day: '2-digit', month: '2-digit', year: 'numeric' });
     },
 
     formatDateFile(date) {
@@ -462,6 +469,7 @@ const CAPPdfExport = {
 
     getErfolgsText(value, lang) {
         const texts = {
+            it: { optimistisch: 'Ottimistico (transazione)', neutral: 'Neutro', pessimistisch: 'Pessimistico (soccombenza totale)' },
             de: { optimistisch: 'Optimistisch (Vergleich)', neutral: 'Neutral', pessimistisch: 'Pessimistisch (Totalverlust)' },
             fr: { optimistisch: 'Optimiste (transaction)', neutral: 'Neutre', pessimistisch: 'Pessimiste (perte totale)' }
         };
@@ -470,6 +478,7 @@ const CAPPdfExport = {
 
     getDataQualityText(quality, lang) {
         const texts = {
+            it: { excel: 'Tabella Excel CAP', excel_ergaenzt: 'Excel CAP + integrazione', orientierungsmodell: 'Modello indicativo' },
             de: { excel: 'CAP-Excel-Tabelle', excel_ergaenzt: 'CAP-Excel + Ergänzung', orientierungsmodell: 'Orientierungsmodell' },
             fr: { excel: 'Barème Excel CAP', excel_ergaenzt: 'Excel CAP + complément', orientierungsmodell: 'Modèle indicatif' }
         };
@@ -478,6 +487,7 @@ const CAPPdfExport = {
 
     getRechtsgebietText(value, lang) {
         const texts = {
+            it: { standard: 'Standard', arbeitsrecht: 'Diritto del lavoro (art. 114 CPC)', mietrecht: 'Locazione (conciliazione: art. 113 CPC)', gleichstellung: 'Parità dei sessi (art. 114 CPC)', behinderten: 'Legge sui disabili (art. 114 CPC)', mitwirkung: 'Legge sulla partecipazione (art. 114 CPC)', zusatzversicherung: 'Assicurazione complementare malattia (art. 114 CPC)', datenschutz: 'Protezione dei dati (art. 114 CPC)' },
             de: {
                 standard: 'Standard', arbeitsrecht: 'Arbeitsrecht (Art. 114 ZPO)', mietrecht: 'Mietrecht (Schlichtung: Art. 113 ZPO)',
                 gleichstellung: 'Gleichstellungsgesetz (Art. 114 ZPO)', behinderten: 'Behindertengleichstellung (Art. 114 ZPO)',
@@ -494,76 +504,7 @@ const CAPPdfExport = {
         return texts[lang]?.[value] || texts.de[value] || value || 'Standard';
     },
 
-    getTexts(lang) {
-        if (lang === 'fr') {
-            return {
-                legalProtection: 'Protection juridique', documentTitle: 'Analyse des frais de procédure', documentTitleShort: 'Analyse des frais',
-                title: 'Estimation des frais de procédure', subtitle: 'Procédure civile suisse | Calcul indicatif et transparent',
-                caseNo: 'Dossier', date: 'Date', estimatedTotal: 'Frais totaux estimés', baseData: 'Données de base', canton: 'Canton',
-                dataBasis: 'Qualité des données', procedure: 'Type de procédure', ordinary: 'Procédure ordinaire/simplifiée', summary: 'Procédure sommaire',
-                legalArea: 'Domaine juridique', disputeValue: 'Valeur litigieuse', utilizationRate: 'Utilisation du barème', successProspects: 'Chances de succès',
-                extrajudicial: 'Phase extrajudiciaire', attorneyFees: 'Honoraires d\'avocat', attorneyFeeTariff: 'Honoraires selon modèle',
-                additionalFees: 'Honoraires supplémentaires', expenses: 'Débours', expensesVat: 'Débours + TVA', vat: 'TVA', conciliation: 'Conciliation',
-                expertises: 'Expertises', enforcement: 'Poursuite/mainlevée', instance1: '1re instance | Procédure judiciaire', instance2: '2e instance | Appel',
-                instance3: '3e instance | Tribunal fédéral', courtCosts: 'Frais judiciaires', courtCostsRange: 'Fourchette du modèle (tribunal)',
-                attorneyRange: 'Fourchette du modèle (honoraires)', partyCompensation: 'Dépens en cas de perte', reducedCourtCosts: '50 % selon scénario',
-                subtotal: 'Sous-total', grandTotal: 'Total estimé', calculationBasis: 'Base de calcul et limites', tariffSource: 'Source tarifaire',
-                reviewedAt: 'Préparation technique (pas validation)' , methodSources: 'Méthode, cadre juridique et sources', methodLabel: 'Méthode', source: 'Source officielle', important: 'Important', notAvailable: 'Non disponible',
-                scenarioWin: 'GAIN (AVANT DÉPENS)', scenarioSettlement: 'TRANSACTION', scenarioRisk: 'RISQUE COMPLET',
-                scenarioNote: 'Comparaison de modèles, sans pronostic de probabilité. Le gain indique les frais propres avant les dépens éventuellement accordés.',
-                proofTitle: 'Justificatif du calcul', proofCriteria: 'Utilisation du tarif',
-                proofRounding: 'Le calcul interne conserve la précision complète; l’affichage est arrondi à deux centimes.',
-                proofLevels: 'Paliers de valeur litigieuse', proofScenarioFactor: 'facteur de scénario',
-                proofIncluded: 'compris', proofExcluded: 'non compris', proofOwnCosts: 'frais propres',
-                proofFullCourt: 'frais judiciaires avant facteur', proofSelectedTotal: 'total sélectionné', proofTotal: 'Contrôle du total',
-                legalBasisLabel: 'Cadre juridique',
-                legalBasis: 'Les art. 95 à 106 CPC règlent les frais et leur répartition; l’art. 113 CPC règle la conciliation gratuite et l’art. 114 l’exonération des frais de décision. Depuis le 1er janvier 2025, l’avance selon l’art. 98 CPC est en principe limitée à la moitié des frais judiciaires présumés. Les prestations d’avocat sont modélisées avec une TVA de 8,1%.',
-                federalSources: [
-                    { label: 'CPC', url: 'https://www.fedlex.admin.ch/eli/cc/2010/262/fr' },
-                    { label: 'LTF', url: 'https://www.fedlex.admin.ch/eli/cc/2006/218/fr' },
-                    { label: 'Tarif du Tribunal fédéral', url: 'https://www.fedlex.admin.ch/eli/cc/2006/837/fr' },
-                    { label: 'Dépens au Tribunal fédéral', url: 'https://www.fedlex.admin.ch/eli/cc/2006/839/fr' },
-                    { label: 'TVA', url: 'https://www.estv.admin.ch/estv/fr/accueil/taxe-sur-la-valeur-ajoutee/taux-tva-suisse.html' }
-                ],
-                disclaimer: 'Ce document est une estimation sans engagement et ne remplace pas un conseil juridique. Les frais effectifs dépendent notamment de la décision du tribunal, du déroulement de la procédure, des preuves, des suppléments et de la répartition des frais. Les modèles cantonaux signalés comme indicatifs ne reproduisent pas un tarif cantonal complet.',
-                footerLabel: 'CAP | Estimation des frais de procédure', dataStatus: 'Base CAP 2016 | Validation incomplète', page: 'Page', dataDate: '14.08.2026'
-            };
-        }
-
-        return {
-            legalProtection: 'Rechtsschutz', documentTitle: 'Prozesskostenanalyse', documentTitleShort: 'Prozesskostenanalyse',
-            title: 'Voraussichtliche Prozesskosten', subtitle: 'Schweizer Zivilverfahren | Transparente Orientierungsberechnung',
-            caseNo: 'Fall-Nr.', date: 'Datum', estimatedTotal: 'Geschätzter Gesamtaufwand', baseData: 'Basisdaten', canton: 'Kanton',
-            dataBasis: 'Datenqualität', procedure: 'Verfahrensart', ordinary: 'Ordentliches/vereinfachtes Verfahren', summary: 'Summarisches Verfahren',
-            legalArea: 'Rechtsgebiet', disputeValue: 'Streitwert', utilizationRate: 'Tarifausschöpfung', successProspects: 'Erfolgsaussichten',
-            extrajudicial: 'Aussergerichtliche Phase', attorneyFees: 'Anwaltshonorar', attorneyFeeTariff: 'Anwaltshonorar nach Modell',
-            additionalFees: 'Zusatzhonorar', expenses: 'Spesen', expensesVat: 'Spesen + MWST', vat: 'MWST', conciliation: 'Schlichtung',
-            expertises: 'Expertisen', enforcement: 'Betreibung/Rechtsöffnung', instance1: '1. Instanz | Gerichtliches Verfahren',
-            instance2: '2. Instanz | Berufung', instance3: '3. Instanz | Bundesgericht', courtCosts: 'Gerichtskosten',
-            courtCostsRange: 'Gerichtskosten | Modellspanne', attorneyRange: 'Anwaltshonorar | Modellspanne',
-            partyCompensation: 'Parteikostenentschädigung bei Verlust', reducedCourtCosts: '50 % gemäss Szenario', subtotal: 'Zwischentotal',
-            grandTotal: 'Voraussichtlicher Gesamtaufwand', calculationBasis: 'Berechnungsgrundlage und Grenzen', tariffSource: 'Rechtsquelle zum Abgleich',
-            reviewedAt: 'Technische Aufbereitung (keine Validierung)', methodSources: 'Methodik, Rechtsrahmen und Quellen', methodLabel: 'Methodik', source: 'Offizielle Quelle', important: 'Wichtiger Hinweis', notAvailable: 'Nicht verfügbar',
-            scenarioWin: 'OBSIEGEN (VOR PKE)', scenarioSettlement: 'VERGLEICH', scenarioRisk: 'VOLLES KOSTENRISIKO',
-            scenarioNote: 'Modellvergleich ohne Wahrscheinlichkeitsprognose. Obsiegen zeigt die eigenen Kosten vor einer zugesprochenen Parteientschädigung.',
-            proofTitle: 'Rechennachweis', proofCriteria: 'Tarifausschöpfung',
-            proofRounding: 'Intern wird mit voller Genauigkeit gerechnet; die Anzeige wird auf zwei Dezimalstellen gerundet.',
-            proofLevels: 'Streitwertstufen', proofScenarioFactor: 'Szenariofaktor',
-            proofIncluded: 'enthalten', proofExcluded: 'nicht enthalten', proofOwnCosts: 'eigene Kosten',
-            proofFullCourt: 'Gerichtskosten vor Faktor', proofSelectedTotal: 'ausgewähltes Total', proofTotal: 'Summenprüfung',
-            legalBasisLabel: 'Rechtlicher Rahmen',
-            legalBasis: 'Art. 95 bis 106 ZPO regeln Prozesskosten und Kostenverteilung; Art. 113 ZPO regelt kostenlose Schlichtung, Art. 114 die Gerichtskostenbefreiung im Entscheidverfahren. Seit 1. Januar 2025 ist der Vorschuss nach Art. 98 ZPO grundsätzlich auf die Hälfte der mutmasslichen Gerichtskosten begrenzt. Anwaltsleistungen werden mit 8,1% MWST modelliert.',
-            federalSources: [
-                { label: 'ZPO', url: 'https://www.fedlex.admin.ch/eli/cc/2010/262/de' },
-                { label: 'BGG', url: 'https://www.fedlex.admin.ch/eli/cc/2006/218/de' },
-                { label: 'Tarif Bundesgericht', url: 'https://www.fedlex.admin.ch/eli/cc/2006/837/de' },
-                { label: 'Parteientschädigung Bundesgericht', url: 'https://www.fedlex.admin.ch/eli/cc/2006/839/de' },
-                { label: 'MWST', url: 'https://www.estv.admin.ch/de/mwst-steuersaetze-schweiz' }
-            ],
-            disclaimer: 'Dieses Dokument ist eine unverbindliche Schätzung und ersetzt keine Rechtsberatung. Die tatsächlichen Kosten hängen insbesondere vom richterlichen Entscheid, Verfahrensverlauf, Beweisverfahren, Zuschlägen und der Kostenverteilung ab. Als Orientierungsmodell gekennzeichnete Kantone bilden keinen vollständigen kantonalen Tarif ab.',
-            footerLabel: 'CAP | Prozesskostenanalyse', dataStatus: 'CAP-Basis 2016 | Validierung unvollständig', page: 'Seite', dataDate: '14.08.2026'
-        };
-    }
+    getTexts(lang) { return CAPLocale.pdf[lang] || CAPLocale.pdf.de; }
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = CAPPdfExport;

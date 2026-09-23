@@ -37,15 +37,13 @@ const TOOLS = [
     },
     {
         id: 'cap-tool',
-        name: { de: 'CAP-Tool', fr: 'Outil CAP' },
-        htmlFile: { de: 'de/cap-tool.html', fr: 'fr/cap-tool.html' },
+        name: { de: 'CAP-Tool', fr: 'Outil CAP', it: 'Strumento CAP' },
+        htmlFile: { de: 'de/cap-tool.html', fr: 'fr/cap-tool.html', it: 'it/cap-tool.html' },
         styles: ['css/cap-tool.css'],
-        scripts: ['scripts/utils.js', 'scripts/cap-data.js', 'scripts/cap-provenance.js', 'scripts/cap-ui.js', 'scripts/cap-calculator.js', 'scripts/cap-fonts.js', 'scripts/cap-pdf.js'],
-        title: { de: 'CAP Schadentool (Offline-Version)', fr: 'Outil CAP dommages (Version hors ligne)' }
+        scripts: ['scripts/utils.js', 'scripts/cap-data.js', 'scripts/cap-i18n.js', 'scripts/cap-provenance.js', 'scripts/cap-ui.js', 'scripts/cap-calculator.js', 'scripts/cap-fonts.js', 'scripts/cap-pdf.js', 'scripts/cap-app.js'],
+        title: { de: 'CAP Schadentool (Offline-Version)', fr: 'Outil CAP dommages (Version hors ligne)', it: 'Strumento CAP sinistri (Versione offline)' }
     }
 ];
-
-const LANGUAGES = ['de', 'fr'];
 
 // Read and convert fonts to base64
 function getFontBase64(fontFile) {
@@ -141,7 +139,8 @@ function generateFontAwesomeCSS() {
 
 const BANNER_TEXT = {
     de: { title: 'Offline-Version', subtitle: 'Keine Internetverbindung erforderlich', date: 'Stand' },
-    fr: { title: 'Version hors ligne', subtitle: 'Aucune connexion Internet requise', date: 'État' }
+    fr: { title: 'Version hors ligne', subtitle: 'Aucune connexion Internet requise', date: 'État' },
+    it: { title: 'Versione offline', subtitle: 'Nessuna connessione Internet richiesta', date: 'Stato' }
 };
 
 function buildOfflineHTML(tool, lang) {
@@ -218,7 +217,7 @@ function buildOfflineHTML(tool, lang) {
     `;
 
     const banner = BANNER_TEXT[lang];
-    const dateStr = new Date().toLocaleDateString(lang === 'de' ? 'de-CH' : 'fr-CH');
+    const dateStr = new Date().toLocaleDateString(lang + '-CH');
 
     let offlineHTML = `<!DOCTYPE html>
 <html lang="${lang}">
@@ -249,9 +248,15 @@ ${combinedCSS}
         bodyContent = bodyContent.replace(/<div class="language-switcher">[\s\S]*?<\/div>\s*<\/div>/gi, '</div>');
         bodyContent = bodyContent.replace(/<nav class="tool-nav">[\s\S]*?<\/nav>/gi, '');
 
+        // A single-file offline edition has no sibling language routes or ZIPs.
+        if (tool.id === 'cap-tool') {
+            bodyContent = bodyContent.replace(/<a[^>]*class="lang-switch"[^>]*>[\s\S]*?<\/a>/g, '');
+            bodyContent = bodyContent.replace(/<div class="offline-download"[\s\S]*?<\/div>/, '');
+        }
         // Fix paths
         bodyContent = bodyContent.replace(/href="\.\.\/de\//g, 'href="#');
         bodyContent = bodyContent.replace(/href="\.\.\/fr\//g, 'href="#');
+        bodyContent = bodyContent.replace(/href="\.\.\/it\//g, 'href="#');
         bodyContent = bodyContent.replace(/src="\.\.\/favicon\.svg"/g, 'src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ctext y=\'.9em\' font-size=\'90\'%3E%E2%9A%96%3C/text%3E%3C/svg%3E"');
 
         // Add offline banner at the start
@@ -302,8 +307,8 @@ function buildAll() {
 
     const results = [];
 
-    for (const tool of TOOLS) {
-        for (const lang of LANGUAGES) {
+    for (const tool of TOOLS.filter(tool => !process.argv[2] || tool.id === process.argv[2])) {
+        for (const lang of Object.keys(tool.htmlFile)) {
             const htmlFilename = `${tool.id}-offline-${lang}.html`;
             const zipFilename = `${tool.id}-offline-${lang}.zip`;
             const htmlPath = path.join(OUTPUT_DIR, htmlFilename);

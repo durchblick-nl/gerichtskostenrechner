@@ -674,7 +674,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="../css/cap-tool.css?v=20260922-2">
+    <link rel="stylesheet" href="../css/cap-tool.css?v=20260923-1">
 </head>
 <body>
     <div class="cap-container">
@@ -686,7 +686,7 @@
                 </div>
                 <div class="header-actions">
                     <button type="button" class="dark-mode-toggle" aria-label="Dunkelmodus umschalten" onclick="DarkMode.toggle()"><i aria-hidden="true"></i></button>
-                    <a href="../fr/cap-tool.html" class="lang-switch" aria-label="Französische Version">FR</a>
+                    <a href="../de/cap-tool.html" class="lang-switch" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="../fr/cap-tool.html" class="lang-switch" lang="fr" aria-label="Français">FR</a><a href="../it/cap-tool.html" class="lang-switch" lang="it" aria-label="Italiano">IT</a>
                 </div>
             </div>
         </header>
@@ -732,13 +732,13 @@
                     <label for="rechtsgebiet"><span data-tooltip="Art. 113 ZPO: Bei bestimmten Rechtsgebieten fallen im Schlichtungsverfahren keine Gerichtskosten an">Rechtsgebiet</span></label>
                     <select id="rechtsgebiet">
                         <option value="standard">Standard (kostenpflichtig)</option>
-                        <option value="arbeitsrecht">Arbeitsrecht (kostenfrei bis CHF 30'000)</option>
+                        <option value="arbeitsrecht">Arbeitsrecht (kantonale Gerichtskosten frei bis CHF 30'000)</option>
                         <option value="mietrecht">Mietrecht Wohn-/Geschäftsräume (Schlichtung kostenfrei)</option>
-                        <option value="gleichstellung">Gleichstellungsgesetz (kostenfrei)</option>
-                        <option value="behinderten">Behindertengleichstellungsgesetz (kostenfrei)</option>
-                        <option value="mitwirkung">Mitwirkungsgesetz (kostenfrei)</option>
-                        <option value="zusatzversicherung">Zusatzversicherung Krankenversicherung (kostenfrei)</option>
-                        <option value="datenschutz">Datenschutzgesetz (kostenfrei)</option>
+                        <option value="gleichstellung">Gleichstellungsgesetz (kantonale Gerichtskosten frei)</option>
+                        <option value="behinderten">Behindertengleichstellungsgesetz (kantonale Gerichtskosten frei)</option>
+                        <option value="mitwirkung">Mitwirkungsgesetz (kantonale Gerichtskosten frei)</option>
+                        <option value="zusatzversicherung">Zusatzversicherung Krankenversicherung (kantonale Gerichtskosten frei)</option>
+                        <option value="datenschutz">Datenschutzgesetz (kantonale Gerichtskosten frei)</option>
                     </select>
                 </div>
             </div>
@@ -750,7 +750,7 @@
             </div>
 
             <div class="info-box info-box-art114-arbeitsrecht" id="art114-arbeitsrecht-warning" style="display: none;">
-                <strong>Hinweis Arbeitsrecht:</strong> Bei arbeitsrechtlichen Streitigkeiten ist das Schlichtungsverfahren nur bis zu einem Streitwert von CHF 30'000 kostenfrei. Bei höherem Streitwert fallen normale Schlichtungskosten an.
+                <strong>Hinweis Arbeitsrecht:</strong> Über CHF 30'000 ursprünglichem Streitwert greift die Befreiung nach Art. 113/114 ZPO nicht. Das gilt auch bei reduziertem Streitwert im kantonalen Rechtsmittelverfahren. Zusätzliche kantonale Befreiungen bleiben vorbehalten.
             </div>
 
             <div class="info-box">
@@ -761,17 +761,17 @@
                 <div class="form-group">
                     <label for="streitwert1"><span data-tooltip="Wert der eingeklagten Forderung oder des Streitgegenstandes">Streitwert 1. Instanz (CHF)</span></label>
                     <div style="display: flex; gap: 8px;">
-                        <input type="number" id="streitwert1" value="50000" min="0" step="1000" style="flex: 1;">
+                        <input type="number" id="streitwert1" value="50000" min="0" step="any" style="flex: 1;">
                         <button type="button" class="btn-small" onclick="syncStreitwert()" title="Streitwert für alle Instanzen übernehmen">&#x21BB; Sync</button>
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="streitwert2"><span data-tooltip="Kann abweichen, wenn nur Teile des Urteils angefochten werden">Streitwert 2. Instanz (CHF)</span></label>
-                    <input type="number" id="streitwert2" value="50000" min="0" step="1000" tabindex="5">
+                    <input type="number" id="streitwert2" value="50000" min="0" step="any" tabindex="5">
                 </div>
                 <div class="form-group">
                     <label for="streitwert3"><span data-tooltip="Bundesgericht: Zulässigkeit und Streitwertgrenzen nach BGG gesondert prüfen">Streitwert 3. Instanz (CHF)</span></label>
-                    <input type="number" id="streitwert3" value="50000" min="0" step="1000">
+                    <input type="number" id="streitwert3" value="50000" min="0" step="any">
                 </div>
             </div>
 
@@ -780,7 +780,7 @@
             </div>
 
             <div class="warning-box" id="streitwert-instanz-warning">
-                <strong>Hinweis Streitwert:</strong> Der Streitwert in der 2./3. Instanz ist höher als in der 1. Instanz. Dies ist ungewöhnlich - der Streitwert kann nur sinken, wenn nicht das gesamte Urteil angefochten wird.
+                <strong>Hinweis Streitwert:</strong> Der Streitwert in der 2./3. Instanz ist höher als in der 1. Instanz. Bitte prüfen Sie, ob die Eingaben den tatsächlich noch streitigen Begehren entsprechen.
             </div>
         </section>
 
@@ -792,7 +792,7 @@
             </div>
 
             <div class="info-box">
-                <strong>Honorarausschöpfung:</strong> Die Bemessungskriterien bestimmen, wo innerhalb des Gebührenrahmens die Kosten liegen. 0 = Minimum, 8 = Maximum pro Kriterium.
+                <strong>Modellausschöpfung:</strong> Die Kriterien bestimmen die Position innerhalb der Modellspanne. 0 = Minimum, 8 = Maximum pro Kriterium. Dies ist keine allgemeingültige gesetzliche Formel.
             </div>
 
             <div class="form-grid">
@@ -822,7 +822,7 @@
             </div>
 
             <div class="ausschoepfung-display">
-                <strong>Ausschöpfung Gebührenrahmen:</strong>
+                <strong>Ausschöpfung Modellspanne:</strong>
                 <div class="ausschoepfung-meter">
                     <div class="ausschoepfung-fill" id="ausschoepfung-fill" style="width: 50%"></div>
                 </div>
@@ -865,24 +865,24 @@
                     <div class="form-group">
                         <label for="stunden-anwalt">Anzahl Stunden Anwalt</label>
                         <div style="display: flex; gap: 8px;">
-                            <input type="number" id="stunden-anwalt" value="0" min="0" style="flex: 1;">
+                            <input type="number" id="stunden-anwalt" value="0" min="0" style="flex: 1;" step="any">
                             <button type="button" class="btn-small btn-estimate" onclick="estimateHours()" title="Schätzung basierend auf Streitwert">Schätzung</button>
                         </div>
                         <span class="help-text" id="stunden-help">Klicken Sie auf "Schätzung" für einen Richtwert</span>
                     </div>
                     <div class="form-group">
                         <label for="stundenansatz">Stundenansatz (CHF)</label>
-                        <input type="number" id="stundenansatz" value="250" min="0">
+                        <input type="number" id="stundenansatz" value="250" min="0" step="any">
                         <span class="help-text">Üblich: CHF 200-400/h je nach Erfahrung</span>
                     </div>
                     <div class="form-group">
                         <label for="expertisen">Expertisen (CHF)</label>
-                        <input type="number" id="expertisen" value="0" min="0">
+                        <input type="number" id="expertisen" value="0" min="0" step="any">
                         <span class="help-text">Gutachten, Bewertungen, Privatgutachten</span>
                     </div>
                     <div class="form-group">
                         <label for="betreibung">Betreibungs-/Rechtsöffnungskosten (CHF)</label>
-                        <input type="number" id="betreibung" value="0" min="0">
+                        <input type="number" id="betreibung" value="0" min="0" step="any">
                         <span class="help-text">Falls bereits Betreibung eingeleitet</span>
                     </div>
                 </div>
@@ -915,13 +915,13 @@
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="honorar-vereinbarung">Zusätzliches Honorar nach Vereinbarung (CHF)</label>
-                        <input type="number" id="honorar-vereinbarung" value="0" min="0">
-                        <span class="help-text">Falls neben PKV-Honorar zusätzliche Vereinbarung besteht</span>
+                        <input type="number" id="honorar-vereinbarung" value="0" min="0" step="any">
+                        <span class="help-text">Wird zum geschätzten Modellhonorar addiert</span>
                     </div>
                 </div>
 
                 <div class="info-box">
-                    <strong>PKV-Honorar:</strong> Das Anwaltshonorar wird nach der kantonalen Parteikostenverordnung (PKV) berechnet und liegt je nach Ausschöpfung zwischen Minimum und Maximum des Gebührenrahmens.
+                    <strong>Modellhonorar:</strong> Das Honorar wird anhand historischer CAP-Kurven geschätzt. Es ist kein vollständig geprüfter kantonaler Tarif. Die tatsächliche Vereinbarung mit dem eigenen Anwalt kann davon abweichen.
                 </div>
             </div>
         </section>
@@ -941,7 +941,7 @@
             </div>
             <div id="instanz2-content" class="section-content collapsed">
                 <div class="info-box">
-                    Die Kosten für das Berufungsverfahren werden automatisch basierend auf dem Streitwert 2. Instanz und den Bemessungskriterien berechnet.
+                    Das Modell schätzt Kosten anhand des Streitwerts der zweiten Instanz und der Kriterien. Es unterscheidet nicht sämtliche Regeln von Berufung und Beschwerde.
                 </div>
             </div>
         </section>
@@ -961,12 +961,13 @@
             </div>
             <div id="instanz3-content" class="section-content collapsed">
                 <div class="info-box">
-                    Die Bundesgerichtsgebühren richten sich nach dem Bundesgerichtsgesetz (BGG) und dem Reglement über die Gerichtskosten.
+                    Das Modell verwendet historische Bundesgerichtskurven. Tarifrahmen und BGG-Sonderregeln bleiben vollständig zu prüfen.
                 </div>
             </div>
         </section>
 
         <!-- ERGEBNISSE -->
+        <div id="calculation-error" class="cap-model-status" role="alert" hidden></div>
         <section class="section results-section" id="results-section">
             <div class="section-header">
                 <span class="section-number">&#10003;</span>
@@ -1007,7 +1008,7 @@
                         <span class="result-amount" id="r-i1-gericht">CHF 0.00</span>
                     </div>
                     <div class="result-row">
-                        <span>Anwaltshonorar (PKV)</span>
+                        <span>Anwaltshonorar (Modell)</span>
                         <span class="result-amount" id="r-i1-honorar">CHF 0.00</span>
                     </div>
                     <div class="result-row">
@@ -1106,7 +1107,7 @@
                 <div class="scenario-card likely">
                     <h5>Vergleichsmodell</h5>
                     <div class="scenario-amount" id="scenario-likely">CHF 0</div>
-                    <div class="fee-range">50% Kosten geteilt</div>
+                    <div class="fee-range">50% der Gerichtskosten</div>
                 </div>
                 <div class="scenario-card worst">
                     <h5>Volles Kostenrisiko</h5>
@@ -1182,7 +1183,7 @@
                 <div><strong>Was wird berechnet?</strong><span>Gerichtskosten, eigene Anwaltskosten, Spesen, MWST und eine mögliche Parteikostenentschädigung über die gewählten Instanzen.</span></div>
                 <div><strong>Wie entsteht der Betrag?</strong><span>Streitwert und Verfahrensart wählen eine historische Modellkurve. Zwischen Stützpunkten wird linear interpoliert. Die drei Kriterien wählen den Betrag innerhalb der Modellspanne; diese ist kein bestätigter gesetzlicher Tarifrahmen.</span></div>
                 <div><strong>Welche Datenbasis gilt?</strong><span>Excel-basierte Tarife, ergänzte Excel-Tarife und Orientierungsmodelle werden beim ausgewählten Kanton ausdrücklich unterschieden.</span></div>
-                <div><strong>Wie aktuell ist die Berechnung?</strong><span>Grundlage ist die CAP-Datei von 2016, technisch aufbereitet am 14.08.2026. Die Prüfung vom 22.09.2026 zeigt fachliche Lücken; die Tarifbeträge sind nicht vollständig validiert. MWST: 8,1%.</span></div>
+                <div><strong>Wie aktuell ist die Berechnung?</strong><span>Teilkorrektur vom 23.09.2026: Eingabe- und Bereichsprüfung, keine summarische Schlichtung und kantonale Gerichtskostenbefreiungen für die auswählbaren Sachgebiete. Die vollständige Prüfung der historischen CAP-Tarife bleibt offen. MWST: 8,1%.</span></div>
             </div>
             <h3 class="source-subtitle">Bundesrecht</h3>
             <ul class="federal-sources" id="federal-sources"></ul>
@@ -1196,500 +1197,30 @@
 
         <div class="offline-download" style="max-width: 800px; margin: 2rem auto;">
             <h3>Offline-Version herunterladen</h3>
-            <p class="ironic">Wir versprechen, dass wir keine Daten speichern und alles im Browser läuft. Aber falls Sie uns trotzdem nicht vertrauen...</p>
+            <p class="ironic">Die Berechnung läuft im Browser. Ihre letzten Eingaben werden lokal für sieben Tage gespeichert. Die Offline-Version funktioniert auch ohne Internet.</p>
             <a href="../downloads/cap-tool-offline-de.zip" class="download-btn" download>
                 <i class="fas fa-download"></i> Offline-Version herunterladen
             </a>
-            <p class="file-info">ZIP-Datei (~210 KB) · Funktioniert ohne Internet</p>
+            <p class="file-info">ZIP-Datei · Funktioniert ohne Internet</p>
         </div>
 
         <footer style="text-align: center; padding: 30px; color: #666; font-size: 0.85rem;" class="no-print">
             <p><a href="https://durchblick.nl/tools_de.html" target="_blank" rel="noopener" style="color: #3f606f;">Durchblick Consultancy BV – Kostenlose Rechtstools für die Schweiz</a></p>
             <p>Dieses Tool dient nur zur Orientierung. Die tatsächlichen Kosten können abweichen.</p>
-            <p style="margin-top: 10px;">Alle Berechnungen erfolgen direkt in Ihrem Browser. Es werden keine Nutzerdaten erhoben oder gespeichert.</p>
+            <p style="margin-top: 10px;">Alle Berechnungen erfolgen im Browser. Formulareingaben werden für sieben Tage lokal gespeichert und nicht an einen Server übertragen.</p>
         </footer>
     </div>
 
     <!-- jsPDF für PDF-Export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
     <script src="../scripts/utils.js"></script>
-    <script src="../scripts/cap-data.js?v=20260922-2"></script>
-    <script src="../scripts/cap-provenance.js?v=20260922-3"></script>
-    <script src="../scripts/cap-ui.js?v=20260922-2"></script>
-    <script src="../scripts/cap-calculator.js?v=20260922-2"></script>
+    <script src="../scripts/cap-data.js?v=20260923-1"></script>
+    <script src="../scripts/cap-i18n.js?v=20260923-1"></script>
+    <script src="../scripts/cap-provenance.js?v=20260923-1"></script>
+    <script src="../scripts/cap-ui.js?v=20260923-1"></script>
+    <script src="../scripts/cap-calculator.js?v=20260923-1"></script>
     <script src="../scripts/cap-fonts.js?v=20260814-4"></script>
-    <script src="../scripts/cap-pdf.js?v=20260922-3"></script>
-    <script>
-        // Initialisierung
-        document.addEventListener('DOMContentLoaded', function() {
-            // Zuerst gespeicherte Daten laden
-            loadFromStorage();
-
-            // Datum auf heute setzen falls leer
-            if (!document.getElementById('datum').value) {
-                document.getElementById('datum').valueAsDate = new Date();
-            }
-
-            // Event Listeners
-            const inputs = document.querySelectorAll('input, select');
-            inputs.forEach(input => {
-                input.addEventListener('change', berechneUndZeige);
-                input.addEventListener('input', berechneUndZeige);
-            });
-
-            // Toggle Listeners
-            setupToggle('aussergerichtlich-aktiv', 'aussergerichtlich-content');
-            setupToggle('instanz1-aktiv', 'instanz1-content');
-            setupToggle('instanz2-aktiv', 'instanz2-content');
-            setupToggle('instanz3-aktiv', 'instanz3-content');
-
-            // Slider Labels
-            setupSlider('zeitaufwand', 'zeitaufwand-label');
-            setupSlider('bedeutung', 'bedeutung-label');
-            setupSlider('schwierigkeit', 'schwierigkeit-label');
-
-            // Initial Berechnung
-            berechneUndZeige();
-        });
-
-        function setupToggle(checkboxId, contentId) {
-            const checkbox = document.getElementById(checkboxId);
-            const content = document.getElementById(contentId);
-            const resultCard = document.getElementById('result-' + checkboxId.replace('-aktiv', ''));
-
-            checkbox.addEventListener('change', function() {
-                if (this.checked) {
-                    content.classList.remove('collapsed');
-                    if (resultCard) resultCard.classList.remove('hidden');
-                } else {
-                    content.classList.add('collapsed');
-                    if (resultCard) resultCard.classList.add('hidden');
-                }
-                berechneUndZeige();
-            });
-        }
-
-        function setupSlider(sliderId, labelId) {
-            const slider = document.getElementById(sliderId);
-            const label = document.getElementById(labelId);
-            const labels = ['minimal', 'unterdurchschnittlich', 'durchschnittlich', 'überdurchschnittlich', 'sehr hoch'];
-
-            slider.addEventListener('input', function() {
-                const idx = Math.floor(this.value / 2);
-                label.textContent = labels[idx] || 'durchschnittlich';
-                updateAusschoepfung();
-            });
-        }
-
-        function updateAusschoepfung() {
-            const z = parseInt(document.getElementById('zeitaufwand').value) || 0;
-            const b = parseInt(document.getElementById('bedeutung').value) || 0;
-            const s = parseInt(document.getElementById('schwierigkeit').value) || 0;
-            const prozent = Math.round(((z + b + s) / 24) * 100);
-
-            document.getElementById('ausschoepfung-fill').style.width = prozent + '%';
-            document.getElementById('ausschoepfung-prozent').textContent = prozent + '%';
-        }
-
-        function berechneUndZeige() {
-            updateAusschoepfung();
-            updateArt114Info();
-
-            const rechtsgebiet = document.getElementById('rechtsgebiet').value;
-            const streitwert1 = parseFloat(document.getElementById('streitwert1').value) || 0;
-
-            // Art. 113 ZPO: Kostenfreies Schlichtungsverfahren prüfen
-            const schlichtungKostenfrei = isSchlichtungKostenfrei(rechtsgebiet, streitwert1);
-
-            const params = {
-                kanton: document.getElementById('kanton').value,
-                streitwert1: streitwert1,
-                streitwert2: parseFloat(document.getElementById('streitwert2').value) || 0,
-                streitwert3: parseFloat(document.getElementById('streitwert3').value) || 0,
-                verfahrensart: document.getElementById('verfahrensart').value,
-                rechtsgebiet: rechtsgebiet,
-                schlichtungKostenfrei: schlichtungKostenfrei,
-                zeitaufwand: parseInt(document.getElementById('zeitaufwand').value) || 0,
-                bedeutung: parseInt(document.getElementById('bedeutung').value) || 0,
-                schwierigkeit: parseInt(document.getElementById('schwierigkeit').value) || 0,
-                erfolgsaussichten: document.getElementById('erfolgsaussichten').value,
-                stundenAnwalt: parseFloat(document.getElementById('stunden-anwalt').value) || 0,
-                stundenansatz: parseFloat(document.getElementById('stundenansatz').value) || 250,
-                expertisen: parseFloat(document.getElementById('expertisen').value) || 0,
-                aussergerichtlichAktiv: document.getElementById('aussergerichtlich-aktiv').checked,
-                schlichtung: document.getElementById('schlichtung-aktiv').checked,
-                betreibung: parseFloat(document.getElementById('betreibung').value) || 0,
-                weitereKosten: 0,
-                instanz1Aktiv: document.getElementById('instanz1-aktiv').checked,
-                instanz2Aktiv: document.getElementById('instanz2-aktiv').checked,
-                instanz3Aktiv: document.getElementById('instanz3-aktiv').checked,
-                honorarVereinbarung: parseFloat(document.getElementById('honorar-vereinbarung').value) || 0
-            };
-
-            const result = CAPCalculator.berechneAlles(params);
-            zeigeErgebnisse(result);
-        }
-
-        // Art. 113 ZPO: Prüft ob Schlichtung kostenfrei ist
-        function isSchlichtungKostenfrei(rechtsgebiet, streitwert) {
-            if (rechtsgebiet === 'standard') return false;
-            if (rechtsgebiet === 'arbeitsrecht') return streitwert <= 30000;
-            // Alle anderen Rechtsgebiete sind immer kostenfrei
-            return true;
-        }
-
-        // Art. 113 Info-Boxen aktualisieren
-        function updateArt114Info() {
-            const rechtsgebiet = document.getElementById('rechtsgebiet').value;
-            const streitwert = parseFloat(document.getElementById('streitwert1').value) || 0;
-            const art114Info = document.getElementById('art114-info');
-            const art114ArbeitsrechtWarning = document.getElementById('art114-arbeitsrecht-warning');
-
-            // Alle Info-Boxen verstecken
-            art114Info.style.display = 'none';
-            art114ArbeitsrechtWarning.style.display = 'none';
-
-            if (rechtsgebiet === 'standard') return;
-
-            if (rechtsgebiet === 'arbeitsrecht') {
-                if (streitwert <= 30000) {
-                    art114Info.style.display = 'block';
-                } else {
-                    art114ArbeitsrechtWarning.style.display = 'block';
-                }
-            } else {
-                // Alle anderen kostenfreien Rechtsgebiete
-                art114Info.style.display = 'block';
-            }
-        }
-
-        function zeigeErgebnisse(r) {
-            const fmt = CAPCalculator.formatCHF;
-            const fmtShort = (v) => 'CHF ' + Math.round(v).toLocaleString('de-CH');
-
-            // Aussergerichtlich
-            document.getElementById('r-ag-honorar').textContent = fmt(r.aussergerichtlich.honorarAnwalt);
-            document.getElementById('r-ag-spesen').textContent = fmt(r.aussergerichtlich.spesen);
-            document.getElementById('r-ag-mwst').textContent = fmt(r.aussergerichtlich.mwst);
-            document.getElementById('r-ag-schlichtung').textContent = fmt(r.aussergerichtlich.schlichtung);
-            document.getElementById('r-ag-total').textContent = fmt(r.aussergerichtlich.total);
-
-            // 1. Instanz - Gerichtskosten mit Faktor anzeigen
-            const gkLabel1 = r.instanz1.gerichtskostenFaktor < 1
-                ? fmt(r.instanz1.gerichtskostenEffektiv) + ' (50%)'
-                : fmt(r.instanz1.gerichtskostenEffektiv);
-            document.getElementById('r-i1-gericht').textContent = gkLabel1;
-            document.getElementById('r-i1-honorar').textContent = fmt(r.instanz1.anwaltshonorar.berechnet + r.instanz1.honorarVereinbarung);
-            document.getElementById('r-i1-nebenkosten').textContent = fmt(r.instanz1.spesen + r.instanz1.mwst);
-            document.getElementById('r-i1-pke').textContent = fmt(r.instanz1.pke);
-            document.getElementById('r-i1-total').textContent = fmt(r.instanz1.total);
-
-            // 2. Instanz - Gerichtskosten mit Faktor anzeigen
-            const gkLabel2 = r.instanz2.gerichtskostenFaktor < 1
-                ? fmt(r.instanz2.gerichtskostenEffektiv) + ' (50%)'
-                : fmt(r.instanz2.gerichtskostenEffektiv);
-            document.getElementById('r-i2-gericht').textContent = gkLabel2;
-            document.getElementById('r-i2-honorar').textContent = fmt(r.instanz2.anwaltshonorar.berechnet);
-            document.getElementById('r-i2-nebenkosten').textContent = fmt(r.instanz2.spesen + r.instanz2.mwst);
-            document.getElementById('r-i2-total').textContent = fmt(r.instanz2.total);
-
-            // 3. Instanz - Gerichtskosten mit Faktor anzeigen
-            const gkLabel3 = r.instanz3.gerichtskostenFaktor < 1
-                ? fmt(r.instanz3.gerichtskostenEffektiv) + ' (50%)'
-                : fmt(r.instanz3.gerichtskostenEffektiv);
-            document.getElementById('r-i3-gericht').textContent = gkLabel3;
-            document.getElementById('r-i3-honorar').textContent = fmt(r.instanz3.anwaltshonorar.berechnet);
-            document.getElementById('r-i3-nebenkosten').textContent = fmt(r.instanz3.spesen + r.instanz3.mwst);
-            document.getElementById('r-i3-total').textContent = fmt(r.instanz3.total);
-
-            // Gesamt
-            document.getElementById('r-gesamt').textContent = fmt(r.gesamtTotal);
-
-            // Result cards visibility
-            document.getElementById('result-instanz2').classList.toggle('hidden', !r.instanz2.aktiv);
-            document.getElementById('result-instanz3').classList.toggle('hidden', !r.instanz3.aktiv);
-
-            // === NEUE VISUALISIERUNGEN ===
-
-            // Streitwert-Warnung
-            const streitwert = parseFloat(document.getElementById('streitwert1').value) || 0;
-            document.getElementById('streitwert-warning').classList.toggle('visible', streitwert >= 100000);
-
-            // Streitwert-Validierung: 2./3. Instanz sollte nicht > 1. Instanz sein
-            const sw1 = parseFloat(document.getElementById('streitwert1').value) || 0;
-            const sw2 = parseFloat(document.getElementById('streitwert2').value) || 0;
-            const sw3 = parseFloat(document.getElementById('streitwert3').value) || 0;
-            const streitwertInvalid = (sw2 > sw1 && r.instanz2.aktiv) || (sw3 > sw1 && r.instanz3.aktiv);
-            document.getElementById('streitwert-instanz-warning').classList.toggle('visible', streitwertInvalid);
-
-            // Timeline
-            document.getElementById('tl-ag').textContent = fmtShort(r.aussergerichtlich.total);
-            document.getElementById('tl-ag-cum').textContent = 'Kumuliert: ' + fmtShort(r.gesamtAussergerichtlich);
-            document.getElementById('tl-i1').textContent = fmtShort(r.instanz1.total);
-            document.getElementById('tl-i1-cum').textContent = 'Kumuliert: ' + fmtShort(r.gesamtInstanz1);
-
-            if (r.instanz2.aktiv) {
-                document.getElementById('tl-dot-i2').classList.remove('inactive');
-                document.getElementById('tl-i2').textContent = fmtShort(r.instanz2.total);
-                document.getElementById('tl-i2-cum').textContent = 'Kumuliert: ' + fmtShort(r.gesamtInstanz2);
-            } else {
-                document.getElementById('tl-dot-i2').classList.add('inactive');
-                document.getElementById('tl-i2').textContent = '-';
-                document.getElementById('tl-i2-cum').textContent = '';
-            }
-
-            if (r.instanz3.aktiv) {
-                document.getElementById('tl-dot-i3').classList.remove('inactive');
-                document.getElementById('tl-i3').textContent = fmtShort(r.instanz3.total);
-                document.getElementById('tl-i3-cum').textContent = 'Kumuliert: ' + fmtShort(r.gesamtInstanz3);
-            } else {
-                document.getElementById('tl-dot-i3').classList.add('inactive');
-                document.getElementById('tl-i3').textContent = '-';
-                document.getElementById('tl-i3-cum').textContent = '';
-            }
-
-            // Szenarien berechnen - effektive Gerichtskosten verwenden
-            const totalPKE = r.instanz1.pke + r.instanz2.pke + r.instanz3.pke;
-            const totalGericht = r.instanz1.gerichtskostenEffektiv + r.instanz2.gerichtskostenEffektiv + r.instanz3.gerichtskostenEffektiv;
-            const totalAnwalt = r.aussergerichtlich.honorarAnwalt + r.aussergerichtlich.spesen + r.aussergerichtlich.mwst +
-                              r.instanz1.anwaltshonorar.berechnet + r.instanz1.spesen + r.instanz1.mwst +
-                              r.instanz2.anwaltshonorar.berechnet + r.instanz2.spesen + r.instanz2.mwst +
-                              r.instanz3.anwaltshonorar.berechnet + r.instanz3.spesen + r.instanz3.mwst;
-
-            const bestCase = r.szenarien.obsiegen;
-            const likelyCase = r.szenarien.vergleich;
-            const worstCase = r.szenarien.unterliegen;
-
-            document.getElementById('scenario-best').textContent = fmtShort(bestCase);
-            document.getElementById('scenario-likely').textContent = fmtShort(likelyCase);
-            document.getElementById('scenario-worst').textContent = fmtShort(worstCase);
-
-            // Kostenbalken
-            const maxCost = Math.max(totalGericht, totalAnwalt, totalPKE, 1);
-            document.getElementById('bar-gericht').style.width = (totalGericht / maxCost * 80) + '%';
-            document.getElementById('bar-gericht-val').textContent = fmtShort(totalGericht);
-            document.getElementById('bar-anwalt').style.width = (totalAnwalt / maxCost * 80) + '%';
-            document.getElementById('bar-anwalt-val').textContent = fmtShort(totalAnwalt);
-            document.getElementById('bar-pke').style.width = (totalPKE / maxCost * 80) + '%';
-            document.getElementById('bar-pke-val').textContent = fmtShort(totalPKE);
-
-            // Zusammenfassung generieren
-            const kantonName = r.kantonName.de;
-            const verfahren = document.getElementById('verfahrensart').value === 'summarisch' ? 'summarisches' : 'ordentliches';
-            let instanzen = '1. Instanz';
-            if (r.instanz2.aktiv && r.instanz3.aktiv) instanzen = 'alle drei Instanzen';
-            else if (r.instanz2.aktiv) instanzen = '1. und 2. Instanz';
-
-            const summary = `Für ein ${verfahren} Verfahren im Kanton ${kantonName} mit einem Streitwert von ${fmtShort(streitwert)} ` +
-                          `betragen die voraussichtlichen Kosten für ${instanzen} insgesamt <strong>${fmt(r.gesamtTotal)}</strong>. ` +
-                          `Das Vergleichsmodell ergibt ${fmtShort(likelyCase)}. Das Obsiegensmodell zeigt vor einer zugesprochenen Parteientschädigung eigene Kosten von ${fmtShort(bestCase)}.`;
-            document.getElementById('summary-text').innerHTML = summary;
-            if (window.CAPTransparency) window.CAPTransparency.render(r, 'de');
-
-            // In LocalStorage speichern
-            saveToStorage();
-        }
-
-        function getPDFCalculation() {
-            const rechtsgebiet = document.getElementById('rechtsgebiet').value;
-            const streitwert1 = parseFloat(document.getElementById('streitwert1').value) || 0;
-            const schlichtungKostenfrei = isSchlichtungKostenfrei(rechtsgebiet, streitwert1);
-
-            const params = {
-                kanton: document.getElementById('kanton').value,
-                streitwert1: streitwert1,
-                streitwert2: parseFloat(document.getElementById('streitwert2').value) || 0,
-                streitwert3: parseFloat(document.getElementById('streitwert3').value) || 0,
-                verfahrensart: document.getElementById('verfahrensart').value,
-                rechtsgebiet: rechtsgebiet,
-                schlichtungKostenfrei: schlichtungKostenfrei,
-                zeitaufwand: parseInt(document.getElementById('zeitaufwand').value) || 0,
-                bedeutung: parseInt(document.getElementById('bedeutung').value) || 0,
-                schwierigkeit: parseInt(document.getElementById('schwierigkeit').value) || 0,
-                erfolgsaussichten: document.getElementById('erfolgsaussichten').value,
-                stundenAnwalt: parseFloat(document.getElementById('stunden-anwalt').value) || 0,
-                stundenansatz: parseFloat(document.getElementById('stundenansatz').value) || 250,
-                expertisen: parseFloat(document.getElementById('expertisen').value) || 0,
-                aussergerichtlichAktiv: document.getElementById('aussergerichtlich-aktiv').checked,
-                schlichtung: document.getElementById('schlichtung-aktiv').checked,
-                betreibung: parseFloat(document.getElementById('betreibung').value) || 0,
-                weitereKosten: 0,
-                instanz1Aktiv: document.getElementById('instanz1-aktiv').checked,
-                instanz2Aktiv: document.getElementById('instanz2-aktiv').checked,
-                instanz3Aktiv: document.getElementById('instanz3-aktiv').checked,
-                honorarVereinbarung: parseFloat(document.getElementById('honorar-vereinbarung').value) || 0,
-                fallnummer: document.getElementById('fallnummer').value,
-                datum: document.getElementById('datum').valueAsDate || new Date()
-            };
-
-            const result = CAPCalculator.berechneAlles(params);
-            return { result, params };
-        }
-
-        function exportPDF() {
-            const { result, params } = getPDFCalculation();
-            CAPPdfExport.generatePDF(result, params, 'de');
-        }
-
-        function printPDF() {
-            const { result, params } = getPDFCalculation();
-            CAPPdfExport.printPDF(result, params, 'de');
-        }
-
-        function resetForm() {
-            document.getElementById('streitwert1').value = 50000;
-            document.getElementById('streitwert2').value = 50000;
-            document.getElementById('streitwert3').value = 50000;
-            document.getElementById('zeitaufwand').value = 4;
-            document.getElementById('bedeutung').value = 4;
-            document.getElementById('schwierigkeit').value = 4;
-            document.getElementById('stunden-anwalt').value = 0;
-            document.getElementById('stundenansatz').value = 250;
-            document.getElementById('expertisen').value = 0;
-            document.getElementById('betreibung').value = 0;
-            document.getElementById('honorar-vereinbarung').value = 0;
-            document.getElementById('instanz2-aktiv').checked = false;
-            document.getElementById('instanz3-aktiv').checked = false;
-
-            // Trigger recalculation
-            berechneUndZeige();
-
-            // Update UI
-            document.getElementById('instanz2-content').classList.add('collapsed');
-            document.getElementById('instanz3-content').classList.add('collapsed');
-        }
-
-        function syncStreitwert() {
-            const streitwert1 = document.getElementById('streitwert1').value;
-            document.getElementById('streitwert2').value = streitwert1;
-            document.getElementById('streitwert3').value = streitwert1;
-            berechneUndZeige();
-        }
-
-        function estimateHours() {
-            const streitwert = parseFloat(document.getElementById('streitwert1').value) || 0;
-            let hours = 0;
-            let description = '';
-
-            // Schätzung basierend auf Streitwert (für aussergerichtliche Phase)
-            if (streitwert <= 5000) {
-                hours = 3;
-                description = '~3h für kleine Fälle';
-            } else if (streitwert <= 10000) {
-                hours = 5;
-                description = '~5h für einfache Fälle';
-            } else if (streitwert <= 30000) {
-                hours = 10;
-                description = '~10h für mittlere Fälle';
-            } else if (streitwert <= 50000) {
-                hours = 15;
-                description = '~15h für grössere Fälle';
-            } else if (streitwert <= 100000) {
-                hours = 20;
-                description = '~20h für umfangreiche Fälle';
-            } else if (streitwert <= 250000) {
-                hours = 30;
-                description = '~30h für komplexe Fälle';
-            } else if (streitwert <= 500000) {
-                hours = 40;
-                description = '~40h für sehr komplexe Fälle';
-            } else {
-                hours = 60;
-                description = '~60h+ für Grossverfahren';
-            }
-
-            document.getElementById('stunden-anwalt').value = hours;
-            document.getElementById('stunden-help').textContent = description + ' (Richtwert)';
-            berechneUndZeige();
-        }
-
-        // === LOCAL STORAGE ===
-        const STORAGE_KEY = 'cap_tool_data_de';
-
-        function saveToStorage() {
-            const data = {
-                fallnummer: document.getElementById('fallnummer').value,
-                datum: document.getElementById('datum').value,
-                kanton: document.getElementById('kanton').value,
-                verfahrensart: document.getElementById('verfahrensart').value,
-                rechtsgebiet: document.getElementById('rechtsgebiet').value,
-                streitwert1: document.getElementById('streitwert1').value,
-                streitwert2: document.getElementById('streitwert2').value,
-                streitwert3: document.getElementById('streitwert3').value,
-                zeitaufwand: document.getElementById('zeitaufwand').value,
-                bedeutung: document.getElementById('bedeutung').value,
-                schwierigkeit: document.getElementById('schwierigkeit').value,
-                erfolgsaussichten: document.getElementById('erfolgsaussichten').value,
-                stundenAnwalt: document.getElementById('stunden-anwalt').value,
-                stundenansatz: document.getElementById('stundenansatz').value,
-                expertisen: document.getElementById('expertisen').value,
-                betreibung: document.getElementById('betreibung').value,
-                honorarVereinbarung: document.getElementById('honorar-vereinbarung').value,
-                schlichtungAktiv: document.getElementById('schlichtung-aktiv').checked,
-                aussergerichtlichAktiv: document.getElementById('aussergerichtlich-aktiv').checked,
-                instanz1Aktiv: document.getElementById('instanz1-aktiv').checked,
-                instanz2Aktiv: document.getElementById('instanz2-aktiv').checked,
-                instanz3Aktiv: document.getElementById('instanz3-aktiv').checked,
-                savedAt: new Date().toISOString()
-            };
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-            } catch (e) {
-                console.warn('LocalStorage nicht verfügbar:', e);
-            }
-        }
-
-        function loadFromStorage() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (!saved) return;
-
-                const data = JSON.parse(saved);
-
-                // Nur laden wenn nicht älter als 7 Tage
-                const savedAt = new Date(data.savedAt);
-                const daysDiff = (new Date() - savedAt) / (1000 * 60 * 60 * 24);
-                if (daysDiff > 7) {
-                    localStorage.removeItem(STORAGE_KEY);
-                    return;
-                }
-
-                // Werte wiederherstellen
-                if (data.fallnummer) document.getElementById('fallnummer').value = data.fallnummer;
-                if (data.datum) document.getElementById('datum').value = data.datum;
-                if (data.kanton) document.getElementById('kanton').value = data.kanton;
-                if (data.verfahrensart) document.getElementById('verfahrensart').value = data.verfahrensart;
-                if (data.rechtsgebiet) document.getElementById('rechtsgebiet').value = data.rechtsgebiet;
-                if (data.streitwert1) document.getElementById('streitwert1').value = data.streitwert1;
-                if (data.streitwert2) document.getElementById('streitwert2').value = data.streitwert2;
-                if (data.streitwert3) document.getElementById('streitwert3').value = data.streitwert3;
-                if (data.zeitaufwand) document.getElementById('zeitaufwand').value = data.zeitaufwand;
-                if (data.bedeutung) document.getElementById('bedeutung').value = data.bedeutung;
-                if (data.schwierigkeit) document.getElementById('schwierigkeit').value = data.schwierigkeit;
-                if (data.erfolgsaussichten) document.getElementById('erfolgsaussichten').value = data.erfolgsaussichten;
-                if (data.stundenAnwalt) document.getElementById('stunden-anwalt').value = data.stundenAnwalt;
-                if (data.stundenansatz) document.getElementById('stundenansatz').value = data.stundenansatz;
-                if (data.expertisen) document.getElementById('expertisen').value = data.expertisen;
-                if (data.betreibung) document.getElementById('betreibung').value = data.betreibung;
-                if (data.honorarVereinbarung) document.getElementById('honorar-vereinbarung').value = data.honorarVereinbarung;
-
-                // Checkboxen
-                document.getElementById('schlichtung-aktiv').checked = data.schlichtungAktiv !== false;
-                document.getElementById('aussergerichtlich-aktiv').checked = data.aussergerichtlichAktiv !== false;
-                document.getElementById('instanz1-aktiv').checked = data.instanz1Aktiv !== false;
-                document.getElementById('instanz2-aktiv').checked = data.instanz2Aktiv === true;
-                document.getElementById('instanz3-aktiv').checked = data.instanz3Aktiv === true;
-
-                // UI aktualisieren
-                if (!data.aussergerichtlichAktiv) document.getElementById('aussergerichtlich-content').classList.add('collapsed');
-                if (!data.instanz1Aktiv) document.getElementById('instanz1-content').classList.add('collapsed');
-                if (data.instanz2Aktiv) document.getElementById('instanz2-content').classList.remove('collapsed');
-                if (data.instanz3Aktiv) document.getElementById('instanz3-content').classList.remove('collapsed');
-
-            } catch (e) {
-                console.warn('Fehler beim Laden:', e);
-            }
-        }
-    </script>
+    <script src="../scripts/cap-pdf.js?v=20260923-1"></script>
+    <script src="../scripts/cap-app.js?v=20260923-1"></script>
 </body>
 </html>
