@@ -124,6 +124,29 @@ console.log('\n--- Verfahrensart-Bestimmung ---');
     test('CHF 30\'000 → vereinfachtes Verfahren', type === 'vereinfacht');
 }
 
+{
+    const streitwert = 50000;
+    const sachgebiet = 'miete_art243';
+    const verfahrensart = determineVerfahrensart(streitwert, sachgebiet);
+    test('Mietstreitigkeit nach Art. 243 Abs. 2 lit. c über CHF 30\'000 → vereinfacht',
+        verfahrensart === 'vereinfacht');
+    test('Übriges Mietrecht über CHF 30\'000 → ordentlich',
+        determineVerfahrensart(streitwert, 'miete') === 'ordentlich');
+
+    const result = calculateTotalProcessCosts(streitwert, verfahrensart, { sachgebiet, lang: 'de' });
+    test('Keine Kostenschätzung über der Tarifgrenze und kein Wechsel zum ordentlichen Verfahren',
+        result.error?.includes('keine Kostenschätzung') && !result.fees && !result.suggestion);
+    test('Ordentliches Verfahren für die Mietstreitigkeit nach Art. 243 Abs. 2 lit. c → vereinfacht empfohlen',
+        calculateCourtFees(streitwert, 'ordentlich', { sachgebiet }).suggestion === 'vereinfacht');
+
+    const court = calculateCourtFees(30000, 'vereinfacht', { sachgebiet });
+    const conciliation = calculateCourtFees(streitwert, 'schlichtung', { sachgebiet });
+    test('Für die mietrechtliche Ausnahme ist die Schlichtung gerichtskostenfrei',
+        conciliation.isFree === true && conciliation.fees.estimated === 0);
+    test('Für die mietrechtliche Ausnahme sind im vereinfachten Verfahren Gerichtskosten möglich',
+        court.isFree === false && court.fees.estimated > 0);
+}
+
 // --- Total Process Costs ---
 console.log('\n--- Gesamtkosten inkl. Anwalt ---');
 

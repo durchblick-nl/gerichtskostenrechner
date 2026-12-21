@@ -200,13 +200,14 @@
                     <label for="sachgebiet">Domaine
                         <span class="info-tooltip">
                             <span class="info-icon">?</span>
-                            <span class="tooltip-content">Certains domaines sont exempts de frais de justice, p.ex. droit du travail jusqu'à CHF 30'000 ou droit du bail.</span>
+                            <span class="tooltip-content">Choisissez l’option relative à l’art. 243 al. 2 let. c CPC pour la protection contre les congés, la prolongation du bail, la consignation ou la protection contre les loyers ou fermages abusifs.</span>
                         </span>
                     </label>
                     <select id="sachgebiet" name="sachgebiet">
                         <option value="allgemein">Droit civil général</option>
                         <option value="arbeitsrecht">Droit du travail</option>
                         <option value="miete">Droit du bail (habitations/locaux commerciaux)</option>
+                        <option value="miete_art243">Droit du bail (art. 243 al. 2 let. c CPC)</option>
                         <option value="kaufvertrag">Contrat de vente</option>
                         <option value="werkvertrag">Contrat d'entreprise</option>
                         <option value="schadenersatz">Dommages-intérêts</option>
@@ -219,12 +220,12 @@
                     <label for="verfahrensart">Type de procédure
                         <span class="info-tooltip">
                             <span class="info-icon">?</span>
-                            <span class="tooltip-content">La procédure simplifiée s'applique jusqu'à CHF 30'000. Au-delà, c'est la procédure ordinaire. La procédure sommaire s'applique en cas de protection juridique dans les cas clairs.</span>
+                            <span class="tooltip-content">Dans les affaires patrimoniales, la procédure simplifiée s’applique en principe jusqu’à CHF 30'000. Pour les litiges de bail visés à l’art. 243 al. 2 let. c CPC, elle s’applique quelle que soit la valeur litigieuse. La procédure sommaire s’applique notamment à la protection dans les cas clairs.</span>
                         </span>
                     </label>
                     <select id="verfahrensart" name="verfahrensart" onchange="markVerfahrensartSelected()">
                         <option value="schlichtung">Procédure de conciliation</option>
-                        <option value="vereinfacht" selected>Procédure simplifiée (jusqu'à CHF 30'000)</option>
+                        <option value="vereinfacht" selected>Procédure simplifiée</option>
                         <option value="ordentlich">Procédure ordinaire</option>
                         <option value="summarisch">Procédure sommaire</option>
                     </select>
@@ -284,13 +285,13 @@
                 </div>
                 <div class="step-content">
                     <h3>Procédures gratuites</h3>
-                    <p>Les procédures suivantes sont <strong>gratuites</strong> (art. 114 CPC):</p>
+                    <p>L’art. 114 CPC exempte notamment les litiges suivants de frais judiciaires dans la procédure au fond.</p>
                     <ul>
                         <li>Droit du travail jusqu'à CHF 30'000</li>
-                        <li>Droit du bail (habitations et locaux commerciaux)</li>
                         <li>Loi sur l'égalité</li>
                         <li>Loi sur la participation</li>
                     </ul>
+                    <p>En matière de bail à loyer ou à ferme d’habitations ou de locaux commerciaux et de bail à ferme agricole, la conciliation est exempte de frais judiciaires (art. 113 al. 2 let. c CPC). Des frais judiciaires peuvent être dus si le litige est porté devant le tribunal. Le droit cantonal peut prévoir d’autres dispenses (art. 116 CPC).</p>
                 </div>
             </div>
 
@@ -361,19 +362,29 @@
 
             <div class="law-card">
                 <div class="law-header">
-                    <h3><a href="https://www.fedlex.admin.ch/eli/cc/2010/262/fr#art_114" target="_blank" rel="noopener">Art. 114 CPC – Procédure gratuite <i class="fas fa-external-link-alt"></i></a></h3>
+                    <h3><a href="https://www.fedlex.admin.ch/eli/cc/2010/262/fr#art_114" target="_blank" rel="noopener">Art. 114 CPC – Procédure au fond <i class="fas fa-external-link-alt"></i></a></h3>
                 </div>
                 <div class="law-content">
-                    <p>En procédure de conciliation, il n'est pas perçu de frais judiciaires dans les litiges:</p>
+                    <p>Dans la procédure au fond, les litiges suivants sont exempts de frais judiciaires.</p>
                     <ol type="a">
                         <li>relevant de la loi sur l'égalité;</li>
                         <li>relevant de la loi sur l'égalité pour les handicapés;</li>
-                        <li>portant sur un bail à loyer ou à ferme d'habitations ou de locaux commerciaux;</li>
                         <li>portant sur un contrat de travail ou relevant de la loi sur le service de l'emploi lorsque la valeur litigieuse n'excède pas 30 000 francs;</li>
                         <li>relevant de la loi sur la participation;</li>
                         <li>portant sur des assurances complémentaires à l'assurance-maladie sociale;</li>
+                        <li>relevant de l’art. 28b CC (violence, menaces ou harcèlement) ou concernant la surveillance électronique prévue à l’art. 28c CC;</li>
                         <li>relevant de la loi sur la protection des données.</li>
                     </ol>
+                </div>
+            </div>
+
+            <div class="law-card">
+                <div class="law-header">
+                    <h3><a href="https://www.fedlex.admin.ch/eli/cc/2010/262/fr#art_243" target="_blank" rel="noopener">Art. 243 al. 2 let. c CPC <i class="fas fa-external-link-alt"></i></a></h3>
+                </div>
+                <div class="law-content">
+                    <p>La procédure simplifiée s’applique quelle que soit la valeur litigieuse si le litige concerne un bail à loyer ou à ferme d’habitations ou de locaux commerciaux, ou un bail à ferme agricole, et porte sur la consignation du loyer ou du fermage, la protection contre les loyers ou fermages abusifs, la protection contre les congés ou la prolongation du bail.</p>
+                    <p>Pour la portée de la protection contre les congés, voir <a href="https://www.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=BGE-148-III-415&amp;lang=fr&amp;type=show_document" target="_blank" rel="noopener">ATF 148 III 415</a>.</p>
                 </div>
             </div>
         </div>

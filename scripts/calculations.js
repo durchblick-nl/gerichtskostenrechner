@@ -87,7 +87,7 @@ const BASE_FEE_TABLES = {
         { max: Infinity, min: 600, mid: 1000 }
     ],
 
-    // Vereinfachtes Verfahren (Simplified procedure, up to CHF 30'000)
+    // Vereinfachtes Verfahren (Kostenschätzung bis CHF 30'000)
     vereinfacht: [
         { max: 5000, min: 500, mid: 800 },
         { max: 10000, min: 800, mid: 1200 },
@@ -159,7 +159,7 @@ const FREE_PROCEEDINGS = {
 function getFreeProceeding(streitwert, verfahrensart, sachgebiet) {
     if (!sachgebiet) return null;
 
-    const freeCase = FREE_PROCEEDINGS[sachgebiet];
+    const freeCase = FREE_PROCEEDINGS[sachgebiet === 'miete_art243' ? 'miete' : sachgebiet];
     if (!freeCase) return null;
 
     const proceedingAllowed = freeCase.proceedings.includes(verfahrensart);
@@ -204,10 +204,38 @@ function calculateCourtFees(streitwert, verfahrensart, options = {}) {
         return { error: 'Streitwert muss grösser als 0 sein / La valeur litigieuse doit être supérieure à 0' };
     }
 
-    // Check for vereinfacht with Streitwert > 30k
-    if (verfahrensart === 'vereinfacht' && streitwert > 30000) {
+    const mietstreitigkeitArt243 = options.sachgebiet === 'miete_art243';
+    const procedureError = (de, fr) => {
+        if (options.lang === 'de') return de;
+        if (options.lang === 'fr') return fr;
+        return `${de} / ${fr}`;
+    };
+
+    if (mietstreitigkeitArt243 && verfahrensart === 'ordentlich') {
         return {
-            error: 'Vereinfachtes Verfahren nur bis CHF 30\'000 / Procédure simplifiée uniquement jusqu\'à CHF 30\'000',
+            error: procedureError(
+                'Für die gewählte Miet- oder Pachtstreitigkeit gilt das vereinfachte Verfahren (Art. 243 Abs. 2 lit. c ZPO).',
+                'Le litige de bail sélectionné relève de la procédure simplifiée (art. 243 al. 2 let. c CPC).'
+            ),
+            suggestion: 'vereinfacht'
+        };
+    }
+
+    if (verfahrensart === 'vereinfacht' && streitwert > 30000) {
+        if (mietstreitigkeitArt243) {
+            return {
+                error: procedureError(
+                    'Das vereinfachte Verfahren gilt auch bei diesem Streitwert. Für das vereinfachte Verfahren über CHF 30’000 bietet der Rechner keine Kostenschätzung.',
+                    'La procédure simplifiée s’applique aussi à cette valeur litigieuse. Le calculateur ne fournit pas d’estimation pour la procédure simplifiée au-delà de CHF 30’000.'
+                )
+            };
+        }
+
+        return {
+            error: procedureError(
+                'Für das gewählte Sachgebiet empfiehlt der Rechner bei einem Streitwert über CHF 30’000 das ordentliche Verfahren.',
+                'Pour le domaine sélectionné, le calculateur recommande la procédure ordinaire au-delà de CHF 30’000.'
+            ),
             suggestion: 'ordentlich'
         };
     }
@@ -325,8 +353,8 @@ function determineVerfahrensart(streitwert, sachgebiet) {
         return 'summarisch';
     }
 
-    // Vereinfachtes Verfahren up to CHF 30'000
-    if (streitwert <= 30000) {
+    // Art. 243 Abs. 2 lit. c ZPO gilt unabhängig vom Streitwert.
+    if (sachgebiet === 'miete_art243' || streitwert <= 30000) {
         return 'vereinfacht';
     }
 
@@ -368,13 +396,13 @@ function getVerfahrensartLabels(lang = 'de') {
     const labels = {
         de: {
             schlichtung: 'Schlichtungsverfahren',
-            vereinfacht: 'Vereinfachtes Verfahren (bis CHF 30\'000)',
+            vereinfacht: 'Vereinfachtes Verfahren',
             ordentlich: 'Ordentliches Verfahren',
             summarisch: 'Summarisches Verfahren'
         },
         fr: {
             schlichtung: 'Procédure de conciliation',
-            vereinfacht: 'Procédure simplifiée (jusqu\'à CHF 30\'000)',
+            vereinfacht: 'Procédure simplifiée',
             ordentlich: 'Procédure ordinaire',
             summarisch: 'Procédure sommaire'
         }
@@ -391,6 +419,7 @@ function getSachgebietLabels(lang = 'de') {
             allgemein: 'Allgemeines Zivilrecht',
             arbeitsrecht: 'Arbeitsrecht',
             miete: 'Mietrecht',
+            miete_art243: 'Miet- und Pachtrecht (Art. 243 Abs. 2 lit. c ZPO)',
             kaufvertrag: 'Kaufvertrag',
             werkvertrag: 'Werkvertrag',
             schadenersatz: 'Schadenersatz',
@@ -401,6 +430,7 @@ function getSachgebietLabels(lang = 'de') {
             allgemein: 'Droit civil général',
             arbeitsrecht: 'Droit du travail',
             miete: 'Droit du bail',
+            miete_art243: 'Droit du bail (art. 243 al. 2 let. c CPC)',
             kaufvertrag: 'Contrat de vente',
             werkvertrag: 'Contrat d\'entreprise',
             schadenersatz: 'Dommages-intérêts',

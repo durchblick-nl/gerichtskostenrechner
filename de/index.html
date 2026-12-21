@@ -200,13 +200,14 @@
                     <label for="sachgebiet">Sachgebiet
                         <span class="info-tooltip">
                             <span class="info-icon">?</span>
-                            <span class="tooltip-content">Gewisse Sachgebiete sind von den Gerichtskosten befreit, z.B. Arbeitsrecht bis CHF 30'000 oder Mietrecht.</span>
+                            <span class="tooltip-content">Wählen Sie bei Kündigungsschutz, Vertragsverlängerung, Hinterlegung oder Schutz vor missbräuchlichen Miet- und Pachtzinsen die Option zu Art. 243 Abs. 2 lit. c ZPO.</span>
                         </span>
                     </label>
                     <select id="sachgebiet" name="sachgebiet">
                         <option value="allgemein">Allgemeines Zivilrecht</option>
                         <option value="arbeitsrecht">Arbeitsrecht</option>
                         <option value="miete">Mietrecht (Wohn-/Geschäftsräume)</option>
+                        <option value="miete_art243">Miet- und Pachtrecht (Art. 243 Abs. 2 lit. c ZPO)</option>
                         <option value="kaufvertrag">Kaufvertrag</option>
                         <option value="werkvertrag">Werkvertrag</option>
                         <option value="schadenersatz">Schadenersatz</option>
@@ -219,12 +220,12 @@
                     <label for="verfahrensart">Verfahrensart
                         <span class="info-tooltip">
                             <span class="info-icon">?</span>
-                            <span class="tooltip-content">Das vereinfachte Verfahren gilt bis CHF 30'000 Streitwert. Darüber kommt das ordentliche Verfahren zur Anwendung. Das summarische Verfahren gilt für Rechtsschutz in klaren Fällen.</span>
+                            <span class="tooltip-content">Bei vermögensrechtlichen Streitigkeiten gilt das vereinfachte Verfahren in der Regel bis CHF 30'000. Bei Miet- und Pachtstreitigkeiten nach Art. 243 Abs. 2 lit. c ZPO gilt es unabhängig vom Streitwert. Das summarische Verfahren kommt etwa beim Rechtsschutz in klaren Fällen zur Anwendung.</span>
                         </span>
                     </label>
                     <select id="verfahrensart" name="verfahrensart" onchange="markVerfahrensartSelected()">
                         <option value="schlichtung">Schlichtungsverfahren</option>
-                        <option value="vereinfacht" selected>Vereinfachtes Verfahren (bis CHF 30'000)</option>
+                        <option value="vereinfacht" selected>Vereinfachtes Verfahren</option>
                         <option value="ordentlich">Ordentliches Verfahren</option>
                         <option value="summarisch">Summarisches Verfahren</option>
                     </select>
@@ -284,13 +285,13 @@
                 </div>
                 <div class="step-content">
                     <h3>Kostenlose Verfahren</h3>
-                    <p>Folgende Verfahren sind <strong>gerichtskostenfrei</strong> (Art. 114 ZPO):</p>
+                    <p>Art. 114 ZPO befreit unter anderem folgende Streitigkeiten im Entscheidverfahren von Gerichtskosten.</p>
                     <ul>
                         <li>Arbeitsrecht bis CHF 30'000 Streitwert</li>
-                        <li>Mietrecht (Wohn- und Geschäftsräume)</li>
                         <li>Gleichstellungsgesetz</li>
                         <li>Mitwirkungsgesetz</li>
                     </ul>
+                    <p>Bei Miete und Pacht von Wohn- und Geschäftsräumen sowie bei landwirtschaftlicher Pacht ist die Schlichtung gerichtskostenfrei (Art. 113 Abs. 2 lit. c ZPO). Wird der Streit vor Gericht weitergeführt, können Gerichtskosten anfallen. Das kantonale Recht kann weitere Befreiungen vorsehen (Art. 116 ZPO).</p>
                 </div>
             </div>
 
@@ -361,19 +362,29 @@
 
             <div class="law-card">
                 <div class="law-header">
-                    <h3><a href="https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_114" target="_blank" rel="noopener">Art. 114 ZPO – Kostenlose Verfahren <i class="fas fa-external-link-alt"></i></a></h3>
+                    <h3><a href="https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_114" target="_blank" rel="noopener">Art. 114 ZPO – Entscheidverfahren <i class="fas fa-external-link-alt"></i></a></h3>
                 </div>
                 <div class="law-content">
-                    <p>Im Schlichtungsverfahren werden keine Gerichtskosten gesprochen bei Streitigkeiten:</p>
+                    <p>Im Entscheidverfahren werden in folgenden Streitigkeiten keine Gerichtskosten erhoben.</p>
                     <ol type="a">
                         <li>nach dem Gleichstellungsgesetz;</li>
                         <li>nach dem Behindertengleichstellungsgesetz;</li>
-                        <li>aus Miete und Pacht von Wohn- und Geschäftsräumen;</li>
                         <li>aus dem Arbeitsverhältnis sowie nach dem Arbeitsvermittlungsgesetz bis zu einem Streitwert von 30'000 Franken;</li>
                         <li>nach dem Mitwirkungsgesetz;</li>
                         <li>aus Zusatzversicherungen zur sozialen Krankenversicherung;</li>
+                        <li>wegen Gewalt, Drohungen oder Nachstellungen nach Art. 28b ZGB oder betreffend die elektronische Überwachung nach Art. 28c ZGB;</li>
                         <li>nach dem Datenschutzgesetz.</li>
                     </ol>
+                </div>
+            </div>
+
+            <div class="law-card">
+                <div class="law-header">
+                    <h3><a href="https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_243" target="_blank" rel="noopener">Art. 243 Abs. 2 lit. c ZPO <i class="fas fa-external-link-alt"></i></a></h3>
+                </div>
+                <div class="law-content">
+                    <p>Das vereinfachte Verfahren gilt unabhängig vom Streitwert bei der Miete und Pacht von Wohn- oder Geschäftsräumen sowie bei landwirtschaftlicher Pacht, wenn der Streit die Hinterlegung von Miet- oder Pachtzinsen, den Schutz vor missbräuchlichen Miet- oder Pachtzinsen, den Kündigungsschutz oder die Erstreckung des Miet- oder Pachtverhältnisses betrifft.</p>
+                    <p>Zur Auslegung des Kündigungsschutzes siehe <a href="https://www.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=BGE-148-III-415&amp;lang=de&amp;type=show_document" target="_blank" rel="noopener">BGE 148 III 415</a>.</p>
                 </div>
             </div>
         </div>
