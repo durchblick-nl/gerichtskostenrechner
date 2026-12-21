@@ -47,18 +47,21 @@ Die Gerichtskosten variieren **erheblich** je nach Kanton. Der Rechner berücksi
 ### Kostenlose Verfahren (Art. 114 ZPO)
 
 - Arbeitsrecht bis CHF 30'000 Streitwert
-- Mietrecht (Wohn- und Geschäftsräume)
 - Gleichstellungsgesetz
 - Mitwirkungsgesetz
+
+Bei Miet- und Pachtstreitigkeiten nach Art. 113 Abs. 2 lit. c ZPO ist die Schlichtung gerichtskostenfrei. Im Entscheidverfahren können Gerichtskosten anfallen.
 
 ### Verfahrensarten
 
 | Verfahren | Streitwert | Typische Kosten |
 |-----------|------------|-----------------|
 | Schlichtung | Alle | CHF 100–1'000 |
-| Vereinfacht | Bis CHF 30'000 | CHF 500–2'500 |
-| Ordentlich | Über CHF 30'000 | CHF 2'500–280'000+ |
+| Vereinfacht | In der Regel bis CHF 30'000 | CHF 500–2'500 (Schätzung bis CHF 30'000) |
+| Ordentlich | In der Regel über CHF 30'000 | CHF 2'500–280'000+ |
 | Summarisch | Schnellverfahren | CHF 300–8'000 |
+
+Für Miet- und Pachtstreitigkeiten nach Art. 243 Abs. 2 lit. c ZPO gilt das vereinfachte Verfahren unabhängig vom Streitwert.
 
 ---
 
@@ -105,18 +108,21 @@ Les frais de justice varient **considérablement** selon le canton. Le calculate
 ### Procédures gratuites (art. 114 CPC)
 
 - Droit du travail jusqu'à CHF 30'000
-- Droit du bail (habitations et locaux commerciaux)
 - Loi sur l'égalité
 - Loi sur la participation
+
+La conciliation dans les litiges de bail visés à l’art. 113 al. 2 let. c CPC est exempte de frais judiciaires. Des frais judiciaires peuvent être dus dans la procédure au fond.
 
 ### Types de procédure
 
 | Procédure | Valeur litigieuse | Frais typiques |
 |-----------|-------------------|----------------|
 | Conciliation | Toutes | CHF 100–1'000 |
-| Simplifiée | Jusqu'à CHF 30'000 | CHF 500–2'500 |
-| Ordinaire | Plus de CHF 30'000 | CHF 2'500–280'000+ |
+| Simplifiée | En principe jusqu'à CHF 30'000 | CHF 500–2'500 (estimation jusqu'à CHF 30'000) |
+| Ordinaire | En principe au-delà de CHF 30'000 | CHF 2'500–280'000+ |
 | Sommaire | Procédure rapide | CHF 300–8'000 |
+
+La procédure simplifiée s’applique aux litiges de bail visés à l’art. 243 al. 2 let. c CPC quelle que soit la valeur litigieuse.
 
 ---
 

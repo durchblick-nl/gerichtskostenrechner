@@ -321,9 +321,12 @@ Gemäss **Art. 114 ZPO** / Selon **art. 114 CPC**:
 | Sachgebiet | Domaine | Streitwert | Valeur litigieuse |
 |------------|---------|------------|-------------------|
 | Arbeitsrecht | Droit du travail | bis/jusqu'à CHF 30'000 | Kostenlos/Gratuit |
-| Mietrecht | Droit du bail | Unbegrenzt/Illimité | Kostenlos/Gratuit |
 | Gleichstellungsgesetz | Loi sur l'égalité | Unbegrenzt/Illimité | Kostenlos/Gratuit |
 | Mitwirkungsgesetz | Loi sur la participation | Unbegrenzt/Illimité | Kostenlos/Gratuit |
+
+Bei Miet- und Pachtstreitigkeiten nach Art. 113 Abs. 2 lit. c ZPO ist die Schlichtung gerichtskostenfrei. Im Entscheidverfahren können Gerichtskosten anfallen.
+
+La conciliation dans les litiges de bail visés à l’art. 113 al. 2 let. c CPC est exempte de frais judiciaires. Des frais judiciaires peuvent être dus dans la procédure au fond.
 
 ---
 

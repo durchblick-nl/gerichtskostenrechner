@@ -9,7 +9,6 @@ let lastCalculationResult = null;
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('kostenForm');
     const streitwertInput = document.getElementById('streitwert');
-    const verfahrensartSelect = document.getElementById('verfahrensart');
     const sachgebietSelect = document.getElementById('sachgebiet');
 
     // Initialize form
@@ -89,12 +88,15 @@ function updateVerfahrensart() {
  * Calculate and display results
  */
 function calculateAndDisplay() {
+    updateVerfahrensart();
+    lastCalculationResult = null;
+
     const streitwertInput = document.getElementById('streitwert');
     const verfahrensartSelect = document.getElementById('verfahrensart');
     const sachgebietSelect = document.getElementById('sachgebiet');
     const cantonSelect = document.getElementById('canton');
     const includeAnwaltCheckbox = document.getElementById('includeAnwalt');
-    const resultDiv = document.getElementById('result');
+    const lang = getLang();
 
     // Parse inputs
     const streitwert = parseSwissNumber(streitwertInput.value);
@@ -105,28 +107,14 @@ function calculateAndDisplay() {
 
     // Validate
     if (isNaN(streitwert) || streitwert <= 0) {
-        showError(getLang() === 'fr' ?
+        showError(lang === 'fr' ?
             'Veuillez entrer une valeur litigieuse valide.' :
             'Bitte geben Sie einen gültigen Streitwert ein.');
         return;
     }
 
-    // Check for vereinfacht > 30k
-    if (verfahrensart === 'vereinfacht' && streitwert > 30000) {
-        showError(getLang() === 'fr' ?
-            'La procédure simplifiée est limitée à CHF 30\'000. Veuillez choisir la procédure ordinaire.' :
-            'Das vereinfachte Verfahren ist auf CHF 30\'000 begrenzt. Bitte wählen Sie das ordentliche Verfahren.');
-        return;
-    }
-
-    // Check for free proceedings
-    if (checkFreeProceedings(streitwert, verfahrensart, sachgebiet)) {
-        displayFreeResult(streitwert, verfahrensart, sachgebiet, canton);
-        return;
-    }
-
     // Calculate with canton
-    const options = { sachgebiet, canton };
+    const options = { sachgebiet, canton, lang };
     let result;
     if (includeAnwalt) {
         result = calculateTotalProcessCosts(streitwert, verfahrensart, options);
@@ -139,19 +127,12 @@ function calculateAndDisplay() {
         return;
     }
 
-    displayResult(result, includeAnwalt);
-}
-
-/**
- * Check if proceedings are free
- */
-function checkFreeProceedings(streitwert, verfahrensart, sachgebiet) {
-    if (typeof getFreeProceeding === 'function') {
-        return Boolean(getFreeProceeding(streitwert, verfahrensart, sachgebiet));
+    if (result.isFree) {
+        displayFreeResult(streitwert, verfahrensart, sachgebiet, canton);
+        return;
     }
 
-    return (sachgebiet === 'arbeitsrecht' && streitwert <= 30000) ||
-        (sachgebiet === 'miete' && verfahrensart === 'schlichtung');
+    displayResult(result, includeAnwalt);
 }
 
 /**
@@ -170,10 +151,10 @@ function displayFreeResult(streitwert, verfahrensart, sachgebiet, canton) {
             (verfahrensart === 'schlichtung' ?
                 'Arbeitsrecht bis CHF 30\'000 (Art. 113 Abs. 2 lit. d ZPO)' :
                 'Arbeitsrecht bis CHF 30\'000 (Art. 114 lit. c ZPO)');
-    } else if (sachgebiet === 'miete') {
+    } else if (sachgebiet === 'miete' || sachgebiet === 'miete_art243') {
         reason = lang === 'fr' ?
-            'Bail d\'habitations et de locaux commerciaux en conciliation (art. 113 al. 2 let. c CPC)' :
-            'Miete und Pacht von Wohn- und Geschäftsräumen im Schlichtungsverfahren (Art. 113 Abs. 2 lit. c ZPO)';
+            'La conciliation est exempte de frais judiciaires (art. 113 al. 2 let. c CPC). Des frais judiciaires peuvent être dus si le litige est porté devant le tribunal.' :
+            'Das Schlichtungsverfahren ist gerichtskostenfrei (Art. 113 Abs. 2 lit. c ZPO). Wird der Streit vor Gericht weitergeführt, können Gerichtskosten anfallen.';
     }
 
     const cantonName = typeof CANTONS !== 'undefined' && CANTONS[canton] ?
